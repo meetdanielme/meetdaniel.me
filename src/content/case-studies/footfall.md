@@ -2,6 +2,7 @@
 title: "Footfall: Local Insights for Small Businesses"
 description: "Designing and building a café planning app with a three-person team at Corkathon, from local event evidence to supplier ordering decisions."
 pubDate: 2026-11-08
+updatedDate: 2026-12-01
 order: 0
 tags:
   - "University"
@@ -27,7 +28,8 @@ I set up our team workflow and led product and design. I also worked across the 
 
 <p>
   <a class="btn btn-primary" href="https://footfall-team18.vercel.app/"><i class="ri-external-link-line" aria-hidden="true"></i>Try Footfall</a>
-  <a class="btn btn-secondary" href="https://devpost.com/software/footfall-0srjti"><i class="ri-play-circle-line" aria-hidden="true"></i>Project &amp; Walkthrough</a>
+  <a class="btn btn-secondary" href="https://youtu.be/rBAmrlb7PIU"><i class="ri-play-circle-line" aria-hidden="true"></i>Watch the Walkthrough</a>
+  <a class="btn btn-secondary" href="https://devpost.com/software/footfall-0srjti"><i class="ri-external-link-line" aria-hidden="true"></i>Devpost Submission</a>
   <a class="btn btn-secondary" href="https://github.com/meetdanielme/corkathon_team_18"><i class="ri-github-line" aria-hidden="true"></i>Source Code</a>
 </p>
 

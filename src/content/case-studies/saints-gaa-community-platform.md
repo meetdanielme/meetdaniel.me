@@ -2,6 +2,7 @@
 title: "Saints GAA Community Platform"
 description: "Turning a university systems analysis project into an open-source community platform for GAA clubs, with transparent donations and member voting at its centre."
 pubDate: 2026-11-20
+updatedDate: 2026-12-01
 order: 0
 tags:
   - "University"
@@ -16,10 +17,13 @@ teamSize: "6 people"
 
 Saints GAA Community Platform started as our team's submission for **IS2204: Visual Thinking for Systems Analysis & Design**, a module in the Business Information Systems degree at University College Cork. It became a free, open-source platform that any GAA club can run.
 
+Our project ranked first in the class out of 25 groups, with an average grade of **89%**.
+
 Players and families across hurling, football, camogie and ladies' football can follow club news, respond to events, pay membership and fund shared goals that they choose together. Club officers run all of it from one admin area. The demo is set up as Saints, a fictional multi-code club, and changing one config file turns it into another club.
 
 <p>
   <a class="btn btn-primary" href="https://saintsgaa.social"><i class="ri-external-link-line" aria-hidden="true"></i>Try the Demo</a>
+  <a class="btn btn-secondary" href="https://youtu.be/HCeH_7o6MFs"><i class="ri-play-circle-line" aria-hidden="true"></i>Watch the Platform Trailer</a>
   <a class="btn btn-secondary" href="https://github.com/meetdanielme/gaa-community-platform"><i class="ri-github-line" aria-hidden="true"></i>Source Code</a>
 </p>
 
@@ -118,6 +122,8 @@ GAA clubs are run by volunteers. Most can't pay for custom software, and they sh
 The public demo lets anyone explore as Evan, a family supporter with three linked members, or as Aoife, the club secretary. Payments are simulated and the demo resets every night.
 
 ## What I Learned
+
+[Watch the project reflection on YouTube.](https://youtu.be/TANzyTw2M7o)
 
 AI made it realistic for a student team to go from diagrams to a deployed app in a few days. But it was only as good as the specification we gave it. The clearer our models were, the better the code it wrote, and the business rules we argued out as a team ended up as the tests that protect the project.
 
