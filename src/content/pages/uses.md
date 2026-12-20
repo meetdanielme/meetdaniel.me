@@ -2,10 +2,10 @@
 title: "Uses"
 description: "My entire tech, travel, coffee, and stationary gear"
 pubDate: 2025-02-23
-updatedDate: 2026-05-06
+updatedDate: 2026-12-20
 tags:
 draft: false
-heroImage: "/images/pages/uses/daniel-marcinkowski-desk-setup-1.jpg"
+heroImage: "/images/pages/2025/1is1k0qQotAoVztH7kpaz-Q-1024x682.jpg"
 ---
 
 _Inspired by [/uses](https://uses.tech)._
@@ -26,17 +26,11 @@ _Inspired by [/uses](https://uses.tech)._
 
 - Apple Pencil Pro
 
-**Phone**: Apple iPhone 16 Pro Max, 256 GB, Natural Titanium
+**Phone**: Apple iPhone 17 Pro, 256 GB, Silver
 
-[Check what's currently on my homescreen.](/blog/my-iphone-homescreen-2025/)
-
-- Bellroy Phone Case, Sienna
-
-- Bellroy Venture Phone Case, Shadow
+- Apple TechWoven Case with MagSafe, Black
 
 - Apple iPhone Leather Wallet with MagSafe, Midnight
-
-- Bellroy Mag Wallet, INNOVERA™ Black
 
 - Apple MagSafe Battery Pack
 
@@ -56,29 +50,17 @@ _Inspired by [/uses](https://uses.tech)._
 
 - Spigen Night Stand, Midnight Blue
 
-<figure>
-
-![daniel marcinkowski everyday carry](/images/pages/2025/daniel-marcinkowski-everyday-carry-2-1024x683.jpg)
-
-<figcaption>
-
-My everyday carry
-
-</figcaption>
-
-</figure>
-
 **Audio devices**:
 
 - Earphones: Apple AirPods Pro, 2nd Generation, Lightning
 
 - Headphones: Beats Solo Pro, Matte black
 
+- Bone-conducting headphones: Shokz OpenRun
+
 - Transmitter: Twelve South AirFly Pro, Black
 
 - Smart glasses: [Meta Ray-Ban Smart Glasses](/blog/eights-months-with-meta-ray-ban-smart-glasses/) Wayfarer, Matte black, Grey Transition Lenses
-
-- Apple HomePod mini, Space Grey
 
 - Sonos Roam (Gen.1), White
 
@@ -94,15 +76,17 @@ My everyday carry
 
 - Peak Design Cuff, Black
 
+- Peak Design Leash, Black
+
 - Random soft shutter button bought in Japan, Red
 
 ### Software
 
 - Task manager: [Things 3](https://www.youtube.com/watch?v=13oMqrDuvG0)
 
-- Note-taking: [Apple Notes](/blog/why-i-chose-apple-notes-with-forever-notes-over-obsidian-and-notion/) + Notion
+- Note-taking: [Notion](https://meetdaniel.me/blog/my-university-dashboard-in-notion/)
 
-- Calendar: Apple Calendar
+- Calendar: Notion Calendar
 
 - Mail: Apple Mail
 
@@ -111,10 +95,6 @@ My everyday carry
 - RSS reader: Reeder 3
 
 - Music streaming: [Apple Music](/blog/apple-music-revisited/)
-
-- Media tracker: TV Forecast + [Trakt.tv](https://trakt.tv/users/meetdanielme)
-
-- Browser: Safari ([some of the extensions I use](/blog/making-the-internet-adhd-friendly-in-safari/)) + Dia on Mac when something “requires Chrome”
 
 - Word processor: iA Writer
 
@@ -128,17 +108,13 @@ My everyday carry
 
 - Interface design: Figma
 
-- Screen time app: [Opal](/blog/how-i-use-opal-to-stay-focused-with-adhd/)
-
-- Launcher: [Raycast](/blog/how-i-use-raycast-on-my-mac/) (now testing the new Spotlight in macOS 26 Tahoe)
-
 - Deliveries tracker: Parcel
 
 - Audio routing: Audio Hijack
 
 ## Carry gear
 
-- Backpack: Bellroy Classic Backpack, Black + AirTag
+- Backpack: City Pack Pro 2 24L, Black, CORDURA + AirTag
 
 - Gym backpack: Bellroy Lite Daypack, Black + AirTag
 
@@ -153,8 +129,6 @@ My everyday carry
     
     - Apple Watch Magnetic Fast Charger
     
-    - Beats USB-A to Lightning Charging Cable, Black
-    
     - Anker 2m USB-C charging cable
     
     - SD card reader
@@ -165,25 +139,11 @@ My everyday carry
 
 - Carry on wheeled luggage: American Tourister Novastream, 55 cm, Black
 
-- Checked luggage: American Tourister Soundbox, 67 cm, Black
+- Checked luggage: Horizn Studios H7 Pro Trolley L, Black
 
 - Packing cubes: various from MUJI
 
 - Pouches: Bellroy Lite Pouch Duo, Yellow
-
-(Yes, I really like Bellroy.)
-
-<figure>
-
-![](/images/pages/2025/1is1k0qQotAoVztH7kpaz-Q-1024x682.jpg)
-
-<figcaption>
-
-Carrying my Bellroy Sling Lite
-
-</figcaption>
-
-</figure>
 
 ## Coffee
 
@@ -208,9 +168,7 @@ Carrying my Bellroy Sling Lite
 
 - Coffee tumbler: Fellow Carter Move Mug, Matte black, 355 ml / 16 oz
 
-Water bottle: Kinto WATER BOTTLE 500 ml / 17 oz, Smoke
-
-![Daniel Marcinkowski Coffee Setup](/images/pages/2025/img_5403-768x1024.jpeg)
+Water bottle: Kinto WATER TUMBLER 500 ml, White
 
 ## Stationery
 
@@ -220,22 +178,4 @@ Water bottle: Kinto WATER BOTTLE 500 ml / 17 oz, Smoke
 
 - Desk notepad: Rhodia dotPad (Ref. 16559)
 
-- Fountain pen: Lamy Safari, Umbra
-
 - Pen: MUJI Gel Ink Pen 0.5 mm
-
-## Apparel
-
-I buy the vast majority of my clothes at UNIQLO, with a handful of items from MUJI, Carhartt WIP and Lululemon.
-
-**Shoes**:
-
-- Daily: Allbirds Tree Runners Go, Black
-
-- Winter: Allbirds Wool Runner-up Mizzles, Black
-
-- Running/gym: Allbirds Tree Flyer 2, Yellow
-
-- Hiking: Adidas TRACEROCKER 2.0
-
-Non-smart glasses: Ace & Tate, Neil, matte black
