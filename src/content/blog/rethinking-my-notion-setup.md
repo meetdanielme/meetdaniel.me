@@ -2,6 +2,7 @@
 title: "Agentifying My Notion University Dashboard"
 description: "How I've reworked my university dashboard in Notion around AI agents, automated Canvas and Google Drive workflows, study podcasts, and reading on my Kindle."
 pubDate: 2026-12-27
+updatedDate: 2026-12-28
 heroImage: "/images/posts/2026/bis-notion-agentified-cover.webp"
 tags:
   - "University"
@@ -39,8 +40,6 @@ The plan was already *very* good. After leaving a few comments, I just told Doty
 </figure>
 
 The structure of the dashboard itself [hasn't changed](https://meetdaniel.me/blog/my-university-dashboard-in-notion/) as much as you might expect. Modules are still at the centre of it, with relations to my timetable, assignments, and study materials. The biggest change since March is that I've separated my own notes from the timetable and expanded the Reading database into Materials, which now includes everything from lecture slides and reading materials to past exam papers. I've also added a Canvas Updates database and a Concepts database (more on the latter in a second).
-
-Interestingly, I'd originally tried having separate Schedule and Notes databases before merging them, as I mentioned in my previous article. Separating them again now makes sense to me because the agents can look after all the information around a class, while the notes I take myself remain separate.
 
 <figure>
   <img src="/images/posts/2026/bis-notion-dashboard-december.webp" alt="The current BIS at UCC dashboard in Notion showing my modules, notebooks and assignments">
@@ -84,7 +83,7 @@ Over the Christmas break, I had Doty with help of Gemini Neon in [T3 Code](https
 
 Topics like database normalisation, for example, shouldn't have to live in a single lecture's page. The next time we return to the topic in another module, the same reference page can be extended with another example and linked to the new materials. I can also use those links to get back to the context in which we learnt something, which is much more useful than having a detached collection of AI-generated definitions. This idea originally came from [Andrej Karpathy's LLM Wiki concept](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f).
 
-I use AI to help create study resources from this context, too. I have dedicated workflows for exam preparation pages based on past papers, flashcards in [StudyCards](https://www.google.com/url?sa=t&source=web&rct=j&opi=89978449&url=https://apps.apple.com/au/app/studycards/id1534325530&ved=2ahUKEwjczZ64hvSYAxW3SfEDHVUjNt4QFnoECBEQAQ&usg=AOvVaw0_pY14c-BGxkJfPg1OHC0V), and practice multiple-choice questions in my own vibe-coded app. The latter two are particularly useful because I can test whether I actually understand something rather than just read another summary of it.
+I use AI to help create study resources from this context, too. I have dedicated workflows for exam preparation pages based on past papers, flashcards in [StudyCards](https://apps.apple.com/app/studycards/id1534325530), and practice multiple-choice questions in my own vibe-coded app. The latter two are particularly useful because I can test whether I actually understand something rather than just read another summary of it.
 
 ## A podcast briefing and readings on my Kindle
 
@@ -110,7 +109,7 @@ Something that might seem quite counterintuitive about automating this much of m
 
 I now have a separate set of notebooks in Notion for my modules. I've also set up a notebook in Goodnotes for each of my upcoming modules, with covers matching the same subject colours I use in Notion.
 
-One thing I particularly like about this setup is that the Canvas material intake workflow also handles lecture slides for Goodnotes. As Doty picks up a new PDF slide deck, it saves the original to Google Drive, links it to the relevant lecture in Notion, and is set up to append the slides to the right module's notebook in Goodnotes. I've already tested importing a 25-page slide deck without overwriting any of the existing pages.
+One thing I particularly like about this setup is that the Canvas material intake workflow also handles lecture slides for Goodnotes. As Doty picks up a new PDF slide deck, it saves the original to Google Drive, links it to the relevant lecture in Notion, and is set up to append the slides to the right module's notebook in Goodnotes.
 
 <figure>
   <img src="/images/posts/2026/bis-goodnotes-notebooks.webp" alt="Six of my colour-coded university module notebooks in the Goodnotes document library">
