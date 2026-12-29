@@ -17,12 +17,6 @@ Things going on in my life right now. _Inspired by [nownownow.com](https://nowno
 - Earlier in November, I also had a chance to participate in a hackathon, where my team and I built an app for local businesses to help them prepare their supply orders based on external factors, like construction work, nearby events, and weather. [Learn more about the project here](https://meetdaniel.me/work/footfall/).
 - Running-wise, I did my first-ever [lactate threshold](https://www.strava.com/activities/21118915729) (175 BPM!) and VO2 Max test (54.8 at 183 BPM). That means I *should* be capable of running a half marathon in under 1:30:00 as long as I stick to my training plan. Wish me luck!
 
----
-
-## Then
-
-Archival entries.
-
 ## November 2026
 
 📍 Cork, Ireland
