@@ -21,16 +21,18 @@ const {
 const url = new URL(canonical, Astro.site);
 const socialImageUrl = new URL(socialImage, Astro.site);
 const currentPath = Astro.url.pathname;
+const contactHref = "mailto:hey@meetdaniel.me";
 const nav = [
-    { href: "/", label: "Home" },
-    { href: "/blog/", label: "Blog" },
-    { href: "/work/", label: "Work" },
-    { href: "/about/", label: "About" },
-    { href: "/uses/", label: "Uses", minor: true },
-    { href: "/now/", label: "Now", minor: true },
+    { href: "/", label: "Home", icon: "ri-home-5-line" },
+    { href: "/blog/", label: "Blog", icon: "ri-quill-pen-line" },
+    { href: "/work/", label: "Work", icon: "ri-briefcase-4-line" },
+    { href: "/about/", label: "About", icon: "ri-user-3-line" },
+    { href: "/uses/", label: "Uses", icon: "ri-tools-line" },
+    { href: "/now/", label: "Now", icon: "ri-time-line" },
     ...(RIGHT_NOW_ENABLED
-        ? [{ href: "/right-now/", label: "Right Now", minor: true }]
+        ? [{ href: "/right-now/", label: "Right Now", icon: "ri-chat-smile-3-line" }]
         : []),
+    { href: contactHref, label: "Contact Me", icon: "ri-mail-line" },
 ];
 // "page" on the page itself, "true" on anything beneath it, such as a post.
 const ariaCurrent = (href: string) =>
@@ -66,7 +68,6 @@ const socials = [
     },
     { href: "/rss.xml", label: "RSS", icon: "ri-rss-line" },
 ];
-const contactHref = "mailto:hey@meetdaniel.me";
 const profileImage = "/images/profile/daniel-marcinkowski-profile-picture.jpg";
 const profileImageMetadata = getImageMetadata(profileImage);
 const structuredData = {
@@ -136,6 +137,23 @@ const structuredData = {
                 document.documentElement.dataset.theme =
                     localStorage.getItem(preferenceKey) || systemTheme;
             })();
+        </script>
+        <script is:inline>
+            // Sidebar state, set before first paint. A saved choice applies from
+            // 900px, where both versions fit. Below that the rail is always the
+            // starting point and the full sidebar opens over the page.
+            window.sidebarFits = window.matchMedia("(min-width: 900px)");
+            window.sidebarWide = window.matchMedia("(min-width: 1100px)");
+            window.resolveSidebar = () => {
+                if (!window.sidebarFits.matches) return "compact";
+                let saved;
+                try {
+                    saved = localStorage.getItem("sidebar-preference");
+                } catch {}
+                if (saved === "expanded" || saved === "compact") return saved;
+                return window.sidebarWide.matches ? "expanded" : "compact";
+            };
+            document.documentElement.dataset.sidebar = window.resolveSidebar();
         </script>
         <title>
             {
@@ -225,8 +243,9 @@ const structuredData = {
                     >
                     <span class="mobile-menu-spacer" aria-hidden="true"></span>
                 </div>
+                <div class="mobile-nav">
                 <SearchBox id="mobile-search" />
-                <nav class="mobile-nav">
+                <nav aria-label="Main">
                     {
                         nav.map((item) => (
                             <a
@@ -234,6 +253,7 @@ const structuredData = {
                                 href={item.href}
                                 aria-current={ariaCurrent(item.href)}
                             >
+                                <i class:list={["nav-icon", item.icon]} aria-hidden="true" />
                                 {item.label}
                                 {item.href === "/right-now/" &&
                                     latestRightNowCreatedAt && (
@@ -250,6 +270,7 @@ const structuredData = {
                         ))
                     }
                 </nav>
+                </div>
                 <div class="mobile-menu-footer">
                     <div class="social-links">
                         {
@@ -270,87 +291,110 @@ const structuredData = {
                             ))
                         }
                     </div>
-                    <a
-                        class="btn btn-secondary mobile-menu-link"
-                        href={contactHref}
-                        ><i class="ri-mail-line" aria-hidden="true"></i>Contact
-                        Me</a
-                    >
                 </div>
             </div>
             <div class="site-grid">
-                <aside class="sidebar">
-                    <div class="profile-block">
-                        <img
-                            class="profile-image"
-                            src={profileImage}
-                            alt="Portrait of Daniel Marcinkowski"
-                            width={profileImageMetadata?.width}
-                            height={profileImageMetadata?.height}
-                            loading="eager"
-                            decoding="async"
-                            fetchpriority="low"
-                        />
-                        <a href="/" class="profile-name">Daniel Marcinkowski</a>
+                <aside class="sidebar" id="sidebar">
+                    <div class="sidebar-head">
+                        <a
+                            href="/"
+                            class="profile-link"
+                            aria-label="Daniel Marcinkowski"
+                        >
+                            <img
+                                class="profile-image"
+                                src={profileImage}
+                                alt="Portrait of Daniel Marcinkowski"
+                                width={profileImageMetadata?.width}
+                                height={profileImageMetadata?.height}
+                                loading="eager"
+                                decoding="async"
+                                fetchpriority="low"
+                            />
+                            <span class="profile-name">Daniel Marcinkowski</span>
+                        </a>
+                        <button
+                            class="icon-button sidebar-toggle"
+                            type="button"
+                            aria-label="Collapse sidebar"
+                            aria-controls="sidebar"
+                            aria-expanded="true"
+                            data-sidebar-toggle
+                        >
+                            <i class="ri-sidebar-fold-line" aria-hidden="true"></i>
+                            <i class="ri-sidebar-unfold-line" aria-hidden="true"></i>
+                            <span class="rail-tip" aria-hidden="true"
+                                >Expand sidebar</span
+                            >
+                        </button>
                     </div>
-                    <nav class="sidebar-nav" aria-label="Main">
-                        {
-                            nav.map((item) => (
-                                <a
-                                    href={item.href}
-                                    class:list={[
-                                        "nav-link",
-                                        item.minor && "nav-link-minor",
-                                    ]}
-                                    aria-current={ariaCurrent(item.href)}
-                                >
-                                    {item.label}
-                                    {item.href === "/right-now/" &&
-                                        latestRightNowCreatedAt && (
-                                            <span
-                                                class="nav-new-dot"
-                                                data-right-now-created-at={
-                                                    latestRightNowCreatedAt
-                                                }
-                                                aria-label="New post in the last 24 hours"
-                                                hidden
-                                            />
-                                        )}
-                                </a>
-                            ))
-                        }
-                    </nav>
-                    <SearchBox id="desktop-search" />
-                    <div class="sidebar-footer">
-                        <a class="contact-link" href={contactHref}>Contact Me</a>
-                        <div class="social-links">
+                    <div class="sidebar-nav">
+                        <SearchBox id="desktop-search" />
+                        <button
+                            class="nav-link sidebar-search-open"
+                            type="button"
+                            data-sidebar-search
+                        >
+                            <i class="nav-icon ri-search-line" aria-hidden="true"></i>
+                            <span class="nav-label">Search</span>
+                        </button>
+                        <nav aria-label="Main">
                             {
-                                socials.map((item) => (
+                                nav.map((item) => (
                                     <a
-                                        class="social-link"
                                         href={item.href}
-                                        aria-label={item.label}
+                                        class="nav-link"
+                                        aria-current={ariaCurrent(item.href)}
                                     >
-                                        {item.path ? (
-                                            <svg viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor" aria-hidden="true">
-                                                <path d={item.path} />
-                                            </svg>
-                                        ) : (
-                                            <i class={item.icon} aria-hidden="true" />
-                                        )}
+                                        <i class:list={["nav-icon", item.icon]} aria-hidden="true" />
+                                        <span class="nav-label">{item.label}</span>
+                                        {item.href === "/right-now/" &&
+                                            latestRightNowCreatedAt && (
+                                                <span
+                                                    class="nav-new-dot"
+                                                    data-right-now-created-at={
+                                                        latestRightNowCreatedAt
+                                                    }
+                                                    aria-label="New post in the last 24 hours"
+                                                    hidden
+                                                />
+                                            )}
                                     </a>
                                 ))
                             }
-                            <button
-                                class="icon-button theme-toggle"
-                                type="button"
-                                aria-label="Toggle colour theme"
-                                ><i
-                                    class="ri-moon-line"
-                                    data-theme-icon
-                                    aria-hidden="true"></i></button
+                        </nav>
+                    </div>
+                    <div class="sidebar-footer">
+                        <button
+                            class="icon-button theme-toggle"
+                            type="button"
+                            aria-label="Toggle colour theme"
+                        >
+                            <i
+                                class="ri-moon-line"
+                                data-theme-icon
+                                aria-hidden="true"></i>
+                            <span class="rail-tip" aria-hidden="true"
+                                >Toggle colour theme</span
                             >
-                        </div>
+                        </button>
+                        {
+                            socials.map((item) => (
+                                <a
+                                    class="social-link"
+                                    href={item.href}
+                                    aria-label={item.label}
+                                >
+                                    {item.path ? (
+                                        <svg viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor" aria-hidden="true">
+                                            <path d={item.path} />
+                                        </svg>
+                                    ) : (
+                                        <i class={item.icon} aria-hidden="true" />
+                                    )}
+                                </a>
+                            ))
+                        }
                     </div>
                 </aside>
                 <main>
@@ -431,6 +475,54 @@ const structuredData = {
                     !menu?.classList.contains("hidden")
                 )
                     closeMenu();
+            });
+            const sidebar = document.getElementById("sidebar");
+            const sidebarToggle = document.querySelector("[data-sidebar-toggle]");
+            const setSidebar = (state) => {
+                const expanded = state === "expanded";
+                document.documentElement.dataset.sidebar = state;
+                sidebarToggle?.setAttribute("aria-expanded", String(expanded));
+                sidebarToggle?.setAttribute(
+                    "aria-label",
+                    expanded ? "Collapse sidebar" : "Expand sidebar",
+                );
+            };
+            const isSidebarOverPage = () =>
+                !window.sidebarFits.matches &&
+                document.documentElement.dataset.sidebar === "expanded";
+            setSidebar(document.documentElement.dataset.sidebar);
+            sidebarToggle?.addEventListener("click", () => {
+                const next =
+                    document.documentElement.dataset.sidebar === "expanded"
+                        ? "compact"
+                        : "expanded";
+                setSidebar(next);
+                if (!window.sidebarFits.matches) return;
+                try {
+                    localStorage.setItem("sidebar-preference", next);
+                } catch {}
+            });
+            // Opening search from the rail is temporary, so it is not saved.
+            document
+                .querySelector("[data-sidebar-search]")
+                ?.addEventListener("click", () => {
+                    setSidebar("expanded");
+                    document.getElementById("desktop-search")?.focus();
+                });
+            [window.sidebarFits, window.sidebarWide].forEach((query) =>
+                query.addEventListener("change", () =>
+                    setSidebar(window.resolveSidebar()),
+                ),
+            );
+            document.addEventListener("pointerdown", (event) => {
+                if (isSidebarOverPage() && !sidebar?.contains(event.target))
+                    setSidebar("compact");
+            });
+            document.addEventListener("keydown", (event) => {
+                if (event.key !== "Escape" || !isSidebarOverPage()) return;
+                const hadFocus = sidebar?.contains(document.activeElement);
+                setSidebar("compact");
+                if (hadFocus) sidebarToggle?.focus();
             });
             const systemTheme = window.matchMedia(
                 "(prefers-color-scheme: dark)",
