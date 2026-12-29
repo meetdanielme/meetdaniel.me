@@ -3,7 +3,7 @@ title: "Footfall: Local Insights for Small Businesses"
 description: "Designing and building a café planning app with a three-person team at Corkathon, from local event evidence to supplier ordering decisions."
 pubDate: 2026-11-08
 updatedDate: 2026-12-01
-order: 0
+order: 2
 tags:
   - "University"
 draft: false

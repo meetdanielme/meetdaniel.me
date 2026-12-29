@@ -2,7 +2,7 @@
 title: "Senior Marketing Manager at Ready Player Me"
 description: "Marketing strategy, community, content, SEO, and customer growth for a cross-game avatar platform."
 pubDate: 2025-04-01
-order: 3
+order: 1
 tags:
   - "Work"
 draft: false
