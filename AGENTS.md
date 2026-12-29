@@ -184,13 +184,13 @@ Buttons can be written in Markdown with existing classes:
 
 Icons in Markdown are written with Remix Icon class names. `src/utils/rehype-icons.mjs` replaces them with inline Phosphor Light icons at build time, so a new class name needs a mapping there. Astro templates use `src/components/Icon.astro`.
 
-Avoid underlines and unreadable colour combinations in buttons. Button links should keep `text-decoration: none` in normal, hover, focus, and active states.
+Buttons are text actions with the gold highlighter line, never boxes. The line is a background, so button links keep `text-decoration: none` in every state. Put the primary action first.
 
 ## Styling And UI Conventions
 
 Preserve the current restrained personal-site aesthetic:
 
-- Figtree for body text and JetBrains Mono for code.
+- Newsreader for all text and JetBrains Mono for code. See `DESIGN.md`.
 - Light/dark themes driven by CSS variables and `html[data-theme]`.
 - Brand gold is the primary accent.
 - Buttons, icons, cards, figures, and prose styles are mostly defined in `src/styles/global.css`.

@@ -82,30 +82,30 @@ typography:
     fontWeight: 400
     lineHeight: 1.2
     letterSpacing: -0.01em
-  button:
+  action:
     fontFamily: Newsreader
-    fontSize: 1.2rem
-    fontWeight: 500
+    fontSize: 1.4rem
+    fontWeight: 400
     lineHeight: 1.35
     letterSpacing: 0em
-  body-md:
-    fontFamily: Figtree
-    fontSize: 1rem
+  description:
+    fontFamily: Newsreader
+    fontSize: 1.25rem
     fontWeight: 400
     lineHeight: 1.5
-    letterSpacing: 0.01em
-  body-bold:
-    fontFamily: Figtree
-    fontSize: 1rem
-    fontWeight: 700
-    lineHeight: 1.2
-    letterSpacing: 0.01em
-  caption-sm:
-    fontFamily: Figtree
-    fontSize: 0.9rem
+    letterSpacing: 0em
+  list-description:
+    fontFamily: Newsreader
+    fontSize: 1.15rem
     fontWeight: 400
     lineHeight: 1.45
-    letterSpacing: 0.01em
+    letterSpacing: 0em
+  caption:
+    fontFamily: Newsreader
+    fontSize: 1rem
+    fontWeight: 400
+    lineHeight: 1.45
+    letterSpacing: 0em
   code-sm:
     fontFamily: JetBrains Mono
     fontSize: 0.95rem
@@ -116,7 +116,6 @@ rounded:
   none: 0px
   sm: 4px
   md: 8px
-  button: 10px
   lg: 16px
   pill: 9999px
 spacing:
@@ -150,17 +149,13 @@ components:
     textColor: "{colors.contrast}"
     typography: "{typography.page-title}"
     rounded: "{rounded.lg}"
-  button-primary:
+  action:
+    textColor: "{colors.contrast}"
+    typography: "{typography.action}"
+  action-hover:
     backgroundColor: "{colors.primary}"
     textColor: "{colors.contrast}"
-    typography: "{typography.button}"
-    rounded: "{rounded.button}"
-  button-primary-hover:
-    backgroundColor: "{colors.contrast}"
-    textColor: "{colors.base}"
-  button-secondary:
-    textColor: "{colors.contrast}"
-    typography: "{typography.button}"
+    typography: "{typography.action}"
   tag:
     textColor: "{colors.contrast}"
     typography: "{typography.tag}"
@@ -200,9 +195,9 @@ components:
 
 ## Overview
 
-Simple, with some pop. The palette stays white, black, greys, and gold. The character comes from typography: large Newsreader headlines set against small, plain Figtree, one gold panel per page, and links that behave like a gold highlighter.
+Simple, with some pop. The palette stays white, black, greys, and gold. The character comes from typography: one text family, Newsreader, from large sharp headlines down to captions, one gold panel per page, and links that behave like a gold highlighter.
 
-Contrast comes from size and typeface, not from bold weights or boxes.
+Contrast comes from size, colour, and italics, not from a second typeface, bold weights, or boxes.
 
 ## Colors
 
@@ -211,7 +206,7 @@ The color system is intentionally compact and semantic.
 - **Base (`#FFFFFF`)**: Primary page background and card surfaces.
 - **Contrast (`#000000`)**: Default text and icon color.
 - **Primary (`#EAAA00`)**: The accent. See the gold rules below.
-- **Secondary (`#B86E00`)**: Pressed state of filled icon buttons only. Never text.
+- **Secondary (`#B86E00`)**: Kept as a brand token. Not used on the site.
 - **Accent Blue (`#0066E9`)**: Kept as a brand token. Not used on the site.
 - **Tertiary (`#F6F6F6`)**: Quiet separators and subtle structural surfaces.
 - **Subtle Surface (`#EFEFEF`)**: Inline code and neutral UI fills.
@@ -229,24 +224,25 @@ Gold on white is about 2:1, so in light mode it is never text and never a thin i
 
 Gold text on black is fine in dark mode. In CSS, `--accent-text` resolves to black in light mode and gold in dark mode.
 
-Each page gets at most one gold panel: the latest post on the homepage, and the title panel on articles. The panel stays gold with black text in dark mode. A gold primary button is not a panel, and a page should have one at most in view.
+Each page gets at most one gold panel: the latest post on the homepage, and the title panel on articles. The panel stays gold with black text in dark mode.
 
 Dark mode is automatically triggered by OS preferences (`prefers-color-scheme: dark`) and inverts the page shell while keeping hierarchy and interaction semantics consistent.
 
 ## Typography
 
-- **Newsreader** (400, or 500 at small sizes): site name, page titles, post and case-study titles, headings inside articles, long-form body, navigation, search, dates, tags and their counts, buttons, and metric values.
-- **Figtree**: captions, descriptions, tables, forms, and other UI.
-- **JetBrains Mono**: code.
+- **Newsreader**: all text. 400 by default, 450 for dates, 500 for small headings, 600 for bold.
+- **JetBrains Mono**: code only.
 
 Rules:
 
 - Newsreader is self-hosted with its optical-size axis. Keep `font-optical-sizing: auto` so large titles use the sharp display cut and body text uses the sturdier text cut.
 - Load latin and latin-ext, so Polish characters such as those in "Cześć" never fall back to another font.
-- Newsreader sets its own letter-spacing everywhere. The small positive tracking on `body` is for Figtree only.
+- Body text has no tracking. Only headings and navigation are tightened.
+- Descriptions are muted, 1.25rem under a page title and 1.15rem in lists. Captions, the footer, and search results are 1rem, and case-study labels 1.05rem. Nothing goes below 0.95rem except superscript footnote numbers and code: Newsreader has a small x-height.
+- Tables use lining, tabular figures.
 - The italic file is loaded for tags and for emphasis in articles.
 - Titles use `text-wrap: balance`, and descriptions and paragraphs use `text-wrap: pretty`. Titles over 40 characters use the `page-title-long` step, or over 50 in the homepage panel.
-- "Newsreader Fallback" and "Figtree Fallback" are metric-matched system fonts that keep the page still while fonts load. Re-measure them if a font version changes.
+- "Newsreader Fallback" is a metric-matched system font, upright and italic, that keeps the page still while fonts load. Re-measure it if the font version changes.
 
 ## Layout
 
@@ -256,6 +252,10 @@ Layout is constrained and content-first:
 - Main column, including panels and hero images: up to **820** (main-max token), or **900** beside the compact sidebar. Article text stays at 660 in both.
 - Wide layout width: **1240** (wide-max token). The main column is centred in the space the sidebar leaves.
 - Below **768px**, the header and full-screen menu replace the sidebar.
+
+### Mobile menu
+
+The menu is a fixed, opaque layer at `100dvh`, with safe-area padding, and it scrolls when it is taller than the screen. That is not enough on its own: Safari on iOS does not paint fixed layers behind its floating toolbar, so the page would show there. While the menu is open, `body.menu-open` also hides the page and holds it in place. Closing restores the scroll position. Do not go back to covering the page only.
 
 ### Sidebar
 
@@ -293,7 +293,7 @@ Posts and selected work are typographic lists without thumbnails: a metadata lin
 
 ### Metadata line
 
-Dates and tags share one line above the title, in the gold panels, the lists, and case-study headers (`MetaLine.astro`). Both are Newsreader at 1.2rem on one baseline: the date upright, the tags italic with a thin separator between them. "Last updated" on pages is set like the date. On phones, tags wrap below the date as a group. The line sits close to list titles, and 20px (phones) to 28px (desktop) above the large title in a gold panel.
+Dates and tags share one line above the title, in the gold panels, the lists, and case-study headers (`MetaLine.astro`). Both are Newsreader at 1.2rem on one baseline: the date upright, the tags italic with a thin separator between them. "Last updated" on pages is set like the date. In an article, "Updated" is a separate, quieter line at the foot of the gold panel, in softened black at over 5:1. It only shows when the day differs from the publish date. On phones, tags wrap below the date as a group. The line sits close to list titles, and 20px (phones) to 28px (desktop) above the large title in a gold panel.
 
 Outlined chips were tested for tags and rejected: they crowd the title and look like buttons.
 
@@ -336,7 +336,7 @@ Avoid heavy shadows or neumorphic effects. Keep emphasis semantic and typographi
 
 The shape language is practical and soft-cornered where interactive:
 
-- Primary buttons use 10px, related to the gold panel. Secondary buttons and code copy have no box. Nothing is a pill.
+- Actions, tags, filters, and code copy have no box.
 - Inline code chips use a light rounding (`rounded.sm`).
 - Larger code surfaces use `rounded.md`.
 - The gold panel, hero images, and a photo that opens a page use `rounded.lg` (16px). Images inside text use `rounded.md`.
@@ -352,8 +352,7 @@ Component behavior should follow these patterns across light and dark modes:
 - **Title links:** no line at rest. A 4px line draws from the left on hover.
 - **Tags:** no line at rest, the full highlight on hover. The tag index uses the same style, larger.
 - **Filters:** one line of italic tags, muted. The selected one is full text colour over the highlighter line, with `aria-current="page"`, no box, and no bold, so switching never moves the row.
-- **Primary button:** a gold block with black Newsreader text. On hover, press, and focus it inverts to a contrast fill with base-coloured text: black in light mode, off-white in dark mode.
-- **Secondary button, back links, "View all" links:** a Newsreader text link with the highlighter, plus an icon or arrow where useful.
+- **Actions (`.btn`):** the only button style, for calls to action, project links, back links, and "View all". A line of Newsreader at 1.4rem with a fine icon and the highlighter, so it reads as more than a body link. They share a baseline, with 2.5rem between them. The primary action comes first and has a 5px line instead of 3px. Hover, press, and focus fill it like any link.
 - **Text selection:** gold with black text, or black with gold text on the gold panel.
 - **Focus:** a 2px contrast-coloured outline, black on the gold panel.
 - **Dark mode shell:** page background near-black, text and icons off-white.
@@ -383,4 +382,5 @@ Component behavior should follow these patterns across light and dark modes:
 - Use parentheses or brackets as decoration.
 - Add more than one gold panel to a page.
 - Put tags, filters, or secondary links in boxes.
-- Use pill-shaped buttons.
+- Put actions in boxes or pills.
+- Add a second text typeface.
