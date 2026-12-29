@@ -1,18 +1,13 @@
 ---
+import { formatDate } from "../utils/dates";
+
 interface Props {
     date?: Date;
-    updatedDate?: Date;
     hideYear?: boolean;
     tags?: { label: string; href: string }[];
 }
 
-const { date, updatedDate, hideYear = false, tags = [] } = Astro.props;
-const formatDate = (value: Date, withoutYear = false) =>
-    value.toLocaleDateString("en-GB", {
-        day: "numeric",
-        month: "long",
-        year: withoutYear ? undefined : "numeric",
-    });
+const { date, hideYear = false, tags = [] } = Astro.props;
 ---
 
 <div class="meta-line">
@@ -23,7 +18,6 @@ const formatDate = (value: Date, withoutYear = false) =>
             </time>
         )
     }
-    {updatedDate && <span>Updated {formatDate(updatedDate)}</span>}
     {
         tags.length > 0 && (
             <ul class="tag-list" aria-label="Tags">

@@ -421,6 +421,15 @@ button:focus-visible {
     font-size: 1.125rem;
     line-height: 1.45;
 }
+/* Quieter than the publish date, and still over 5:1 on the gold */
+.gold-panel-updated {
+    margin-top: 1.25rem;
+    color: rgb(0 0 0 / 0.68);
+    font-family: var(--font-serif);
+    font-size: 1.05rem;
+    line-height: 1.4;
+    letter-spacing: 0;
+}
 .gold-panel a:focus-visible {
     outline-color: #000;
 }
@@ -448,7 +457,7 @@ button:focus-visible {
     line-height: 1.4;
     letter-spacing: 0;
 }
-.meta-line > :is(time, span) {
+.meta-line > time {
     white-space: nowrap;
 }
 .meta-line + .list-title {

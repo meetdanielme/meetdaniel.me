@@ -5,6 +5,7 @@ import MetaLine from "../../components/MetaLine.astro";
 import { hasYouTubeEmbed } from "../../utils/embeds";
 import { getImageMetadata } from "../../utils/image-metadata";
 import { blogTagLinks, getEntrySlug } from "../../utils/content";
+import { formatDate } from "../../utils/dates";
 import { getFeaturedImage } from "../../utils/images";
 export async function getStaticPaths() {
     const posts = await getCollection("blog", ({ data }) => !data.draft);
@@ -17,6 +18,8 @@ const { post } = Astro.props;
 const postSlug = getEntrySlug(post);
 const { Content } = await render(post);
 const featuredImage = getFeaturedImage(post);
+const publishedOn = formatDate(post.data.pubDate);
+const updatedOn = post.data.updatedDate && formatDate(post.data.updatedDate);
 const heroImageMetadata = getImageMetadata(post.data.heroImage);
 ---
 
@@ -32,7 +35,6 @@ const heroImageMetadata = getImageMetadata(post.data.heroImage);
         <header class="gold-panel">
             <MetaLine
                 date={post.data.pubDate}
-                updatedDate={post.data.updatedDate}
                 tags={blogTagLinks(post.data.tags)}
             />
             <h1
@@ -48,6 +50,11 @@ const heroImageMetadata = getImageMetadata(post.data.heroImage);
                     <p class="gold-panel-description">
                         {post.data.description}
                     </p>
+                )
+            }
+            {
+                updatedOn && updatedOn !== publishedOn && (
+                    <p class="gold-panel-updated">Updated {updatedOn}</p>
                 )
             }
         </header>
