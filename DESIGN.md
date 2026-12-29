@@ -236,7 +236,7 @@ Dark mode is automatically triggered by OS preferences (`prefers-color-scheme: d
 Rules:
 
 - Newsreader is self-hosted with its optical-size axis. Keep `font-optical-sizing: auto` so large titles use the sharp display cut and body text uses the sturdier text cut.
-- Load latin and latin-ext, so Polish characters such as those in "Cześć" never fall back to another font.
+- Load latin and latin-ext, so Polish characters such as those in "Cześć" never fall back to another font. The Polish letters are a 14 KB file of their own in `src/assets/fonts`, cut from the same font, so an ordinary page never needs the 87 KB latin-ext file. If the font version changes, cut them again: `pyftsubset newsreader-latin-ext-opsz-normal.woff2 --unicodes=U+0104-0107,U+0118-0119,U+0141-0144,U+015A-015B,U+0179-017C --layout-features='*' --flavor=woff2`, and the same for italic.
 - Body text has no tracking. Only headings and navigation are tightened.
 - Descriptions are muted, 1.25rem under a page title and 1.15rem in lists. Captions, the footer, and search results are 1rem, and case-study labels 1.05rem. Nothing goes below 0.95rem except superscript footnote numbers and code: Newsreader has a small x-height.
 - Tables use lining, tabular figures.
@@ -251,7 +251,7 @@ Layout is constrained and content-first:
 - Main reading width: **660** (content-max token).
 - Main column, including panels and hero images: up to **820** (main-max token), or **900** beside the compact sidebar. Article text stays at 660 in both.
 - Wide layout width: **1240** (wide-max token). The main column is centred in the space the sidebar leaves.
-- Below **768px**, the header and full-screen menu replace the sidebar.
+- Below **900px**, phones and tablets get the header and full-screen menu instead of the sidebar. From 640px the main column is centred at 720px, and the menu at 32rem.
 
 ### Mobile menu
 
@@ -262,22 +262,24 @@ The menu is a fixed, opaque layer at `100dvh`, with safe-area padding, and it sc
 The sidebar sits directly on the page background, with no panel. Order: photo and wordmark, search, Home, Blog, Work, About, Uses, Now, Contact Me, then the theme toggle and social links in one quiet row at the bottom.
 
 - Labels are Newsreader at 1.45rem, or 2.1rem in the mobile menu. Icons sit on one column and labels on another. The photo, the name, and the search rule start at the icons' left edge.
-- Search is a field, not a page. It is smaller and muted, ruled across its full width, and separated from Home by a large gap in the sidebar, the rail, and the mobile menu. The rule turns gold on focus. In the mobile menu, results push the pages down instead of covering them.
+- Search is a field, not a page. It is smaller and muted, ruled across its full width, and separated from Home by a large gap in the sidebar, the rail, and the mobile menu. The rule turns gold on focus. Results open beside the sidebar, so the pages stay in sight. In the mobile menu they push the pages down, show titles only, and scroll within a short area.
+- Escape clears a query first. The next Escape closes the menu. Results also close on a press outside or when focus moves on, and the number of results is announced politely.
 - The current section has `aria-current` and the highlighter line: under the label, or under the icon in the rail. Hover draws the same line in `--mark-soft`, a paler gold. There are no fills behind navigation rows.
 - The bottom row is muted. Its chevron collapses and expands the sidebar and points the way the sidebar will move.
 
 It is `position: fixed` at full viewport height, and `.site-grid` reserves its column with padding. Do not make it sticky: the end of the container then pushes it by a fraction of a pixel, and overscroll drags it.
 
-It has two states, on `html[data-sidebar]`:
+It exists from **900px** and has two states, on `html[data-sidebar]`:
 
-- **Expanded** (272px), the default from **1100px**.
-- **Compact** (76px), a rail and the default from 768px to 1099px. Icons stay on the same column as in the expanded version. Labels become tooltips on hover and keyboard focus. Social links are hidden.
+- **Expanded** (272px), the default.
+- **Compact** (76px), a rail that appears only when someone chooses it. Icons stay on the same column as in the expanded version. Labels become tooltips on hover and keyboard focus. Social links are hidden.
 
 Rules:
 
 - The toggle saves its choice in `localStorage` under `sidebar-preference`. An inline script in the head applies it before first paint.
-- A saved choice applies from **900px**, where both versions fit. From 768px to 899px the page starts with the rail, and expanding opens the sidebar over the page until Escape or a click outside. That is not saved.
-- Search in the rail expands the sidebar and focuses the field, also without saving.
+- Below 900px there is no sidebar and the saved choice has no effect. Do not bring back a sidebar that opens over the page.
+- Search in the rail expands the sidebar and focuses the field, without saving.
+- With a coarse pointer, the bottom controls are 44px. Expanded, they take two rows: the two controls, then the social links.
 - The width animates for 0.2s when a person toggles it (`html[data-sidebar-moving]`), never on page load, and not with reduced motion.
 - On short viewports the photo, rows, and gaps shrink. At 560px high or less the sidebar scrolls.
 
@@ -285,11 +287,21 @@ Rules:
 
 Phosphor Light (MIT), drawn inline by `Icon.astro` from the paths in `src/utils/icons.mjs`, where the licence is kept. Copy in only the icons in use. Strava has no Phosphor icon, so its logo is outlined to the same weight.
 
-Markdown keeps writing icons as `<i class="ri-mail-line" aria-hidden="true"></i>`. `rehype-icons.mjs` swaps them for the matching Phosphor drawing at build time, so add a mapping there before using a new one. The disabled Right Now feature still uses the Remix Icon font and loads it itself.
+Markdown keeps writing icons as `<i class="ri-mail-line" aria-hidden="true"></i>`. `rehype-icons.mjs` swaps them for the matching Phosphor drawing at build time, so add a mapping there before using a new one. The disabled Right Now feature still uses the Remix Icon font. `RightNowStyles.astro` links it and the rest of `right-now.css`, only where the feature renders.
 
 ### Lists
 
 Posts and selected work are typographic lists without thumbnails: a metadata line, then a Newsreader title and a grey description. The whole entry is clickable through a stretched title link, and tags are separate links above it. The blog index and tag pages group posts by year. Case studies on the Work page keep their images, because the images show the work.
+
+### Work outline
+
+Experience and education on the Work page follow the lists: no logos, boxes, dots, or timeline line. Years stand upright in an 8rem column, or above the role on phones. The role is the title. The company sits under it in full contrast, with the place and earlier titles muted and smaller, then one line of description and a "Case study" link. Years use an en dash on screen and "to" for screen readers.
+
+The facts live in the frontmatter of `src/content/pages/work.md` and are checked by the content schema. `WorkHistory.astro` stops the build if a case study does not exist or is a draft.
+
+### Endings
+
+An article ends with "More on [tag]": two posts, date and title only, then "All posts on [tag]". `src/utils/related-posts.ts` explains how the tag is chosen. Without two matches it becomes "More from the blog". A case study ends with the next one, in the order of the Work page, and "Back to Work". Endings use the list styles and need no JavaScript. Keep them free of newsletters, sharing buttons, images, reading statistics, and author boxes.
 
 ### Metadata line
 
@@ -322,6 +334,10 @@ The blog archive contains a mix of photography, product shots, screenshots, comp
 - Prefer a real photograph or purposeful editorial composition over a generic stock image.
 - Older hero images are historical content, not strict visual references. Use the recent 2025–2026 images as the stronger style signal.
 
+### Delivery
+
+Hero images, case-study thumbnails, the photo on Work, and the sidebar portrait are served as WebP in several widths through `srcset`, made at build time from the originals in `public/`. `src` stays the original, which the lightbox and social previews use. The main image of a page is never lazy-loaded.
+
 ## Elevation & Depth
 
 Depth is mostly flat. Hierarchy should come from:
@@ -339,7 +355,7 @@ The shape language is practical and soft-cornered where interactive:
 - Actions, tags, filters, and code copy have no box.
 - Inline code chips use a light rounding (`rounded.sm`).
 - Larger code surfaces use `rounded.md`.
-- The gold panel, hero images, and a photo that opens a page use `rounded.lg` (16px). Images inside text use `rounded.md`.
+- The gold panel, hero images, and the photo on Work use `rounded.lg` (16px). Images inside text use `rounded.md`.
 - Social icon carriers may use pill/circle treatments where needed.
 
 ## Components
@@ -354,11 +370,13 @@ Component behavior should follow these patterns across light and dark modes:
 - **Filters:** one line of italic tags, muted. The selected one is full text colour over the highlighter line, with `aria-current="page"`, no box, and no bold, so switching never moves the row.
 - **Actions (`.btn`):** the only button style, for calls to action, project links, back links, and "View all". A line of Newsreader at 1.4rem with a fine icon and the highlighter, so it reads as more than a body link. They share a baseline, with 2.5rem between them. The primary action comes first and has a 5px line instead of 3px. Hover, press, and focus fill it like any link.
 - **Text selection:** gold with black text, or black with gold text on the gold panel.
-- **Focus:** a 2px contrast-coloured outline, black on the gold panel.
+- **Focus:** a 2px contrast-coloured outline, black on the gold panel. It never changes the shape of the control. Round icon buttons draw it inside the circle, so it clears the site name at 320px. "Skip to content" is the first thing the keyboard reaches.
+- **Lightbox:** loads the original image, never narrower than on the page. It fills the screen on phones, and a tall image scrolls. The close button is a black disc with a white ring and icon, so it shows on any image.
 - **Dark mode shell:** page background near-black, text and icons off-white.
 - **Blockquotes:** Newsreader italic with a 3px gold edge and no fill.
 - **Metrics and case details:** a hairline above, small grey labels, no boxes.
 - **Separators:** light tertiary rule; quiet divider, not a focal line.
+- **Code blocks:** lines never wrap. They scroll sideways inside the block while Copy stays in its corner.
 - **Code (light):** subtle-surface background, black mono text.
 - **Code (dark):** dark neutral background, white mono text.
 
