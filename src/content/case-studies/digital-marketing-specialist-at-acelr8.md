@@ -29,11 +29,11 @@ metrics:
 * Led the company’s visual re-branding following the Sprint framework and design thinking principles
 * Managed the website on Contentful and blog on Ghost, later overseeing a full migration to Webflow
 
-### Tools:
+## Tools:
 
 Contentful, Ghost, Webflow, Figma, LinkedIn, Canva, Adobe Lightroom, Eventbrite
 
-### Examples of my work
+## Examples of my work
 
 * [Relocation Guide to Berlin](https://www.acelr8.com/resources/relocating-guide-to-berlin)
 * [Growing quantilope’s Tech Team in Hamburg](https://www.acelr8.com/success-stories/story-quantilope)

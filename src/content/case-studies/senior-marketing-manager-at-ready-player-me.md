@@ -29,11 +29,11 @@ metrics:
 * Owned the full content pipeline across blog, email, YouTube, podcast, short-form video, and newsletters
 * Managed relationships with PR agencies, designers, and SEM specialists; led multiple CMS migrations (Contentful → DatoCMS → Ghost → Webflow)
 
-### Tools:
+## Tools:
 
 Amplitude, Google Analytics, HubSpot, Webflow, Ghost, Figma, Discord, Zapier, ahrefs, SEMrush, Final Cut Pro, Canva
 
-### Examples of work:
+## Examples of work:
 
 * [Case study: Working With Faraway to Enable Industry-First, Two-Way Interoperability](https://readyplayer.me/blog/working-with-faraway-to-enable-industry-first-two-way-interoperability)
 * [Case study: Hiber’s New Angry Birds World Is One Of Their Most Engaging Yet](https://readyplayer.me/blog/hibers-new-angry-birds-world-is-one-of-their-most-engaging-yet)

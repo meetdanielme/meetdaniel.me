@@ -23,15 +23,15 @@ You can also follow me on [Bluesky](https://bsky.app/profile/meetdaniel.me), [Th
 
 ## Personal projects
 
-#### Active
+### Active
 
 - [Life After Anmeldung](https://medium.com/life-after-the-anmeldung) – my Berlin-focused blog on personal finance, credit card and travel points, and more
 
-#### Inactive
+### Inactive
 
 - [My archive](https://medium.com/daniel-marcinkowski) – a Medium publication with my older articles (mostly in Polish)
 
-- [My Y](http://youtube.com/@MarcinkowskiDaniel)[o](http://youtube.com/@MarcinkowskiDaniel)[uTube channel](http://youtube.com/@MarcinkowskiDaniel) – talking about smart home, tech, and productivity apps
+- [My YouTube channel](http://youtube.com/@MarcinkowskiDaniel) – talking about smart home, tech, and productivity apps
 
 - [Skonfigurowani](https://podcasts.apple.com/podcast/skonfigurowani/id1223799450) – one of my previous tech podcast projects (in Polish)
 

@@ -19,7 +19,7 @@ Things going on in my life right now. _Inspired by [nownownow.com](https://nowno
 
 ---
 
-# Then
+## Then
 
 Archival entries.
 

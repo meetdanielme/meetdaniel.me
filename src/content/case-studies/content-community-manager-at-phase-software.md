@@ -26,11 +26,11 @@ metrics:
 * Launched **Phase Magazine**, publishing 14 issues, growing traffic to 10,000 monthly views, and producing a companion podcast with designer interviews.
 * Represented Phase at design events across Berlin and Poland, giving talks at meetups and building industry presence
 
-### Tools:
+## Tools:
 
 Slack, WordPress, Facebook, Twitter, LinkedIn, Adobe Lightroom, Canva
 
-### Examples of my work
+## Examples of my work
 
 * [Are Our Design Tools Really Evolving? — { Future of Digital Design }](https://uxplanet.org/are-our-design-tools-really-evolving-future-of-digital-design-ec993e9dc13f)
 * [My design work for Phase (Dribbble)](https://dribbble.com/meetdanielme)
