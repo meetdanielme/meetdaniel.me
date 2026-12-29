@@ -83,7 +83,6 @@
     --base: #ffffff;
     --contrast: #000000;
     --primary: #eaaa00;
-    --primary-active: #b86e00;
     --surface: #f6f6f6;
     --subtle: #efefef;
     --muted: #52525b;
@@ -97,7 +96,6 @@
         --base: #070707;
         --contrast: #e8e4da;
         --primary: #eaaa00;
-        --primary-active: #d08a00;
         --surface: #141414;
         --subtle: #242424;
         --muted: #9c968b;
@@ -123,7 +121,6 @@ html[data-theme="dark"] {
     --base: #070707;
     --contrast: #e8e4da;
     --primary: #eaaa00;
-    --primary-active: #d08a00;
     --surface: #141414;
     --subtle: #242424;
     --muted: #9c968b;
@@ -135,7 +132,6 @@ html[data-theme="light"] {
     --base: #ffffff;
     --contrast: #000000;
     --primary: #eaaa00;
-    --primary-active: #b86e00;
     --surface: #f6f6f6;
     --subtle: #efefef;
     --muted: #52525b;
@@ -182,10 +178,8 @@ button:focus-visible {
    colour over a gold line that grows into a full highlight on hover. The line is
    a background, so it runs unbroken behind descenders and across wrapped lines. */
 .text-link,
-.prose a:not(.btn, .button),
-.btn-secondary,
-.button-secondary,
-.back-link,
+.prose a:not(.btn),
+.btn,
 .code-copy,
 .tag-link,
 .stretched-link,
@@ -201,17 +195,15 @@ button:focus-visible {
    the same amount. Do not add the sides with a box-shadow: it rounds to a
    different pixel height than the background and leaves notched corners. */
 .text-link,
-.prose a:not(.btn, .button),
-.btn-secondary,
-.button-secondary,
-.back-link,
+.prose a:not(.btn),
+.btn,
 .code-copy,
 .tag-link {
     --bleed: 0.08em;
     margin-inline: calc(var(--bleed) * -1);
     padding: 0.05em var(--bleed) 0.12em;
     background-position: 50% calc(100% - 0.06em);
-    background-size: calc(100% - 2 * var(--bleed)) 3px;
+    background-size: calc(100% - 2 * var(--bleed)) var(--line, 3px);
 }
 /* Tags have no line at rest, and title links draw theirs from the left */
 .tag-link {
@@ -235,24 +227,18 @@ button:focus-visible {
    match it. Base.astro sets data-pointer="touch" while a finger is in use, so a
    tap leaves nothing highlighted. Press and keyboard focus look the same. */
 :where(:root:not([data-pointer="touch"])) .text-link:hover,
-:where(:root:not([data-pointer="touch"])) .prose a:not(.btn, .button):hover,
-:where(:root:not([data-pointer="touch"])) .btn-secondary:hover,
-:where(:root:not([data-pointer="touch"])) .button-secondary:hover,
-:where(:root:not([data-pointer="touch"])) .back-link:hover,
+:where(:root:not([data-pointer="touch"])) .prose a:not(.btn):hover,
+:where(:root:not([data-pointer="touch"])) .btn:hover,
 :where(:root:not([data-pointer="touch"])) .code-copy:hover,
 :where(:root:not([data-pointer="touch"])) .tag-link:hover,
 .text-link:active,
-.prose a:not(.btn, .button):active,
-.btn-secondary:active,
-.button-secondary:active,
-.back-link:active,
+.prose a:not(.btn):active,
+.btn:active,
 .code-copy:active,
 .tag-link:active,
 .text-link:focus-visible,
-.prose a:not(.btn, .button):focus-visible,
-.btn-secondary:focus-visible,
-.button-secondary:focus-visible,
-.back-link:focus-visible,
+.prose a:not(.btn):focus-visible,
+.btn:focus-visible,
 .code-copy:focus-visible,
 .tag-link:focus-visible {
     background-position: 50% 100%;
@@ -281,24 +267,21 @@ button:focus-visible {
 }
 @media print, (forced-colors: active) {
     .text-link,
-    .prose a:not(.btn, .button),
-    .btn-secondary,
-    .button-secondary,
-    .back-link,
+    .prose a:not(.btn),
+    .btn,
     .tag-link {
         text-decoration: underline;
     }
 }
 @media (prefers-reduced-motion: no-preference) {
     .text-link,
-    .prose a:not(.btn, .button),
-    .btn-secondary,
-    .button-secondary,
-    .back-link,
+    .prose a:not(.btn),
+    .btn,
     .code-copy,
     .tag-link,
     .stretched-link,
     .section-heading-link,
+    .site-footer a,
     .nav-label,
     .nav-icon {
         transition:
@@ -471,9 +454,7 @@ button:focus-visible {
 /* Text-sized links with a 44px tall, 44px wide touch area */
 .tag-link::before,
 .code-copy::before,
-.btn-secondary::before,
-.button-secondary::before,
-.back-link::before {
+.btn::before {
     content: "";
     position: absolute;
     top: 50%;
@@ -965,71 +946,33 @@ html[data-sidebar="compact"] .sidebar .sidebar-toggle {
     width: 2.5rem;
 }
 
-/* Two buttons: a gold block, and a highlighted text link */
-.btn,
-.button,
-.back-link {
+/* One kind of action on the whole site: a line of text with a fine icon and the
+   highlighter, larger than a body link. The primary one comes first and has a
+   thicker line. */
+.btn {
     position: relative;
-    font-size: 1.25rem;
-    font-weight: 500;
-    line-height: 1.35;
-    text-decoration: none;
-}
-.btn-primary,
-.button-primary {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.55rem;
-    min-height: 3rem;
-    border-radius: 10px;
-    padding: 0.6rem 1.3rem;
-    background: var(--primary);
-    color: #000;
-    transition:
-        background-color 0.15s ease,
-        color 0.15s ease;
-}
-:where(:root:not([data-pointer="touch"])) .btn-primary:hover,
-:where(:root:not([data-pointer="touch"])) .button-primary:hover,
-.btn-primary:active,
-.button-primary:active,
-.btn-primary:focus-visible,
-.button-primary:focus-visible {
-    background: var(--contrast);
-    color: var(--base);
-}
-:is(.btn-primary, .button-primary):focus-visible {
-    border-radius: 10px;
-}
-.btn-secondary,
-.button-secondary,
-.back-link {
     display: inline-block;
-    align-self: center;
+    font-size: 1.4rem;
+    font-weight: 400;
+    line-height: 1.35;
 }
-:is(.btn, .button, .back-link) > .icon {
-    font-size: 1.15em;
+.btn-primary {
+    --line: 5px;
 }
-:is(.btn-primary, .button-primary) > .icon {
-    transform: translateY(-0.05em);
+.btn > :is(.icon, i) {
+    margin-right: 0.4rem;
+    font-size: 1.1em;
+    vertical-align: -0.2em;
 }
-:is(.btn-secondary, .button-secondary, .back-link) > .icon {
-    margin-right: 0.35rem;
-    vertical-align: -0.24em;
-}
-.btn-secondary.btn-trailing > .icon {
+.btn-trailing > .icon {
     margin-right: 0;
-    margin-left: 0.35rem;
+    margin-left: 0.4rem;
 }
 .prose p:has(> .btn) {
     display: flex;
     flex-wrap: wrap;
-    align-items: center;
-    gap: 1.25rem 1.75rem;
-}
-p:has(> .back-link) {
-    margin-bottom: 1.75rem;
+    align-items: baseline;
+    gap: 1rem 2.5rem;
 }
 
 code {
@@ -1248,7 +1191,7 @@ pre:has(.code-copy) {
 .prose > :first-child {
     margin-top: 0;
 }
-.prose a:not(.btn, .button) {
+.prose a:not(.btn) {
     font-weight: inherit;
 }
 .prose table {

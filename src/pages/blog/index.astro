@@ -18,7 +18,7 @@ const posts = (await getCollection("blog", ({ data }) => !data.draft)).sort(
             Notes and essays on technology, productivity, marketing, university,
             and trying to use the internet more intentionally.
         </p>
-        <a class="btn btn-secondary btn-trailing mt-3" href="/blog/tags/">Blog tags<Icon name="arrow-right" /></a>
+        <a class="btn btn-secondary btn-trailing mt-5" href="/blog/tags/">Blog tags<Icon name="arrow-right" /></a>
     </header>
     <PostArchive posts={posts} />
 </Base>

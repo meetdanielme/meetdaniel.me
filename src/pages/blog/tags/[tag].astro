@@ -29,7 +29,7 @@ const { tag, posts } = Astro.props;
     canonical={blogTagHref(tag)}
 >
     <header class="page-header">
-        <p><a class="back-link" href="/blog/tags/"><Icon name="arrow-left" />All tags</a></p>
+        <p class="mb-8"><a class="btn btn-secondary" href="/blog/tags/"><Icon name="arrow-left" />All tags</a></p>
         <h1 class="page-title">{tag}</h1>
     </header>
     <PostArchive posts={posts} />
