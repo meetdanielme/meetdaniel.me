@@ -21,7 +21,7 @@ export default defineConfig({
     }),
     shikiConfig: {
       theme: "github-light",
-      wrap: true,
+      wrap: false,
     },
   },
   integrations: [

@@ -103,7 +103,7 @@ const heroImageMetadata = getImageMetadata(post.data.heroImage);
     }
     <script is:inline>
         document.querySelectorAll("pre").forEach((pre) => {
-            if (pre.querySelector(".code-copy")) return;
+            if (pre.closest(".code-block")) return;
             const button = document.createElement("button");
             button.className = "code-copy";
             button.type = "button";
@@ -114,7 +114,10 @@ const heroImageMetadata = getImageMetadata(post.data.heroImage);
                 button.textContent = "Copied";
                 window.setTimeout(() => (button.textContent = "Copy"), 1800);
             });
-            pre.appendChild(button);
+            const block = document.createElement("div");
+            block.className = "code-block";
+            pre.replaceWith(block);
+            block.append(pre, button);
         });
         document
             .querySelectorAll('.prose a[href^="#fn"][href*="-"]')

@@ -195,6 +195,9 @@ const structuredData = {
         />
     </head>
     <body>
+        <a class="skip-link btn btn-primary" href="#main-content"
+            >Skip to content</a
+        >
         <div class="site-shell">
             <header class="mobile-header">
                 <button
@@ -384,7 +387,7 @@ const structuredData = {
                         }
                     </div>
                 </aside>
-                <main>
+                <main id="main-content" tabindex="-1">
                     <slot />
                     {
                         !hideFooter && (
@@ -585,10 +588,28 @@ const structuredData = {
                     ?.querySelector("figcaption")?.textContent;
                 return figureCaption?.trim() || image.alt || "";
             };
+            // Hero images are decorative on the page, but a button needs a name
+            const getLabel = (image) =>
+                image.alt || image.dataset.lightboxLabel || "";
             const openLightbox = (image) => {
                 if (!lightbox || !lightboxImage || !lightboxCaption) return;
-                lightboxImage.src = image.currentSrc || image.src;
-                lightboxImage.alt = image.alt || "";
+                // The original, not the smaller version from srcset. The enlarged
+                // image is never narrower than the one on the page.
+                lightboxImage.src = image.src;
+                lightboxImage.alt = getLabel(image);
+                const width =
+                    Number(image.getAttribute("width")) || image.naturalWidth;
+                const height =
+                    Number(image.getAttribute("height")) || image.naturalHeight;
+                lightboxImage.style.setProperty(
+                    "--page-width",
+                    `${image.clientWidth}px`,
+                );
+                lightboxImage.style.setProperty("--full-width", `${width}px`);
+                lightboxImage.style.setProperty(
+                    "--ratio",
+                    String(width / height || 1),
+                );
                 const caption = getCaption(image);
                 lightboxCaption.textContent = caption;
                 lightboxCaption.hidden = !caption;
@@ -606,8 +627,8 @@ const structuredData = {
                     image.setAttribute("role", "button");
                     image.setAttribute(
                         "aria-label",
-                        image.alt
-                            ? `Expand image: ${image.alt}`
+                        getLabel(image)
+                            ? `Expand image: ${getLabel(image)}`
                             : "Expand image",
                     );
                     image.addEventListener("click", () => openLightbox(image));
