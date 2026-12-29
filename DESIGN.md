@@ -295,7 +295,9 @@ Posts and selected work are typographic lists without thumbnails: a metadata lin
 
 ### Work outline
 
-Experience and education on the Work page follow the lists: no logos, boxes, dots, or timeline line. Years stand upright in an 8rem column, or above the role on phones. The role is the title. The company sits under it in full contrast, with the place and earlier titles muted and smaller, then one line of description and a "Case study" link. Years use an en dash on screen and "to" for screen readers.
+Experience and education on the Work page are one quiet list, a row per company: years, role, company, and a "Case study" link where one exists. No descriptions, places, earlier titles, logos, boxes, dots, or timeline line. The role is black at 1.2rem and the company is muted. "More details on LinkedIn" closes the experience list and carries the rest.
+
+From a column of 620px a row is one line: years in an 8rem column, then role and company, with the link at the right edge. Below that, on phones and in the narrow column beside the sidebar up to 975px, it is two lines: the role, then company, years, and link. The switch is a container query, because the sidebar makes the screen width misleading. Rows are 44px on one line, the same as the touch area of the link. Years use an en dash on screen and "to" for screen readers, and each link names its company for them.
 
 The facts live in the frontmatter of `src/content/pages/work.md` and are checked by the content schema. `WorkHistory.astro` stops the build if a case study does not exist or is a draft.
 
