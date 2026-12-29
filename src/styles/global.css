@@ -61,9 +61,9 @@
     font-family: "Newsreader Fallback";
     font-style: italic;
     src: local("Times New Roman Italic"), local("TimesNewRomanPS-ItalicMT");
-    size-adjust: 93%;
-    ascent-override: 79%;
-    descent-override: 28%;
+    size-adjust: 96%;
+    ascent-override: 76.5%;
+    descent-override: 27%;
     line-gap-override: 0%;
 }
 @font-face {
@@ -135,6 +135,7 @@ html {
     /* The highlighter: its ink, and the text colour on top of it */
     --mark: var(--primary);
     --mark-text: #000;
+    --mark-soft: color-mix(in srgb, var(--primary) 45%, var(--base));
     font-family: var(--font-sans);
     font-optical-sizing: auto;
     background: var(--base);
@@ -199,8 +200,10 @@ button:focus-visible {
 .btn-secondary,
 .button-secondary,
 .back-link,
+.code-copy,
 .tag-link,
 .stretched-link,
+.site-footer a,
 .section-heading-link {
     background-image: linear-gradient(var(--mark), var(--mark));
     background-repeat: no-repeat;
@@ -216,6 +219,7 @@ button:focus-visible {
 .btn-secondary,
 .button-secondary,
 .back-link,
+.code-copy,
 .tag-link {
     --bleed: 0.08em;
     margin-inline: calc(var(--bleed) * -1);
@@ -223,19 +227,13 @@ button:focus-visible {
     background-position: 50% calc(100% - 0.06em);
     background-size: calc(100% - 2 * var(--bleed)) 3px;
 }
-.text-link:focus-visible,
-.prose a:not(.btn, .button):focus-visible,
-.tag-link[aria-current="page"] {
-    background-position: 50% 100%;
-    background-size: 100% 100%;
-    color: var(--mark-text);
-}
 /* Tags have no line at rest, and title links draw theirs from the left */
 .tag-link {
     background-position: 50% 100%;
     background-size: 100% 0;
 }
 .stretched-link,
+.site-footer a,
 .section-heading-link {
     -webkit-box-decoration-break: clone;
     box-decoration-break: clone;
@@ -247,23 +245,43 @@ button:focus-visible {
 .page-title .stretched-link {
     background-position: 0 90%;
 }
-@media (hover: hover) {
-    .text-link:hover,
-    .prose a:not(.btn, .button):hover,
-    .btn-secondary:hover,
-    .button-secondary:hover,
-    .back-link:hover,
-    .tag-link:hover {
-        background-position: 50% 100%;
-        background-size: 100% 100%;
-        color: var(--mark-text);
-    }
-    .stretched-link:hover,
-    .section-heading-link:hover {
-        background-size: 100% 4px;
-    }
+/* Hover is never behind a (hover: hover) query: an iPad with a trackpad does not
+   match it. Base.astro sets data-pointer="touch" while a finger is in use, so a
+   tap leaves nothing highlighted. Press and keyboard focus look the same. */
+:where(:root:not([data-pointer="touch"])) .text-link:hover,
+:where(:root:not([data-pointer="touch"])) .prose a:not(.btn, .button):hover,
+:where(:root:not([data-pointer="touch"])) .btn-secondary:hover,
+:where(:root:not([data-pointer="touch"])) .button-secondary:hover,
+:where(:root:not([data-pointer="touch"])) .back-link:hover,
+:where(:root:not([data-pointer="touch"])) .code-copy:hover,
+:where(:root:not([data-pointer="touch"])) .tag-link:hover,
+.text-link:active,
+.prose a:not(.btn, .button):active,
+.btn-secondary:active,
+.button-secondary:active,
+.back-link:active,
+.code-copy:active,
+.tag-link:active,
+.text-link:focus-visible,
+.prose a:not(.btn, .button):focus-visible,
+.btn-secondary:focus-visible,
+.button-secondary:focus-visible,
+.back-link:focus-visible,
+.code-copy:focus-visible,
+.tag-link:focus-visible {
+    background-position: 50% 100%;
+    background-size: 100% 100%;
+    color: var(--mark-text);
 }
-.stretched-link:focus-visible {
+:where(:root:not([data-pointer="touch"])) .stretched-link:hover,
+:where(:root:not([data-pointer="touch"])) .section-heading-link:hover,
+:where(:root:not([data-pointer="touch"])) .site-footer a:hover,
+.stretched-link:active,
+.section-heading-link:active,
+.site-footer a:active,
+.stretched-link:focus-visible,
+.site-footer a:focus-visible,
+.section-heading-link:focus-visible {
     background-size: 100% 4px;
 }
 .text-link code,
@@ -291,13 +309,20 @@ button:focus-visible {
     .btn-secondary,
     .button-secondary,
     .back-link,
+    .code-copy,
     .tag-link,
     .stretched-link,
-    .section-heading-link {
+    .section-heading-link,
+    .nav-label,
+    .nav-icon {
         transition:
             background-position 0.18s ease-out,
             background-size 0.18s ease-out,
             color 0.12s ease-out;
+    }
+    /* A tap is short: show the pressed state at once */
+    :is(a, button):active {
+        transition-duration: 0s;
     }
 }
 
@@ -413,12 +438,18 @@ button:focus-visible {
     flex-wrap: wrap;
     align-items: baseline;
     gap: 0.15rem 1.1rem;
-    font-size: 1.05rem;
-    font-weight: 600;
-    line-height: 1.6;
 }
-.meta-line > span {
-    font-weight: 400;
+/* Dates upright, tags italic, otherwise the same */
+.meta-line,
+.page-updated {
+    font-family: var(--font-serif);
+    font-size: 1.2rem;
+    font-weight: 450;
+    line-height: 1.4;
+    letter-spacing: 0;
+}
+.meta-line > :is(time, span) {
+    white-space: nowrap;
 }
 .meta-line + .list-title {
     margin-top: 0.3rem;
@@ -454,6 +485,7 @@ button:focus-visible {
 }
 /* Text-sized links with a 44px tall, 44px wide touch area */
 .tag-link::before,
+.code-copy::before,
 .btn-secondary::before,
 .button-secondary::before,
 .back-link::before {
@@ -469,10 +501,12 @@ button:focus-visible {
 /* Typographic lists: posts and selected work */
 .list-heading {
     border-bottom: 1px solid var(--rule);
-    padding-bottom: 0.75rem;
-    font-size: 1rem;
-    font-weight: 600;
-    line-height: 1.4;
+    padding-bottom: 0.6rem;
+    font-family: var(--font-serif);
+    font-size: 1.4rem;
+    font-weight: 500;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
 }
 .entry-group + .entry-group {
     margin-top: 4rem;
@@ -539,21 +573,19 @@ img {
 }
 .mobile-nav {
     margin-top: 1.5rem;
-    --icon-cell: 2.75rem;
+    --icon-cell: 2rem;
     --row: 3.25rem;
 }
 .mobile-nav .nav-link {
-    font-family: var(--font-serif);
+    gap: 0.9rem;
     font-size: 2.1rem;
-    font-weight: 400;
-    line-height: 1.1;
     letter-spacing: -0.025em;
 }
 .mobile-nav .nav-icon {
-    font-size: 1.45rem;
+    font-size: 1.75rem;
 }
 .mobile-nav .search-box {
-    margin-bottom: 0.75rem;
+    margin-bottom: 1.75rem;
 }
 .mobile-menu-footer {
     display: grid;
@@ -568,23 +600,40 @@ img {
     margin-inline: auto;
     padding: 1.25rem 1.25rem 0;
 }
+.icon {
+    display: inline-block;
+    flex: none;
+}
+.icon-outlined {
+    overflow: visible;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.15;
+    stroke-linejoin: round;
+}
+html[data-theme="dark"] .theme-toggle > .icon:first-child,
+html:not([data-theme="dark"]) .theme-toggle > .icon + .icon {
+    display: none;
+}
 .sidebar {
     display: none;
 }
 
-/* Navigation rows: one icon column and one label column, shared by search, the
-   pages, the rail and the mobile menu */
-.nav-link,
-.search-input-wrap {
+/* Navigation rows: one icon column and one label column, shared by the pages,
+   the rail and the mobile menu */
+.nav-link {
+    position: relative;
     display: flex;
     align-items: center;
     gap: 0.6rem;
     width: 100%;
     min-height: var(--row);
-}
-.nav-link {
-    position: relative;
     color: var(--contrast);
+    font-family: var(--font-serif);
+    font-size: 1.45rem;
+    font-weight: 400;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
     text-align: left;
 }
 .nav-icon {
@@ -593,24 +642,37 @@ img {
     align-items: center;
     justify-content: center;
     height: var(--icon-cell);
-    border-radius: 10px;
-    font-size: 1.3rem;
-    /* The icon font has one weight; inheriting 600 would smear it */
-    font-weight: 400;
-    line-height: 1;
+    font-size: 1.55rem;
+}
+/* Centres the drawing on the capitals rather than on the line box */
+.nav-link .nav-icon > .icon {
+    transform: translateY(-0.09em);
+}
+/* The current page carries the highlighter line, hovering a softer one */
+.nav-label {
+    padding-bottom: 0.06em;
+    background: linear-gradient(var(--mark), var(--mark)) 0 100% / 0 3px
+        no-repeat;
+}
+:where(:root:not([data-pointer="touch"])) .nav-link:hover,
+.nav-link:active,
+.nav-link:focus-visible {
+    --mark: var(--mark-soft);
+}
+:where(:root:not([data-pointer="touch"])) .nav-link:hover .nav-label,
+.nav-link:active .nav-label,
+.nav-link:focus-visible .nav-label {
+    background-size: 100% 3px;
+}
+.nav-link[aria-current] {
+    --mark: var(--primary);
+}
+.nav-link[aria-current] .nav-label {
+    background-size: 100% 3px;
 }
 .nav-link:focus-visible {
-    border-radius: 10px;
+    border-radius: 8px;
     outline-offset: 0;
-}
-@media (hover: hover) {
-    .nav-link:hover .nav-icon {
-        background: var(--subtle);
-    }
-}
-.nav-link[aria-current] .nav-icon {
-    background: var(--primary);
-    color: #000;
 }
 .nav-new-dot {
     width: 0.55rem;
@@ -620,20 +682,17 @@ img {
     box-shadow: 0 0 0 3px rgba(234, 170, 0, 0.18);
 }
 
-/* Sidebar: expanded, or a 76px rail with the icons in the same place */
-.sidebar {
-    --icon-cell: 2.5rem;
-    --row: 2.75rem;
-    --inset: 18px;
+/* Sidebar: expanded, or a 76px rail with the icons in the same place. It is
+   fixed, so nothing about scrolling can move it, and the grid reserves its
+   column. */
+:root {
     --rail: 76px;
-    --expanded: 272px;
+    --sidebar-expanded: 272px;
+    --sidebar: var(--sidebar-expanded);
     --gutter: 2.75rem;
 }
-.sidebar-head {
-    position: relative;
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
+html[data-sidebar="compact"] {
+    --sidebar: var(--rail);
 }
 .profile-link {
     display: grid;
@@ -653,11 +712,6 @@ img {
     line-height: 1.02;
     letter-spacing: -0.025em;
 }
-.sidebar .nav-link {
-    font-size: 1.125rem;
-    font-weight: 600;
-    line-height: 1.4;
-}
 .sidebar-footer {
     display: flex;
     align-items: center;
@@ -665,53 +719,67 @@ img {
 }
 .sidebar-search-open,
 .rail-tip,
-html[data-sidebar="compact"] .ri-sidebar-fold-line,
-html[data-sidebar="expanded"] .ri-sidebar-unfold-line,
-html[data-sidebar="compact"] .sidebar :is(.search-box, .profile-name, .social-link) {
+html[data-sidebar="compact"]
+    .sidebar
+    :is(.search-box, .profile-name, .social-link) {
     display: none;
 }
+html[data-sidebar="compact"] .sidebar-toggle .icon {
+    transform: rotate(180deg);
+}
 @media (min-width: 768px) {
+    html {
+        /* The rubber band at either end would drag the sidebar along */
+        overscroll-behavior-y: none;
+    }
     .mobile-header {
         display: none;
     }
     .site-grid {
-        display: flex;
-        align-items: flex-start;
-        padding: 0 2rem 0 0.5rem;
+        padding: 0 2rem 0 calc(0.5rem + var(--sidebar) + var(--gutter));
     }
     .site-grid > main {
-        flex: 0 1 820px;
-        min-width: 0;
+        max-width: 820px;
         margin-inline: auto;
         padding-top: 3rem;
     }
     html[data-sidebar="compact"] .site-grid > main {
-        flex-basis: 900px;
+        max-width: 900px;
     }
     .sidebar {
-        position: sticky;
+        --icon-cell: 2.5rem;
+        --row: 2.9rem;
+        --inset: 18px;
+        position: fixed;
         /* Above the main column, so tooltips and results can open over it */
         z-index: 10;
         top: 0;
+        /* The left edge of .site-grid, which is centred at 1240px */
+        left: calc(max(0px, (100% - 1240px) / 2) + 0.5rem);
         display: flex;
-        flex: 0 0 auto;
         flex-direction: column;
-        gap: 1.75rem;
-        width: var(--expanded);
+        gap: 2rem;
+        width: var(--sidebar);
         height: 100vh;
-        margin-right: var(--gutter);
+        height: 100dvh;
         padding: 2.5rem 0 1.5rem var(--inset);
         background: var(--base);
     }
-    html[data-sidebar="compact"] .sidebar {
-        gap: 1.25rem;
-        width: var(--rail);
-        padding-right: var(--inset);
+    .sidebar .search-box,
+    .sidebar-search-open {
+        margin-bottom: 2rem;
     }
-    html[data-sidebar="compact"] .sidebar-head {
-        flex-direction: column;
-        align-items: center;
-        gap: 0.75rem;
+    /* The photo, the name and the search rule start where the icons do. The
+       icons themselves keep their place when the sidebar folds. */
+    html:not([data-sidebar="compact"]) .sidebar .profile-link,
+    html:not([data-sidebar="compact"]) .sidebar .search-box {
+        margin-left: 0.65rem;
+    }
+    .sidebar .search-input-wrap .nav-icon {
+        margin-left: -0.65rem;
+    }
+    html[data-sidebar="compact"] .sidebar {
+        padding-right: var(--inset);
     }
     html[data-sidebar="compact"] .profile-image {
         width: 40px;
@@ -719,6 +787,23 @@ html[data-sidebar="compact"] .sidebar :is(.search-box, .profile-name, .social-li
     }
     html[data-sidebar="compact"] .sidebar-search-open {
         display: flex;
+    }
+    html[data-sidebar="compact"] .sidebar-footer {
+        flex-direction: column;
+    }
+    /* In the rail the line sits under the icon */
+    html[data-sidebar="compact"] .sidebar .nav-icon {
+        background: linear-gradient(var(--mark), var(--mark)) 50% calc(100% - 3px) /
+            0 3px no-repeat;
+    }
+    html[data-sidebar="compact"] .sidebar .nav-link[aria-current] .nav-icon,
+    html[data-sidebar="compact"] .sidebar .nav-link:active .nav-icon,
+    html[data-sidebar="compact"] .sidebar .nav-link:focus-visible .nav-icon,
+    html[data-sidebar="compact"]:not([data-pointer="touch"])
+        .sidebar
+        .nav-link:hover
+        .nav-icon {
+        background-size: 1.4rem 3px;
     }
     /* Labels become tooltips. They stay in the page, so every icon keeps its
        accessible name. */
@@ -730,17 +815,22 @@ html[data-sidebar="compact"] .sidebar :is(.search-box, .profile-name, .social-li
         display: block;
         transform: translateY(-50%);
         border-radius: 8px;
-        padding: 0.35rem 0.7rem;
+        padding: 0.35rem 0.75rem;
         background: var(--contrast);
         color: var(--base);
-        font: 600 0.95rem / 1.3 var(--font-sans);
+        font: 400 1.1rem / 1.3 var(--font-serif);
+        letter-spacing: 0;
         white-space: nowrap;
         opacity: 0;
         pointer-events: none;
     }
     html[data-sidebar="compact"]
         .sidebar
-        :is(.nav-link, .icon-button):is(:hover, :focus-visible)
+        :is(.nav-link, .icon-button):focus-visible
+        > :is(.nav-label, .rail-tip),
+    html[data-sidebar="compact"]:not([data-pointer="touch"])
+        .sidebar
+        :is(.nav-link, .icon-button):hover
         > :is(.nav-label, .rail-tip) {
         opacity: 1;
     }
@@ -750,25 +840,32 @@ html[data-sidebar="compact"] .sidebar :is(.search-box, .profile-name, .social-li
         right: 0.1rem;
     }
 }
-/* Too narrow for both: the full sidebar opens over the page */
+/* Too narrow for both: the grid keeps the rail's column, and the full sidebar
+   opens over the page */
 @media (min-width: 768px) and (max-width: 899px) {
-    .sidebar {
+    :root {
         --gutter: 1.5rem;
     }
+    .site-grid {
+        padding-left: calc(0.5rem + var(--rail) + var(--gutter));
+    }
+    .site-grid > main {
+        max-width: 900px;
+    }
     html[data-sidebar="expanded"] .sidebar {
-        margin-right: calc(var(--gutter) + var(--rail) - var(--expanded));
         padding-right: 1rem;
         box-shadow: 1px 0 0 var(--rule);
     }
-    html[data-sidebar="expanded"] .site-grid > main {
-        flex-basis: 900px;
-    }
 }
-@media (min-width: 768px) and (max-height: 700px) {
+@media (min-width: 768px) and (max-height: 780px) {
     .sidebar {
         --row: 2.5rem;
-        gap: 1rem;
+        gap: 1.25rem;
         padding-block: 1.25rem 1rem;
+    }
+    .sidebar .search-box,
+    .sidebar-search-open {
+        margin-bottom: 1.25rem;
     }
     .profile-image {
         width: 48px;
@@ -782,21 +879,22 @@ html[data-sidebar="compact"] .sidebar :is(.search-box, .profile-name, .social-li
         font-size: 1.35rem;
     }
 }
-@media (min-width: 768px) and (max-height: 560px) {
+@media (min-width: 768px) and (max-height: 580px) {
     .sidebar {
         overflow-y: auto;
+        overscroll-behavior: contain;
     }
 }
 @media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
-    .sidebar,
-    .profile-image {
+    html[data-sidebar-moving] .sidebar,
+    html[data-sidebar-moving] .site-grid,
+    html[data-sidebar-moving] .site-grid > main,
+    html[data-sidebar-moving] .profile-image {
         transition:
             width 0.2s ease-out,
             height 0.2s ease-out,
-            margin 0.2s ease-out;
-    }
-    .site-grid > main {
-        transition: flex-basis 0.2s ease-out;
+            padding 0.2s ease-out,
+            max-width 0.2s ease-out;
     }
 }
 .site-footer {
@@ -810,13 +908,17 @@ html[data-sidebar="compact"] .sidebar :is(.search-box, .profile-name, .social-li
     border: 0;
     border-top: 1px solid var(--rule);
 }
-.site-footer a {
-    display: inline-flex;
-    align-items: center;
-    min-height: 2.75rem;
+.site-footer p {
+    margin-top: 1.25rem;
 }
-.site-footer a:hover {
-    color: var(--accent-text);
+.site-footer a {
+    position: relative;
+    display: inline-block;
+}
+.site-footer a::before {
+    content: "";
+    position: absolute;
+    inset: -0.75rem -0.5rem;
 }
 .icon-button,
 .social-link {
@@ -828,21 +930,17 @@ html[data-sidebar="compact"] .sidebar :is(.search-box, .profile-name, .social-li
     height: 2.75rem;
     border-radius: 999px;
     color: var(--contrast);
-    font-size: 1.3rem;
+    font-size: 1.5rem;
     cursor: pointer;
     transition:
         background-color 0.15s ease,
         color 0.15s ease;
 }
-@media (hover: hover) {
-    .icon-button:hover,
-    .social-link:hover {
-        background: var(--primary);
-        color: #000;
-    }
-}
-.icon-button:active {
-    background: var(--primary-active);
+:where(:root:not([data-pointer="touch"])) .icon-button:hover,
+:where(:root:not([data-pointer="touch"])) .social-link:hover,
+.icon-button:active,
+.social-link:active {
+    background: var(--primary);
     color: #000;
 }
 .mobile-header .icon-button:first-child,
@@ -858,28 +956,33 @@ html[data-sidebar="compact"] .sidebar :is(.search-box, .profile-name, .social-li
     align-items: center;
 }
 .mobile-menu .social-links {
-    margin-left: -0.1rem;
+    margin-left: -0.4rem;
 }
 .sidebar .icon-button,
 .sidebar .social-link {
-    width: var(--icon-cell);
-    height: var(--icon-cell);
-    font-size: 1.15rem;
+    flex: 0 1 auto;
+    width: 2.2rem;
+    height: 2.5rem;
+    font-size: 1.3rem;
 }
-.sidebar .icon-button {
-    flex: 0 0 var(--icon-cell);
-}
-.sidebar :is(.icon-button, .social-link):not(:hover) {
+:where(.sidebar) .icon-button,
+:where(.sidebar) .social-link {
     color: var(--muted);
 }
+/* Centred on the icon column above */
+.sidebar .theme-toggle,
+html[data-sidebar="compact"] .sidebar .sidebar-toggle {
+    flex: none;
+    width: 2.5rem;
+}
 
-/* Two buttons: a solid pill, and a highlighted text link */
+/* Two buttons: a gold block, and a highlighted text link */
 .btn,
 .button,
 .back-link {
     position: relative;
     font-family: var(--font-serif);
-    font-size: 1.2rem;
+    font-size: 1.25rem;
     font-weight: 500;
     line-height: 1.35;
     letter-spacing: 0;
@@ -892,28 +995,25 @@ html[data-sidebar="compact"] .sidebar :is(.search-box, .profile-name, .social-li
     justify-content: center;
     gap: 0.55rem;
     min-height: 3rem;
-    border-radius: 999px;
-    padding: 0.6rem 1.6rem;
-    background: var(--contrast);
-    color: var(--base);
+    border-radius: 10px;
+    padding: 0.6rem 1.3rem;
+    background: var(--primary);
+    color: #000;
     transition:
         background-color 0.15s ease,
         color 0.15s ease;
 }
-.btn-primary:focus-visible,
-.button-primary:focus-visible,
+:where(:root:not([data-pointer="touch"])) .btn-primary:hover,
+:where(:root:not([data-pointer="touch"])) .button-primary:hover,
 .btn-primary:active,
-.button-primary:active {
-    background: var(--primary);
-    color: #000;
-    border-radius: 999px;
+.button-primary:active,
+.btn-primary:focus-visible,
+.button-primary:focus-visible {
+    background: var(--contrast);
+    color: var(--base);
 }
-@media (hover: hover) {
-    .btn-primary:hover,
-    .button-primary:hover {
-        background: var(--primary);
-        color: #000;
-    }
+:is(.btn-primary, .button-primary):focus-visible {
+    border-radius: 10px;
 }
 .btn-secondary,
 .button-secondary,
@@ -921,15 +1021,28 @@ html[data-sidebar="compact"] .sidebar :is(.search-box, .profile-name, .social-li
     display: inline-block;
     align-self: center;
 }
+:is(.btn, .button, .back-link) > .icon {
+    font-size: 1.15em;
+}
+:is(.btn-primary, .button-primary) > .icon {
+    transform: translateY(-0.05em);
+}
+:is(.btn-secondary, .button-secondary, .back-link) > .icon {
+    margin-right: 0.35rem;
+    vertical-align: -0.24em;
+}
+.btn-secondary.btn-trailing > .icon {
+    margin-right: 0;
+    margin-left: 0.35rem;
+}
+.prose p:has(> .btn) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1.25rem 1.75rem;
+}
 p:has(> .back-link) {
     margin-bottom: 1.75rem;
-}
-.btn-primary + .btn-secondary {
-    margin-inline-start: 0.75rem;
-}
-:is(.btn-secondary, .button-secondary, .back-link) > i {
-    margin-right: 0.4rem;
-    vertical-align: -0.08em;
 }
 
 code {
@@ -955,69 +1068,67 @@ pre code {
 }
 .code-copy {
     position: absolute;
-    top: 0.6rem;
-    right: 0.6rem;
-    border-radius: 999px;
-    padding: 0.3rem 0.85rem 0.25rem;
-    background: var(--contrast);
-    color: var(--base);
-    font: 500 1rem / 1.3 var(--font-serif);
+    top: 0.75rem;
+    right: 1rem;
+    color: var(--contrast);
+    font: 500 1.1rem / 1.35 var(--font-serif);
     cursor: pointer;
-    transition:
-        background-color 0.15s ease,
-        color 0.15s ease;
 }
-.code-copy:hover,
-.code-copy:focus-visible {
-    background: var(--primary);
-    color: #000;
-    border-radius: 999px;
-}
-@media (max-width: 899px), (pointer: coarse) {
-    .code-copy {
-        min-width: 2.75rem;
-        min-height: 2.75rem;
-    }
-    pre:has(.code-copy) {
-        padding-top: 3.75rem;
-    }
+pre:has(.code-copy) {
+    padding-top: 3rem;
 }
 
 .search-box {
     position: relative;
 }
+/* A field, not another page: smaller, muted, and ruled across its full width */
 .search-input-wrap {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    min-height: 2.75rem;
+    border-bottom: 1px solid var(--muted);
+    color: var(--muted);
+}
+.search-input-wrap:focus-within {
+    border-bottom-color: var(--primary);
+    box-shadow: 0 2px 0 var(--primary);
     color: var(--contrast);
 }
-/* The rule under the label column is what makes this row read as a field */
 .search-input-wrap input {
     flex: 1;
     min-width: 0;
-    height: 2.25rem;
     border: 0;
-    border-bottom: 1px solid var(--muted);
-    border-radius: 0;
     outline: 0;
     padding: 0;
     background: transparent;
     color: var(--contrast);
-    font: inherit;
-    font-size: 1rem;
-}
-.search-input-wrap input:focus {
-    border-bottom-color: var(--primary);
-    box-shadow: 0 2px 0 var(--primary);
+    font: 400 1.1rem var(--font-serif);
 }
 .search-input-wrap input::-webkit-search-cancel-button {
-    filter: grayscale(1);
+    --x: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cpath d='M204.24,195.76a6,6,0,1,1-8.48,8.48L128,136.49,60.24,204.24a6,6,0,0,1-8.48-8.48L119.51,128,51.76,60.24a6,6,0,0,1,8.48-8.48L128,119.51l67.76-67.75a6,6,0,0,1,8.48,8.48L136.49,128Z'/%3E%3C/svg%3E");
+    width: 1.1rem;
+    height: 1.1rem;
+    background: var(--muted);
+    -webkit-mask: var(--x) center / contain no-repeat;
+    mask: var(--x) center / contain no-repeat;
+    -webkit-appearance: none;
+    appearance: none;
+    cursor: pointer;
 }
 .search-input-wrap input::placeholder {
     color: var(--muted);
     opacity: 1;
 }
+.search-input-wrap .nav-icon {
+    font-size: 1.35rem;
+}
+.mobile-nav .search-input-wrap {
+    gap: 0.9rem;
+    min-height: 3rem;
+}
 .mobile-nav .search-input-wrap input {
-    height: 2.75rem;
-    font-size: 1.125rem;
+    font-size: 1.3rem;
 }
 .search-results {
     position: absolute;
@@ -1030,6 +1141,18 @@ pre code {
     border-radius: 12px;
     background: var(--base);
     padding: 0.5rem;
+}
+/* In the menu there is nothing to float over, so results push the pages down */
+.mobile-nav .search-results {
+    position: static;
+    max-height: none;
+    margin-top: 0.5rem;
+    border: 0;
+    border-radius: 0;
+    padding: 0;
+}
+.mobile-nav .search-result {
+    padding-inline: 0;
 }
 /* Let results spread past the sidebar unless it scrolls */
 @media (min-width: 768px) and (min-height: 561px) {
@@ -1045,14 +1168,23 @@ pre code {
     border-radius: 8px;
     color: var(--contrast);
 }
-.search-result:hover {
+.search-result:hover,
+.search-result:focus-visible {
     background: var(--surface);
     color: var(--contrast);
+}
+.search-result strong {
+    font-family: var(--font-serif);
+    font-size: 1.2rem;
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: 0;
 }
 .search-result span,
 .search-result small {
     color: var(--muted);
-    font-size: 0.75rem;
+    font-size: 0.85rem;
+    line-height: 1.45;
 }
 .search-empty {
     margin: 0;
@@ -1220,7 +1352,7 @@ pre code {
     background: var(--surface);
     padding: 1rem;
 }
-.prose .content-embed-card i {
+.prose .content-embed-card .icon {
     color: var(--accent-text);
     font-size: 1.6rem;
     line-height: 1;
@@ -1230,9 +1362,7 @@ pre code {
 }
 .prose .content-embed-label {
     color: var(--muted);
-    font-size: 0.78rem;
-    font-weight: 800;
-    text-transform: uppercase;
+    font-size: 0.9rem;
 }
 .prose .image-grid {
     display: grid;
@@ -1315,12 +1445,23 @@ pre code {
     margin-top: 1.25rem;
 }
 .case-filter .tag-link {
+    color: var(--muted);
     font-size: 1.35rem;
 }
+/* The chosen filter carries the line at rest, like the current page does */
 .tag-filter[aria-current="page"] {
-    --bleed: 0.3em;
-    margin-inline: 0;
-    font-weight: 600;
+    background-position: 50% calc(100% - 0.06em);
+    background-size: calc(100% - 2 * var(--bleed)) 3px;
+}
+.case-filter .tag-link[aria-current="page"] {
+    color: var(--contrast);
+}
+:where(:root:not([data-pointer="touch"])) .case-filter .tag-link:hover,
+.case-filter .tag-link:active,
+.case-filter .tag-link:focus-visible {
+    background-position: 50% 100%;
+    background-size: 100% 100%;
+    color: var(--mark-text);
 }
 .tag-index .tag-link {
     font-size: 1.6rem;
@@ -1330,15 +1471,15 @@ pre code {
 }
 .tag-count {
     color: var(--muted);
-    font: 600 0.9rem var(--font-sans);
+    font: 400 1.05rem var(--font-serif);
 }
-.tag-link:hover .tag-count {
+:where(:root:not([data-pointer="touch"])) .tag-link:hover .tag-count,
+.tag-link:active .tag-count,
+.tag-link:focus-visible .tag-count {
     color: inherit;
 }
 .page-updated {
     margin-top: 1rem;
-    color: var(--muted);
-    font-size: 0.95rem;
 }
 .page-hero-image {
     width: 100%;
@@ -1348,7 +1489,9 @@ pre code {
 }
 .page-hero-image,
 .post-hero-image,
-.case-hero-image {
+.case-hero-image,
+/* A photo opening the page inside the text, as on Work */
+.prose > :first-child > img:only-child {
     border-radius: 16px;
 }
 .case-section {
@@ -2197,7 +2340,10 @@ pre code {
     font-size: 0.9rem;
 }
 .case-detail-grid dd {
-    font-weight: 600;
+    font-family: var(--font-serif);
+    font-size: 1.3rem;
+    line-height: 1.3;
+    letter-spacing: 0;
 }
 .metrics-grid div {
     display: flex;
