@@ -15,64 +15,83 @@ colors:
   muted-hover-dark: "#CCCCCC"
   code-dark-surface: "#2E2E2E"
 typography:
-  h1:
-    fontFamily: Figtree
-    fontSize: 2.5rem
-    fontWeight: 700
-    lineHeight: 1.2em
-    letterSpacing: 0em
-  h2:
-    fontFamily: Figtree
-    fontSize: 2rem
-    fontWeight: 700
-    lineHeight: 1.2em
-    letterSpacing: 0em
-  h3:
-    fontFamily: Figtree
-    fontSize: 1.5625rem
-    fontWeight: 700
-    lineHeight: 1.2em
-    letterSpacing: 0em
-  h4:
-    fontFamily: Figtree
-    fontSize: 1.25rem
-    fontWeight: 700
-    lineHeight: 1.2em
+  page-title:
+    fontFamily: Newsreader
+    fontSize: clamp(2.75rem, 6vw, 5.25rem)
+    fontWeight: 400
+    lineHeight: 1
+    letterSpacing: -0.035em
+  page-title-long:
+    fontFamily: Newsreader
+    fontSize: clamp(2.5rem, 5vw, 4.25rem)
+    fontWeight: 400
+    lineHeight: 1.02
+    letterSpacing: -0.03em
+  list-title:
+    fontFamily: Newsreader
+    fontSize: clamp(1.65rem, 3vw, 2.1rem)
+    fontWeight: 400
+    lineHeight: 1.12
+    letterSpacing: -0.02em
+  wordmark:
+    fontFamily: Newsreader
+    fontSize: 1.75rem
+    fontWeight: 400
+    lineHeight: 1.02
+    letterSpacing: -0.025em
+  article-h2:
+    fontFamily: Newsreader
+    fontSize: clamp(2rem, 4vw, 2.3rem)
+    fontWeight: 400
+    lineHeight: 1.1
+    letterSpacing: -0.025em
+  article-h3:
+    fontFamily: Newsreader
+    fontSize: 1.75rem
+    fontWeight: 400
+    lineHeight: 1.15
+    letterSpacing: -0.02em
+  article-h4:
+    fontFamily: Newsreader
+    fontSize: 1.35rem
+    fontWeight: 500
+    lineHeight: 1.25
+    letterSpacing: -0.01em
+  body-reading:
+    fontFamily: Newsreader
+    fontSize: clamp(1.2rem, 1.1rem + 0.4vw, 1.3rem)
+    fontWeight: 400
+    lineHeight: 1.55
     letterSpacing: 0em
   body-md:
     fontFamily: Figtree
     fontSize: 1rem
     fontWeight: 400
-    lineHeight: 1.2em
+    lineHeight: 1.5
     letterSpacing: 0.01em
-  body-reading:
-    fontFamily: Figtree
-    fontSize: 1rem
-    fontWeight: 400
-    lineHeight: 1.6em
-    letterSpacing: 0.02em
   body-bold:
     fontFamily: Figtree
     fontSize: 1rem
     fontWeight: 700
-    lineHeight: 1.2em
+    lineHeight: 1.2
     letterSpacing: 0.01em
   caption-sm:
     fontFamily: Figtree
-    fontSize: 0.875rem
-    fontWeight: 700
-    lineHeight: 1.2em
+    fontSize: 0.9rem
+    fontWeight: 400
+    lineHeight: 1.45
     letterSpacing: 0.01em
   code-sm:
-    fontFamily: IBM Plex Mono
-    fontSize: 0.875rem
+    fontFamily: JetBrains Mono
+    fontSize: 0.95rem
     fontWeight: 400
-    lineHeight: 1.3em
+    lineHeight: 1.6
     letterSpacing: 0em
 rounded:
   none: 0px
   sm: 4px
   md: 8px
+  lg: 16px
   pill: 9999px
 spacing:
   xs: 0.44rem
@@ -81,8 +100,10 @@ spacing:
   lg: 2rem
   xl: 3rem
   section-gap: 1.5rem
-  content-max: 650px
-  wide-max: 1200px
+  content-max: 660px
+  main-max: 820px
+  sidebar: 224px
+  wide-max: 1220px
 components:
   body-text:
     textColor: "{colors.contrast}"
@@ -91,14 +112,16 @@ components:
     textColor: "{colors.contrast}"
     typography: "{typography.body-reading}"
   link-hover:
-    textColor: "{colors.primary}"
-  link-external:
-    textColor: "{colors.accent-blue}"
-  link-active:
-    textColor: "{colors.secondary}"
+    backgroundColor: "{colors.primary}"
+    textColor: "{colors.contrast}"
   site-title:
     textColor: "{colors.contrast}"
-    typography: "{typography.caption-sm}"
+    typography: "{typography.wordmark}"
+  gold-panel:
+    backgroundColor: "{colors.primary}"
+    textColor: "{colors.contrast}"
+    typography: "{typography.page-title}"
+    rounded: "{rounded.lg}"
   button-primary:
     backgroundColor: "{colors.primary}"
     textColor: "{colors.contrast}"
@@ -118,7 +141,7 @@ components:
   blockquote:
     backgroundColor: "{colors.base}"
     textColor: "{colors.contrast}"
-    padding: "{spacing.md}"
+    typography: "{typography.body-reading}"
   separator:
     backgroundColor: "{colors.tertiary}"
     height: 1px
@@ -142,15 +165,15 @@ components:
     textColor: "{colors.contrast-dark}"
   link-default-dark:
     textColor: "{colors.contrast-dark}"
-  site-title-hover-dark:
-    textColor: "{colors.muted-hover-dark}"
 ---
+
+> **Status: exploration.** This file describes the Newsreader redesign on the `redesign/newsreader` branch. It is not the approved brand direction, is not live on `meetdaniel.me`, and has not been synced back to Figma. The approved version is the one on `main`.
 
 ## Overview
 
-The brand system is clean, editorial, and personal: a monochrome base with a strong warm-gold accent, plus restrained use of blue for external/social contexts. The voice should feel thoughtful and modern, with high readability and low visual noise.
+Simple, with some pop. The palette stays white, black, greys, and gold. The character comes from typography: large Newsreader headlines set against small, plain Figtree, and one gold panel per page.
 
-This file is synced to the Figma brand file (`Personal brand`) and aligned with current production behavior on `meetdaniel.me`, including OS-driven dark mode.
+Contrast comes from size and typeface, not from bold weights, boxes, or icons.
 
 ## Colors
 
@@ -158,38 +181,63 @@ The color system is intentionally compact and semantic.
 
 - **Base (`#FFFFFF`)**: Primary page background and card surfaces.
 - **Contrast (`#000000`)**: Default text and icon color.
-- **Primary (`#EAAA00`)**: Main interactive accent (buttons, emphasis).
-- **Secondary (`#B86E00`)**: Active/pressed state for primary actions.
-- **Accent Blue (`#0066E9`)**: External/social or utility accent.
+- **Primary (`#EAAA00`)**: The accent. See the gold rules below.
+- **Secondary (`#B86E00`)**: Pressed state of filled icon buttons only. Never text.
+- **Accent Blue (`#0066E9`)**: Kept as a brand token. Not used on the site.
 - **Tertiary (`#F6F6F6`)**: Quiet separators and subtle structural surfaces.
 - **Subtle Surface (`#EFEFEF`)**: Inline code and neutral UI fills.
 - **Dark Mode Core (`#000000` / `#FFFFFF`)**: Inverted base/contrast pair for global dark mode.
 - **Dark Mode Muted Hover (`#CCCCCC`)**: Gentle hover state in dark contexts.
 - **Code Dark Surface (`#2E2E2E`)**: Dark mode code containers.
 
+### Gold
+
+Gold on white is about 2:1, so in light mode it is never text and never a thin icon. Use it as:
+
+- a fill with black text, such as the gold panel or a primary button
+- a 3px underline, offset 5px, under contrast-coloured link text
+- a marker, such as the current page in the navigation or the edge of a blockquote
+
+Gold text on black is fine in dark mode. In CSS, `--accent-text` resolves to black in light mode and gold in dark mode.
+
+Each page gets at most one gold panel: the latest post on the homepage, and the title panel on articles. The panel stays gold with black text in dark mode.
+
 Dark mode is automatically triggered by OS preferences (`prefers-color-scheme: dark`) and inverts the page shell while keeping hierarchy and interaction semantics consistent.
 
 ## Typography
 
-Typography comes directly from Figma text styles:
+- **Newsreader** (400, or 500 at small sizes): site name, page titles, post and case-study titles, headings inside articles, long-form body, and metric values.
+- **Figtree**: navigation, dates, tags, buttons, captions, descriptions, tables, forms, and other UI.
+- **JetBrains Mono**: code.
 
-- **Primary family:** Figtree for headings, body, links, and captions.
-- **Code family:** JetBrains Mono for monospaced contexts.
-- **Headings:** Bold (700), clear editorial hierarchy (`H1` 40px down to `H4` 20px).
-- **Body:** Base 16px with both compact (`body-md`) and reading (`body-reading`) line-height variants.
+Rules:
 
-Use `body-reading` for long-form website copy and keep heading weights bold to preserve brand presence.
+- Newsreader is self-hosted with its optical-size axis. Keep `font-optical-sizing: auto` so large titles use the sharp display cut and body text uses the sturdier text cut.
+- Load latin and latin-ext, so Polish characters such as those in "Cześć" never fall back to another font.
+- Newsreader sets its own letter-spacing everywhere. The small positive tracking on `body` is for Figtree only.
+- Titles use `text-wrap: balance`. Titles over 40 characters use the `page-title-long` step, or over 50 in the homepage panel.
+- "Newsreader Fallback" and "Figtree Fallback" are metric-matched system fonts that keep the page still while fonts load. Re-measure them if a font version changes.
 
 ## Layout
 
 Layout is constrained and content-first:
 
-- Main reading width: **650** (content-max token).
-- Wide layout width: **1200** (wide-max token).
-- Global rhythm is built around **1.5rem** vertical spacing.
-- Root page padding scales between medium and large spacing tokens.
+- Main reading width: **660** (content-max token).
+- Main column, including panels and hero images: up to **820** (main-max token).
+- Wide layout width: **1220** (wide-max token).
+- The sidebar appears from **900px**. Below that, the header and full-screen menu take over, so tablets in portrait get a full reading column.
 
-Use a simple, consistent flow layout with clear section breaks and generous breathing room.
+### Sidebar
+
+The sidebar sits directly on the page background, with no panel and no divider. Everything is left-aligned, in this order: photo, wordmark, navigation, search, then contact, social links, and the theme toggle at the bottom.
+
+- Navigation is plain text without icons. Home, Blog, Work, and About are larger and semibold. Uses and Now are smaller and grey.
+- The current section has a gold underline and `aria-current`. Nothing else in the sidebar uses gold at rest.
+- On short viewports the photo and gaps shrink, and the sidebar scrolls if it still does not fit.
+
+### Lists
+
+Posts and selected work are typographic lists without thumbnails: a Figtree date or label on the left, then a Newsreader title and a grey description. The whole entry is clickable. The blog index and tag pages group posts by year. Case studies on the Work page keep their images, because the images show the work.
 
 ## Blog Hero Images
 
@@ -210,7 +258,7 @@ The blog archive contains a mix of photography, product shots, screenshots, comp
 ### Format and composition
 
 - Create new blog hero images at **2000 × 1047 px** (**1.91:1**) where possible.
-- Keep the main subject inside a generous central safe area. Blog listing thumbnails use a **16:10** crop and may remove content from the left and right edges.
+- Keep the main subject inside a generous central safe area. Blog lists no longer show thumbnails, but hero images are still used for social sharing and RSS, which may crop the edges.
 - Avoid placing faces, device edges, logos, or essential interface details close to the frame boundary.
 - The image should remain recognisable at small card size and still have enough detail for the full article view.
 - Prefer a real photograph or purposeful editorial composition over a generic stock image.
@@ -232,18 +280,22 @@ The shape language is practical and soft-cornered where interactive:
 
 - Primary and outline buttons use `rounded.md` (8px), matching Figma components.
 - Inline code chips use a light rounding (`rounded.sm`).
-- Larger code surfaces and cards use `rounded.md`.
+- Larger code surfaces use `rounded.md`.
+- The gold panel and hero images use `rounded.lg` (16px).
 - Social icon carriers may use pill/circle treatments where needed.
 
 ## Components
 
 Component behavior should follow these patterns across light and dark modes:
 
-- **Links (light):** contrast by default, primary gold on hover, dark-orange on active.
-- **Links (external):** accent blue.
-- **Buttons:** primary gold fill with black text, dark invert on hover/focus, dark-orange active state.
-- **Dark mode shell:** page background black, text and icons white, muted hover to `#CCCCCC`.
-- **Blockquotes:** neutral surface with a minimal left-edge treatment and generous horizontal padding.
+- **Links in copy:** contrast-coloured text with a 3px gold underline. On hover, a gold fill with black text. The same in both themes.
+- **Title links:** no underline at rest, gold underline on hover. Black underline on the gold panel.
+- **Tags:** plain grey Figtree text. Filters and the tag index use outlined pills, and the selected filter is filled with the contrast colour.
+- **Buttons:** primary gold fill with black text, inverting on hover and focus. Secondary is outlined and turns gold on hover.
+- **Focus:** a 2px contrast-coloured outline, black on the gold panel.
+- **Dark mode shell:** page background near-black, text and icons off-white.
+- **Blockquotes:** Newsreader italic with a 3px gold edge and no fill.
+- **Metrics and case details:** a hairline above, small grey labels, no boxes.
 - **Separators:** light tertiary rule; quiet divider, not a focal line.
 - **Code (light):** subtle-surface background, black mono text.
 - **Code (dark):** dark neutral background, white mono text.
@@ -253,7 +305,8 @@ Component behavior should follow these patterns across light and dark modes:
 **Do**
 
 - Keep contrast high and visual hierarchy simple.
-- Use gold (`primary`) as the core interaction signal.
+- Use gold as a fill, a thick underline, or a marker.
+- Keep tap targets at 44px or more on mobile.
 - Respect the OS-driven dark-mode inversion behavior.
 - Preserve generous spacing and readable line-height for long-form text.
 - Keep hover/focus states clear but understated.
@@ -263,4 +316,6 @@ Component behavior should follow these patterns across light and dark modes:
 - Replace brand gold with unrelated accents.
 - Add heavy shadows, glossy effects, or decorative noise.
 - Remove dark-mode contrast safeguards (white text on black shell).
-- Use underlines by default; reserve them for clear interaction states.
+- Use gold as text or as a thin icon on a light background.
+- Use parentheses or brackets as decoration.
+- Add more than one gold panel to a page.
