@@ -7,16 +7,7 @@ export default {
     extend: {
       fontFamily: {
         serif: ['Newsreader Variable', 'Newsreader Fallback', 'Georgia', 'serif'],
-        mono: ['JetBrains Mono', 'IBM Plex Mono', 'monospace'],
-      },
-      colors: {
-        brand: {
-          gold: '#EAAA00',
-          orange: '#B86E00',
-          blue: '#0066E9',
-          surface: '#F6F6F6',
-          code: '#EFEFEF',
-        },
+        mono: ['JetBrains Mono', 'monospace'],
       },
     },
   },

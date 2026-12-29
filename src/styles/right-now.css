@@ -29,16 +29,6 @@
     width: fit-content;
     margin-top: 0.35rem;
 }
-.right-now-preview-link {
-    width: fit-content;
-    color: var(--muted);
-    font-size: 0.95rem;
-    font-weight: 600;
-}
-.right-now-preview-link:hover,
-.right-now-preview-link:focus-visible {
-    color: var(--accent-text);
-}
 .info-tooltip {
     position: relative;
     display: inline-flex;
@@ -716,29 +706,6 @@
 .right-now-location-status:empty {
     display: none;
 }
-.right-now-compose-form .right-now-advanced {
-    margin-top: 0.15rem;
-}
-.right-now-compose-form .right-now-advanced[open] {
-    display: grid;
-    gap: 0.75rem;
-}
-.right-now-compose-form .right-now-advanced label {
-    margin: 0;
-}
-.right-now-compose-form .right-now-advanced textarea,
-.right-now-compose-form .right-now-advanced input {
-    border: 1px solid var(--rule);
-    border-radius: 8px;
-    background: var(--base);
-    color: var(--contrast);
-    padding: 0.7rem 0.8rem;
-}
-.optional-label {
-    color: var(--muted);
-    font-size: 0.95rem;
-    font-weight: 600;
-}
 .right-now-form input,
 .right-now-form textarea {
     width: 100%;
@@ -751,44 +718,6 @@
 }
 .right-now-form textarea {
     resize: vertical;
-}
-.right-now-crosspost {
-    display: grid;
-    gap: 0.55rem;
-    border: 1px solid var(--rule);
-    border-radius: 8px;
-    padding: 0.75rem 0.85rem;
-}
-.right-now-crosspost legend {
-    padding: 0 0.25rem;
-    font-weight: 600;
-}
-.right-now-crosspost label {
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-    line-height: 1.4;
-    font-weight: 600;
-}
-.right-now-crosspost input {
-    flex: 0 0 auto;
-    width: 1rem;
-    height: 1rem;
-    margin: 0;
-}
-.right-now-advanced {
-    border: 1px solid var(--rule);
-    border-radius: 8px;
-    padding: 0.75rem 0.85rem;
-}
-.right-now-advanced summary {
-    cursor: pointer;
-    font-weight: 600;
-}
-.right-now-advanced label {
-    display: block;
-    margin-top: 0.9rem;
-    margin-bottom: 0.5rem;
 }
 .right-now-form input:focus,
 .right-now-form textarea:focus,
