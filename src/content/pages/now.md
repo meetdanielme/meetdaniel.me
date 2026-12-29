@@ -13,7 +13,7 @@ Things going on in my life right now. _Inspired by [nownownow.com](https://nowno
 
 📍 Cork, Ireland
 
-- Semester 1 of my year 2 at UCC is almost over. All that's left are final exams. Everything went quite smoothly for me! I'm especially proud of the work I put into my IS2204 group project, which I shared more details about in [my portfolio](https://meetdaniel.me/work/saints-gaa-community-platform/). It's an open-source platform for Gailic sports clubs that I developed together with my classmates.
+- Semester 1 of my year 2 at UCC is almost over. All that's left are final exams. Everything went quite smoothly for me! I'm especially proud of the work I put into my IS2204 group project, which I shared more details about in [my portfolio](https://meetdaniel.me/work/saints-gaa-community-platform/). It's an open-source platform for Gaelic sports clubs that I developed together with my classmates.
 - Earlier in November, I also had a chance to participate in a hackathon, where my team and I built an app for local businesses to help them prepare their supply orders based on external factors, like construction work, nearby events, and weather. [Learn more about the project here](https://meetdaniel.me/work/footfall/).
 - Running-wise, I did my first-ever [lactate threshold](https://www.strava.com/activities/21118915729) (175 BPM!) and VO2 Max test (54.8 at 183 BPM). That means I *should* be capable of running a half marathon in under 1:30:00 as long as I stick to my training plan. Wish me luck!
 
@@ -28,7 +28,7 @@ Archival entries.
 📍 Cork, Ireland
 
 - Last month, I smashed my marathon PR by 53 minutes by reaching the finish line in Cologne at 3:41:34 ([Strava](https://www.strava.com/activities/20447145464)). I already started my training for the Berlin Half-Marathon, which I want to run in under 1:30:00 (might be a bit too ambitious 😅.)
-- After I came back to Cork, I had a chance to attend the RebelCon conference co-organised by my company Zartis. Shared some thougts about it on [LinkedIn](https://www.linkedin.com/feed/update/urn:li:activity:7514243051918315520/).
+- After I came back to Cork, I had a chance to attend the RebelCon conference co-organised by my company Zartis. Shared some thoughts about it on [LinkedIn](https://www.linkedin.com/feed/update/urn:li:activity:7514243051918315520/).
 
 ## October 2026
 

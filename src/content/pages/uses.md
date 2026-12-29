@@ -44,7 +44,7 @@ _Inspired by [/uses](https://uses.tech)._
 
 - Apple Ocean Band, Navy (for working out)
 
-- Apple Nike Sport Bank, Midnight (for working out)
+- Apple Nike Sport Band, Midnight (for working out)
 
 - Bellroy Watch Strap, Second Edition, Terracotta (for going out)
 
@@ -125,7 +125,7 @@ _Inspired by [/uses](https://uses.tech)._
 - Tech organizer: [Bellroy Tech Kit Compact](/blog/bellroy-tech-kit-compact-review-fits-all-i-need/), Black
     - UGREEN Nexode Pro 65W
     
-    - Apple USB-C Charing Cable
+    - Apple USB-C Charging Cable
     
     - Apple Watch Magnetic Fast Charger
     
