@@ -441,26 +441,35 @@ const structuredData = {
             const links = Array.from(
                 document.querySelectorAll(".mobile-menu-link"),
             );
+            let menuScroll = 0;
             const openMenu = () => {
+                menuScroll = window.scrollY;
+                document.body.style.setProperty(
+                    "--menu-scroll",
+                    `${-menuScroll}px`,
+                );
                 menu?.classList.remove("hidden");
                 document.body.classList.add("menu-open");
                 openButton?.setAttribute("aria-expanded", "true");
                 closeButton?.focus();
             };
-            const closeMenu = () => {
+            const hideMenu = () => {
+                if (!document.body.classList.contains("menu-open")) return;
                 menu?.classList.add("hidden");
                 document.body.classList.remove("menu-open");
                 openButton?.setAttribute("aria-expanded", "false");
-                openButton?.focus();
+                window.scrollTo(0, menuScroll);
+            };
+            const closeMenu = () => {
+                hideMenu();
+                openButton?.focus({ preventScroll: true });
             };
             openButton?.addEventListener("click", openMenu);
             closeButton?.addEventListener("click", closeMenu);
-            links.forEach((link) =>
-                link.addEventListener("click", () => {
-                    menu?.classList.add("hidden");
-                    document.body.classList.remove("menu-open");
-                }),
-            );
+            links.forEach((link) => link.addEventListener("click", hideMenu));
+            // A search result leaves the page with the menu open. Close it, so
+            // going back does not return to a locked page.
+            window.addEventListener("pagehide", hideMenu);
             document.addEventListener("keydown", (event) => {
                 if (
                     event.key === "Escape" &&

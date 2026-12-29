@@ -173,8 +173,18 @@ body {
     line-height: 1.6;
     letter-spacing: 0.01em;
 }
+/* Holds the page still behind the open menu. Base.astro sets the offset and
+   scrolls back to it afterwards. The page is hidden as well as covered: Safari on
+   iOS does not paint fixed layers behind its floating toolbar, so whatever lies
+   under the menu would show there. */
 body.menu-open {
-    overflow: hidden;
+    position: fixed;
+    top: var(--menu-scroll, 0);
+    left: 0;
+    width: 100%;
+}
+body.menu-open :is(.mobile-header, .site-grid) {
+    visibility: hidden;
 }
 a {
     color: inherit;
@@ -564,10 +574,16 @@ img {
     position: fixed;
     inset: 0;
     z-index: 50;
+    height: 100vh;
+    height: 100dvh;
     overflow-y: auto;
+    overscroll-behavior: contain;
     background: var(--base);
     color: var(--contrast);
-    padding: 0.75rem 1.25rem 2rem;
+    padding: max(0.75rem, env(safe-area-inset-top))
+        max(1.25rem, env(safe-area-inset-right))
+        calc(2rem + env(safe-area-inset-bottom))
+        max(1.25rem, env(safe-area-inset-left));
 }
 .mobile-menu-header {
     display: grid;
