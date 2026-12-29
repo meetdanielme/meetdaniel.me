@@ -1,7 +1,3 @@
-@import "@fontsource/figtree/400.css";
-@import "@fontsource/figtree/600.css";
-@import "@fontsource/figtree/700.css";
-@import "@fontsource/figtree/800.css";
 @import "@fontsource/jetbrains-mono/400.css";
 @import "@fontsource/jetbrains-mono/700.css";
 /* Newsreader: optical-size axis, latin + latin-ext only. The package's own CSS
@@ -66,24 +62,6 @@
     descent-override: 27%;
     line-gap-override: 0%;
 }
-@font-face {
-    font-family: "Figtree Fallback";
-    font-weight: 400;
-    src: local("Arial");
-    size-adjust: 101%;
-    ascent-override: 94%;
-    descent-override: 25%;
-    line-gap-override: 0%;
-}
-@font-face {
-    font-family: "Figtree Fallback";
-    font-weight: 600 800;
-    src: local("Arial Bold"), local("Arial-BoldMT");
-    size-adjust: 96%;
-    ascent-override: 99%;
-    descent-override: 26%;
-    line-gap-override: 0%;
-}
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -129,14 +107,13 @@
 }
 
 html {
-    --font-sans: Figtree, "Figtree Fallback", system-ui, sans-serif;
     --font-serif:
         "Newsreader Variable", "Newsreader Fallback", Georgia, serif;
     /* The highlighter: its ink, and the text colour on top of it */
     --mark: var(--primary);
     --mark-text: #000;
     --mark-soft: color-mix(in srgb, var(--primary) 45%, var(--base));
-    font-family: var(--font-sans);
+    font-family: var(--font-serif);
     font-optical-sizing: auto;
     background: var(--base);
     color: var(--contrast);
@@ -170,8 +147,7 @@ body {
     margin: 0;
     background: var(--base);
     color: var(--contrast);
-    line-height: 1.6;
-    letter-spacing: 0.01em;
+    line-height: 1.5;
 }
 /* Holds the page still behind the open menu. Base.astro sets the offset and
    scrolls back to it afterwards. The page is hidden as well as covered: Safari on
@@ -342,7 +318,6 @@ button:focus-visible {
 .list-title,
 .site-name-link,
 .profile-name {
-    font-family: var(--font-serif);
     font-weight: 400;
     text-wrap: balance;
     overflow-wrap: break-word;
@@ -364,7 +339,6 @@ button:focus-visible {
     letter-spacing: -0.03em;
 }
 .section-title {
-    font-family: var(--font-serif);
     font-size: clamp(2rem, 4vw, 2.3rem);
     font-weight: 400;
     line-height: 1.1;
@@ -379,7 +353,7 @@ button:focus-visible {
     max-width: 38rem;
     margin-top: 1.25rem;
     color: var(--muted);
-    font-size: 1.125rem;
+    font-size: 1.25rem;
     line-height: 1.5;
 }
 
@@ -396,10 +370,8 @@ button:focus-visible {
 }
 .intro {
     max-width: 660px;
-    font-family: var(--font-serif);
     font-size: clamp(1.2rem, 1.1rem + 0.4vw, 1.3rem);
     line-height: 1.5;
-    letter-spacing: 0;
 }
 .intro p {
     margin-top: 1rem;
@@ -428,17 +400,15 @@ button:focus-visible {
 .gold-panel-description {
     max-width: 36rem;
     margin-top: 1.25rem;
-    font-size: 1.125rem;
+    font-size: 1.25rem;
     line-height: 1.45;
 }
 /* Quieter than the publish date, and still over 5:1 on the gold */
 .gold-panel-updated {
     margin-top: 1.25rem;
     color: rgb(0 0 0 / 0.68);
-    font-family: var(--font-serif);
     font-size: 1.05rem;
     line-height: 1.4;
-    letter-spacing: 0;
 }
 .gold-panel a:focus-visible {
     outline-color: #000;
@@ -461,11 +431,9 @@ button:focus-visible {
 /* Dates upright, tags italic, otherwise the same */
 .meta-line,
 .page-updated {
-    font-family: var(--font-serif);
     font-size: 1.2rem;
     font-weight: 450;
     line-height: 1.4;
-    letter-spacing: 0;
 }
 .meta-line > time {
     white-space: nowrap;
@@ -495,12 +463,10 @@ button:focus-visible {
     /* Stays clickable above a stretched title link */
     position: relative;
     z-index: 1;
-    font-family: var(--font-serif);
     font-size: 1.2rem;
     font-style: italic;
     font-weight: 400;
     line-height: 1.4;
-    letter-spacing: 0;
 }
 /* Text-sized links with a 44px tall, 44px wide touch area */
 .tag-link::before,
@@ -521,7 +487,6 @@ button:focus-visible {
 .list-heading {
     border-bottom: 1px solid var(--rule);
     padding-bottom: 0.6rem;
-    font-family: var(--font-serif);
     font-size: 1.4rem;
     font-weight: 500;
     line-height: 1.3;
@@ -541,7 +506,8 @@ button:focus-visible {
     max-width: 36rem;
     margin-top: 0.6rem;
     color: var(--muted);
-    line-height: 1.5;
+    font-size: 1.15rem;
+    line-height: 1.45;
 }
 
 img {
@@ -654,7 +620,6 @@ html:not([data-theme="dark"]) .theme-toggle > .icon + .icon {
     width: 100%;
     min-height: var(--row);
     color: var(--contrast);
-    font-family: var(--font-serif);
     font-size: 1.45rem;
     font-weight: 400;
     line-height: 1.2;
@@ -844,8 +809,7 @@ html[data-sidebar="compact"] .sidebar-toggle .icon {
         background: var(--contrast);
         color: var(--base);
         font: 400 1.1rem / 1.3 var(--font-serif);
-        letter-spacing: 0;
-        white-space: nowrap;
+            white-space: nowrap;
         opacity: 0;
         pointer-events: none;
     }
@@ -926,7 +890,7 @@ html[data-sidebar="compact"] .sidebar-toggle .icon {
     margin-top: 5rem;
     padding-bottom: 2.5rem;
     color: var(--muted);
-    font-size: 0.875rem;
+    font-size: 1rem;
 }
 .site-footer hr {
     margin-bottom: 0.5rem;
@@ -1006,11 +970,9 @@ html[data-sidebar="compact"] .sidebar .sidebar-toggle {
 .button,
 .back-link {
     position: relative;
-    font-family: var(--font-serif);
     font-size: 1.25rem;
     font-weight: 500;
     line-height: 1.35;
-    letter-spacing: 0;
     text-decoration: none;
 }
 .btn-primary,
@@ -1199,23 +1161,21 @@ pre:has(.code-copy) {
     color: var(--contrast);
 }
 .search-result strong {
-    font-family: var(--font-serif);
-    font-size: 1.2rem;
+    font-size: 1.25rem;
     font-weight: 500;
     line-height: 1.2;
-    letter-spacing: 0;
 }
 .search-result span,
 .search-result small {
     color: var(--muted);
-    font-size: 0.85rem;
-    line-height: 1.45;
+    font-size: 1rem;
+    line-height: 1.35;
 }
 .search-empty {
     margin: 0;
     padding: 0.65rem;
     color: var(--muted);
-    font-size: 0.875rem;
+    font-size: 1rem;
 }
 .section-heading-link {
     position: relative;
@@ -1249,10 +1209,8 @@ pre:has(.code-copy) {
 .prose {
     max-width: 660px;
     color: var(--contrast);
-    font-family: var(--font-serif);
     font-size: clamp(1.2rem, 1.1rem + 0.4vw, 1.3rem);
     line-height: 1.55;
-    letter-spacing: 0;
     overflow-wrap: break-word;
 }
 .prose :where(h1, h2, h3, h4, strong) {
@@ -1293,16 +1251,12 @@ pre:has(.code-copy) {
 .prose a:not(.btn, .button) {
     font-weight: inherit;
 }
-/* UI inside long-form copy stays in Figtree */
-.prose :where(figcaption, table, .content-embed-card, .footnotes, [data-footnotes]) {
-    font-family: var(--font-sans);
-    letter-spacing: 0.01em;
-}
 .prose table {
     display: block;
     overflow-x: auto;
-    font-size: 1rem;
-    line-height: 1.45;
+    font-size: 1.1rem;
+    font-variant-numeric: lining-nums tabular-nums;
+    line-height: 1.4;
 }
 .prose :where(code, pre) {
     font-size: 0.8em;
@@ -1347,7 +1301,7 @@ pre:has(.code-copy) {
 }
 .prose figcaption {
     margin-top: 0.6rem;
-    font-size: 0.9rem;
+    font-size: 1rem;
     line-height: 1.45;
     color: var(--muted);
 }
@@ -1387,7 +1341,7 @@ pre:has(.code-copy) {
 }
 .prose .content-embed-label {
     color: var(--muted);
-    font-size: 0.9rem;
+    font-size: 1rem;
 }
 .prose .image-grid {
     display: grid;
@@ -1422,7 +1376,7 @@ pre:has(.code-copy) {
     margin-top: 3rem;
     border-top: 1px solid var(--rule);
     color: var(--muted);
-    font-size: 0.9rem;
+    font-size: 1.05rem;
 }
 .prose .footnotes ol,
 .prose [data-footnotes] ol {
@@ -1430,7 +1384,7 @@ pre:has(.code-copy) {
 }
 .prose a[href^="#fn"] {
     font-size: 0.72em;
-    font-weight: 800;
+    font-weight: 600;
     line-height: 0;
     vertical-align: super;
 }
@@ -1557,8 +1511,8 @@ pre:has(.code-copy) {
 .right-now-preview-link {
     width: fit-content;
     color: var(--muted);
-    font-size: 0.9rem;
-    font-weight: 800;
+    font-size: 0.95rem;
+    font-weight: 600;
 }
 .right-now-preview-link:hover,
 .right-now-preview-link:focus-visible {
@@ -1586,7 +1540,7 @@ pre:has(.code-copy) {
     color: var(--contrast);
     box-shadow: 0 18px 48px rgba(0, 0, 0, 0.14);
     padding: 0.75rem 0.85rem;
-    font-size: 0.875rem;
+    font-size: 0.95rem;
     font-weight: 600;
     line-height: 1.45;
     opacity: 0;
@@ -1671,13 +1625,13 @@ pre:has(.code-copy) {
 }
 .right-now-author-name {
     color: var(--contrast);
-    font-weight: 900;
+    font-weight: 600;
     line-height: 1.2;
 }
 .right-now-author-handle {
     color: var(--muted);
-    font-size: 0.9rem;
-    font-weight: 700;
+    font-size: 0.95rem;
+    font-weight: 600;
     line-height: 1.25;
 }
 .right-now-author-location {
@@ -1685,8 +1639,8 @@ pre:has(.code-copy) {
     align-items: center;
     gap: 0.3rem;
     color: var(--muted);
-    font-size: 0.82rem;
-    font-weight: 700;
+    font-size: 0.95rem;
+    font-weight: 600;
     line-height: 1.2;
 }
 .right-now-author-location i {
@@ -1741,13 +1695,13 @@ pre:has(.code-copy) {
     flex: 0 0 auto;
     margin: 0;
     color: var(--muted);
-    font-size: 0.85rem;
-    font-weight: 700;
+    font-size: 0.95rem;
+    font-weight: 600;
     text-decoration: none;
 }
 .right-now-meta-separator {
     color: var(--muted);
-    font-weight: 700;
+    font-weight: 600;
 }
 .right-now-time-wrap {
     position: relative;
@@ -1775,8 +1729,8 @@ pre:has(.code-copy) {
     color: var(--contrast);
     box-shadow: 0 18px 48px rgba(0, 0, 0, 0.14);
     padding: 0.45rem 0.6rem;
-    font-size: 0.82rem;
-    font-weight: 700;
+    font-size: 0.95rem;
+    font-weight: 600;
     line-height: 1.35;
     opacity: 0;
     pointer-events: none;
@@ -1794,7 +1748,7 @@ pre:has(.code-copy) {
 }
 .right-now-text a {
     color: var(--accent-text);
-    font-weight: 700;
+    font-weight: 600;
     text-decoration: none;
 }
 .right-now-text a:hover,
@@ -1863,7 +1817,7 @@ pre:has(.code-copy) {
     margin-top: 0.4rem;
     margin-bottom: 0.2rem;
     color: var(--muted);
-    font-size: 0.875rem;
+    font-size: 0.95rem;
     text-align: center;
 }
 .right-now-media-carousel {
@@ -1983,7 +1937,7 @@ pre:has(.code-copy) {
 }
 .right-now-link-card-body span {
     color: var(--muted);
-    font-size: 0.92rem;
+    font-size: 0.95rem;
     line-height: 1.4;
 }
 .right-now-link-domain {
@@ -1994,7 +1948,7 @@ pre:has(.code-copy) {
     border-top: 1px solid var(--rule);
     padding-top: 0.65rem;
     color: var(--muted) !important;
-    font-weight: 700;
+    font-weight: 600;
 }
 @media (max-width: 640px) {
     .right-now-time-tooltip {
@@ -2042,11 +1996,11 @@ pre:has(.code-copy) {
 }
 .right-now-composer-meta strong {
     color: var(--contrast);
-    font-weight: 900;
+    font-weight: 600;
 }
 .right-now-composer-meta span {
     color: var(--muted);
-    font-weight: 700;
+    font-weight: 600;
 }
 .right-now-form {
     display: grid;
@@ -2054,7 +2008,7 @@ pre:has(.code-copy) {
     max-width: 34rem;
 }
 .right-now-form label {
-    font-weight: 800;
+    font-weight: 600;
 }
 .right-now-compose-form {
     display: grid;
@@ -2108,8 +2062,8 @@ pre:has(.code-copy) {
     background: var(--base);
     color: var(--contrast);
     padding: 0.35rem 0.75rem;
-    font-size: 0.86rem;
-    font-weight: 800;
+    font-size: 0.95rem;
+    font-weight: 600;
 }
 .right-now-tool-button:hover,
 .right-now-tool-button:focus-visible {
@@ -2152,8 +2106,8 @@ pre:has(.code-copy) {
 }
 .right-now-character-count {
     color: var(--muted);
-    font-size: 0.88rem;
-    font-weight: 800;
+    font-size: 0.95rem;
+    font-weight: 600;
 }
 .right-now-media-list {
     display: grid;
@@ -2178,8 +2132,8 @@ pre:has(.code-copy) {
     gap: 0.4rem;
     min-width: 0;
     color: var(--contrast);
-    font-size: 0.86rem;
-    font-weight: 700;
+    font-size: 0.95rem;
+    font-weight: 600;
 }
 .right-now-media-name span {
     overflow: hidden;
@@ -2197,8 +2151,8 @@ pre:has(.code-copy) {
     background: var(--base);
     color: var(--muted);
     padding: 0.18rem 0.55rem;
-    font-size: 0.78rem;
-    font-weight: 800;
+    font-size: 0.95rem;
+    font-weight: 600;
 }
 .right-now-media-alt-toggle:hover,
 .right-now-media-alt-toggle:focus-visible,
@@ -2261,8 +2215,8 @@ pre:has(.code-copy) {
 }
 .optional-label {
     color: var(--muted);
-    font-size: 0.85rem;
-    font-weight: 700;
+    font-size: 0.95rem;
+    font-weight: 600;
 }
 .right-now-form input,
 .right-now-form textarea {
@@ -2286,14 +2240,14 @@ pre:has(.code-copy) {
 }
 .right-now-crosspost legend {
     padding: 0 0.25rem;
-    font-weight: 800;
+    font-weight: 600;
 }
 .right-now-crosspost label {
     display: flex;
     align-items: center;
     gap: 0.75rem;
     line-height: 1.4;
-    font-weight: 700;
+    font-weight: 600;
 }
 .right-now-crosspost input {
     flex: 0 0 auto;
@@ -2308,7 +2262,7 @@ pre:has(.code-copy) {
 }
 .right-now-advanced summary {
     cursor: pointer;
-    font-weight: 800;
+    font-weight: 600;
 }
 .right-now-advanced label {
     display: block;
@@ -2339,8 +2293,8 @@ pre:has(.code-copy) {
 .form-error {
     margin: -0.35rem 0 0.25rem;
     color: var(--muted);
-    font-size: 0.9rem;
-    font-weight: 700;
+    font-size: 0.95rem;
+    font-weight: 600;
 }
 .form-error {
     color: #b91c1c;
@@ -2362,13 +2316,11 @@ pre:has(.code-copy) {
     align-items: center;
     gap: 0.4rem;
     color: var(--muted);
-    font-size: 0.9rem;
+    font-size: 1.05rem;
 }
 .case-detail-grid dd {
-    font-family: var(--font-serif);
     font-size: 1.3rem;
     line-height: 1.3;
-    letter-spacing: 0;
 }
 .metrics-grid div {
     display: flex;
@@ -2377,7 +2329,6 @@ pre:has(.code-copy) {
     gap: 0.4rem;
 }
 .metrics-grid dd {
-    font-family: var(--font-serif);
     font-size: 2.1rem;
     line-height: 1.05;
     letter-spacing: -0.02em;
@@ -2419,7 +2370,7 @@ pre:has(.code-copy) {
 }
 .image-lightbox figcaption {
     color: var(--muted);
-    font-size: 0.9rem;
+    font-size: 1rem;
     text-align: center;
 }
 .image-lightbox-close {

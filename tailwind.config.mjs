@@ -7,7 +7,6 @@ export default {
     extend: {
       fontFamily: {
         serif: ['Newsreader Variable', 'Newsreader Fallback', 'Georgia', 'serif'],
-        sans: ['Figtree', 'Figtree Fallback', 'system-ui', 'sans-serif'],
         mono: ['JetBrains Mono', 'IBM Plex Mono', 'monospace'],
       },
       colors: {
