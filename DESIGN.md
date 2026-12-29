@@ -338,7 +338,7 @@ The blog archive contains a mix of photography, product shots, screenshots, comp
 
 ### Delivery
 
-Hero images, case-study thumbnails, the photo on Work, and the sidebar portrait are served as WebP in several widths through `srcset`, made at build time from the originals in `public/`. `src` stays the original, which the lightbox and social previews use. The main image of a page is never lazy-loaded.
+Hero images, case-study thumbnails, and the sidebar portrait are served as WebP in several widths through `srcset`, made at build time from the originals in `public/`. `src` stays the original, which the lightbox and social previews use. The main image of a page is never lazy-loaded.
 
 ## Elevation & Depth
 
@@ -357,7 +357,7 @@ The shape language is practical and soft-cornered where interactive:
 - Actions, tags, filters, and code copy have no box.
 - Inline code chips use a light rounding (`rounded.sm`).
 - Larger code surfaces use `rounded.md`.
-- The gold panel, hero images, and the photo on Work use `rounded.lg` (16px). Images inside text use `rounded.md`.
+- The gold panel and hero images use `rounded.lg` (16px). Images inside text use `rounded.md`.
 - Social icon carriers may use pill/circle treatments where needed.
 
 ## Components

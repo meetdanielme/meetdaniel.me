@@ -1303,7 +1303,6 @@ pre code {
 .case-hero-image[data-lightbox-image],
 .page-hero-image[data-lightbox-image],
 .post-hero-image[data-lightbox-image],
-.page-photo[data-lightbox-image],
 .right-now-media img[data-lightbox-image] {
     cursor: zoom-in;
 }
@@ -1311,7 +1310,6 @@ pre code {
 .case-hero-image[data-lightbox-image]:hover,
 .page-hero-image[data-lightbox-image]:hover,
 .post-hero-image[data-lightbox-image]:hover,
-.page-photo[data-lightbox-image]:hover,
 .right-now-media img[data-lightbox-image]:hover {
     filter: brightness(0.96);
 }
@@ -1497,12 +1495,8 @@ pre code {
 }
 .page-hero-image,
 .post-hero-image,
-.case-hero-image,
-.page-photo {
+.case-hero-image {
     border-radius: 16px;
-}
-.page-photo {
-    margin-top: 4.5rem;
 }
 .case-section {
     margin-top: 4.5rem;

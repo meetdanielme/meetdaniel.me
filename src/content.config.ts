@@ -72,10 +72,8 @@ const pages = defineCollection({
     ...shared,
     // Words a page should be found by in search, but does not show
     searchTerms: z.array(z.string()).optional().default([]),
-    // A photo further down the page, unlike heroImage, which opens it
-    photo: z
-      .strictObject({ src: z.string().startsWith("/"), alt: z.string() })
-      .optional(),
+    // The social preview of a page that does not show an image itself
+    socialImage: z.string().startsWith("/").optional(),
     experience: experience.optional().default([]),
     education: education.optional().default([]),
   }),

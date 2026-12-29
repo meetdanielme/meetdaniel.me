@@ -140,10 +140,11 @@ Guidelines:
 - Use descriptive lowercase filenames without spaces.
 - Include useful alt text for meaningful images.
 - `heroImage` takes priority over the first Markdown image for listing cards and social images.
+- A static page that shows no image can set `socialImage`, as Work does.
 - If no page/post/case-study featured image is available, the default social sharing image comes from `Base.astro`: `/images/pages/2025/DSC_5324A-by-Karen-Harms-1-1024x683.jpeg`.
 - The image metadata helpers read local files under `public/` to set dimensions for common image formats.
 - Template images should include `width`, `height`, `decoding="async"`, and suitable `loading`/`fetchpriority`.
-- Hero images, case-study thumbnails, and page photos get smaller WebP versions through `getSrcset()` in `src/utils/sized-images.ts`. `src/utils/sized-images-integration.ts` makes the files during the build. Keep the original in `src`.
+- Hero images and case-study thumbnails get smaller WebP versions through `getSrcset()` in `src/utils/sized-images.ts`. `src/utils/sized-images-integration.ts` makes the files during the build. Keep the original in `src`.
 - Hero images that are likely above the fold use `loading="eager"` and `fetchpriority="high"`.
 - Listing/card thumbnails should stay `loading="lazy"` and `decoding="async"`.
 - The sidebar profile image is eager but low priority so it does not compete with content hero images.

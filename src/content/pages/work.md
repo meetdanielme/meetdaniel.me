@@ -11,9 +11,7 @@ searchTerms:
   - "Résumé"
   - "Portfolio"
   - "LinkedIn"
-photo:
-  src: "/images/pages/2025/dsc02513-edited.jpeg"
-  alt: "Daniel Marcinkowski"
+socialImage: "/images/pages/2025/dsc02513-edited.jpeg"
 experience:
   - start: 2026
     role: "Marketing Specialist"
@@ -65,8 +63,7 @@ I'm currently working part-time as a Marketing Specialist at [Zartis](https://ww
 
 ## Highlights
 
-- **10 years scaling early-stage tech companies** as the first marketing hire at multiple startups in Berlin
+- **10 years as a marketer**, including as the first marketing hire at multiple startups in Berlin
 - **Grew a developer tools user base from 25 to 20,000+** at Ready Player Me (later acquired by Netflix)
 - **Built a 15,000-member developer community** on Discord and organised global events with 1,000+ attendees
-- **Certified across five Google Professional Certificates** in Project Management, UX Design, Data Analytics, Business Intelligence, and AI
 - **Now studying Business Information Systems at UCC**, bridging a decade of marketing execution with formal technical and analytical training
