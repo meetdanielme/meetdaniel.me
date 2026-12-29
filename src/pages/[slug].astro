@@ -4,8 +4,8 @@ import Base from "../layouts/Base.astro";
 import { hasYouTubeEmbed } from "../utils/embeds";
 import { getImageMetadata } from "../utils/image-metadata";
 import { getEntrySlug } from "../utils/content";
-import { getFeaturedImage } from "../utils/images";
 import { getSrcset, imageSizes } from "../utils/sized-images";
+import { getSocialPreview } from "../utils/social-preview";
 import { getPublishedCaseStudies } from "../utils/case-studies";
 import CaseStudyList from "../components/CaseStudyList.astro";
 import MonthlyUpdates from "../components/MonthlyUpdates.astro";
@@ -20,8 +20,7 @@ export async function getStaticPaths() {
 const { page } = Astro.props;
 const pageSlug = getEntrySlug(page);
 const { Content } = await render(page);
-const { socialImage, experience, education } = page.data;
-const pageFeaturedImage = socialImage ?? getFeaturedImage(page);
+const { experience, education } = page.data;
 const pageHeroImageMetadata = getImageMetadata(page.data.heroImage);
 const pagesWithUpdatedDate = new Set(["about", "work", "uses", "now"]);
 const showUpdatedDate =
@@ -43,7 +42,7 @@ const caseStudies =
     description={page.data.description ||
         `${page.data.title} page for Daniel Marcinkowski.`}
     canonical={`/${pageSlug}/`}
-    socialImage={pageFeaturedImage}
+    socialPreview={getSocialPreview(page)}
     hasYouTubeEmbeds={hasYouTubeEmbed(page.body)}
 >
     <article>

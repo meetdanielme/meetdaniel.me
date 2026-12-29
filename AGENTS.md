@@ -143,7 +143,7 @@ Guidelines:
 - Include useful alt text for meaningful images.
 - `heroImage` takes priority over the first Markdown image for social images and the case-study images on Work. Blog lists show no images.
 - A static page that shows no image can set `socialImage`, as Work does.
-- If no page/post/case-study featured image is available, the default social sharing image comes from `Base.astro`: `/images/pages/2025/DSC_5324A-by-Karen-Harms-1-1024x683.jpeg`.
+- `getSocialPreview()` in `src/utils/social-preview.ts` chooses the social image. A post, case study, or page without an image of its own gets a generated card with its title, and everything else gets the universal card, the default in `Base.astro`. `src/utils/social-card.ts` draws the cards and `src/pages/og/` writes them as PNGs at build time. When you change how they look, raise `DESIGN_VERSION`, so their addresses change and sites that cache previews fetch them again.
 - The image metadata helpers read local files under `public/` to set dimensions for common image formats.
 - Template images should include `width`, `height`, `decoding="async"`, and suitable `loading`/`fetchpriority`.
 - Hero images and case-study thumbnails get smaller WebP versions through `getSrcset()` in `src/utils/sized-images.ts`. `src/utils/sized-images-integration.ts` makes the files during the build. Keep the original in `src`.

@@ -166,7 +166,7 @@ Keep site assets local instead of hotlinking remote WordPress media. Public file
 - `public/images/case-studies/example/image.png` becomes `/images/case-studies/example/image.png`
 - `public/files/example.pdf` becomes `/files/example.pdf`
 
-If a post or case study has no `heroImage`, its social preview falls back to the first local Markdown image where possible. So does the image of a case study on the Work page. Blog lists show no images.
+If a post or case study has no `heroImage`, its social preview falls back to the first local Markdown image where possible. So does the image of a case study on the Work page. Blog lists show no images. Without any image, the build makes a preview card with the title.
 
 For new blog hero images, use **2000 × 1047 px** where possible. This gives a **1.91:1** aspect ratio suited to link and social previews. Keep important subjects and text away from the edges because social previews and RSS readers may crop the image.
 

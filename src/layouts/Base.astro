@@ -10,18 +10,19 @@ import { getImageMetadata } from "../utils/image-metadata";
 import { PROFILE_IMAGE } from "../utils/images";
 import { getSrcset, imageSizes } from "../utils/sized-images";
 import { RIGHT_NOW_ENABLED } from "../utils/site-features";
+import { CARD_HEIGHT, CARD_WIDTH, sitePreview } from "../utils/social-preview";
 import { getPublishedRightNowPosts } from "../utils/right-now-collection";
 const {
     title = "Daniel Marcinkowski",
     description = "Personal website and writing by Daniel Marcinkowski about technology, productivity, marketing, university, and humane digital life.",
     canonical = Astro.url.pathname,
-    socialImage = "/images/pages/2025/DSC_5324A-by-Karen-Harms-1-1024x683.jpeg",
+    socialPreview = sitePreview,
     hasYouTubeEmbeds = false,
     hideFooter = false,
     noindex = false,
 } = Astro.props;
 const url = new URL(canonical, Astro.site);
-const socialImageUrl = new URL(socialImage, Astro.site);
+const socialImageUrl = new URL(socialPreview.src, Astro.site);
 const currentPath = Astro.url.pathname;
 const contactHref = "mailto:hey@meetdaniel.me";
 const nav = [
@@ -163,9 +164,18 @@ const structuredData = {
         <meta property="og:url" content={url.href} />
         <meta property="og:type" content="website" />
         <meta property="og:image" content={socialImageUrl.href} />
-        <meta property="og:image:alt" content="Daniel Marcinkowski" />
+        {
+            socialPreview.card && (
+                <>
+                    <meta property="og:image:width" content={String(CARD_WIDTH)} />
+                    <meta property="og:image:height" content={String(CARD_HEIGHT)} />
+                </>
+            )
+        }
+        <meta property="og:image:alt" content={socialPreview.alt} />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:image" content={socialImageUrl.href} />
+        <meta name="twitter:image:alt" content={socialPreview.alt} />
         <link
             rel="preload"
             href={newsreaderUrl}
