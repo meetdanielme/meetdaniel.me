@@ -3,7 +3,7 @@ title: "Saints GAA Community Platform"
 description: "Turning a university systems analysis project into an open-source community platform for GAA clubs, with transparent donations and member voting at its centre."
 pubDate: 2026-11-20
 updatedDate: 2026-12-01
-order: 0
+order: 3
 tags:
   - "University"
 draft: false

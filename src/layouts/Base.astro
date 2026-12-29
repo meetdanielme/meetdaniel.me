@@ -1,11 +1,14 @@
 ---
-import "remixicon/fonts/remixicon.css";
 import "../styles/global.css";
+import newsreaderUrl from "@fontsource-variable/newsreader/files/newsreader-latin-opsz-normal.woff2?url";
 import Analytics from "@vercel/analytics/astro";
 import SpeedInsights from "@vercel/speed-insights/astro";
+import Icon from "../components/Icon.astro";
 import SearchBox from "../components/SearchBox.astro";
 import YouTubeEmbedAssets from "../components/YouTubeEmbedAssets.astro";
 import { getImageMetadata } from "../utils/image-metadata";
+import { PROFILE_IMAGE } from "../utils/images";
+import { getSrcset, imageSizes } from "../utils/sized-images";
 import { RIGHT_NOW_ENABLED } from "../utils/site-features";
 import { getPublishedRightNowPosts } from "../utils/right-now-collection";
 const {
@@ -20,17 +23,26 @@ const {
 const url = new URL(canonical, Astro.site);
 const socialImageUrl = new URL(socialImage, Astro.site);
 const currentPath = Astro.url.pathname;
+const contactHref = "mailto:hey@meetdaniel.me";
 const nav = [
-    { href: "/", label: "Home", icon: "ri-home-5-line" },
-    { href: "/blog/", label: "Blog", icon: "ri-quill-pen-line" },
-    { href: "/about/", label: "About", icon: "ri-user-3-line" },
-    { href: "/work/", label: "Work", icon: "ri-briefcase-4-line" },
-    { href: "/uses/", label: "Uses", icon: "ri-tools-line" },
-    { href: "/now/", label: "Now", icon: "ri-time-line" },
+    { href: "/", label: "Home", icon: "house" },
+    { href: "/blog/", label: "Blog", icon: "feather" },
+    { href: "/work/", label: "Work", icon: "briefcase" },
+    { href: "/about/", label: "About", icon: "user" },
+    { href: "/uses/", label: "Uses", icon: "wrench" },
+    { href: "/now/", label: "Now", icon: "clock" },
     ...(RIGHT_NOW_ENABLED
-        ? [{ href: "/right-now/", label: "Right Now", icon: "ri-chat-smile-3-line" }]
+        ? [{ href: "/right-now/", label: "Right Now", icon: "feather" as const }]
         : []),
-];
+    { href: contactHref, label: "Contact Me", icon: "envelope-simple" },
+] as const;
+// "page" on the page itself, "true" on anything beneath it, such as a post.
+const ariaCurrent = (href: string) =>
+    currentPath === href
+        ? "page"
+        : href !== "/" && currentPath.startsWith(href)
+          ? "true"
+          : undefined;
 const latestRightNowPost = (await getPublishedRightNowPosts())[0];
 const latestRightNowCreatedAt =
     latestRightNowPost?.data.createdAt.toISOString();
@@ -38,29 +50,27 @@ const socials = [
     {
         href: "https://www.linkedin.com/in/meetdanielme/",
         label: "LinkedIn",
-        icon: "ri-linkedin-box-fill",
+        icon: "linkedin-logo",
     },
     {
         href: "https://x.com/meetdanielme",
         label: "Twitter",
-        icon: "ri-twitter-fill",
+        icon: "twitter-logo",
     },
     {
         href: "https://github.com/meetdanielme",
         label: "GitHub",
-        icon: "ri-github-fill",
+        icon: "github-logo",
     },
     {
         href: "https://www.strava.com/athletes/47540494",
         label: "Strava",
-        // Strava mark from Simple Icons (CC0).
+        // Strava mark from Simple Icons (CC0), drawn as an outline.
         path: "M15.387 17.944l-2.089-4.116h-3.065L15.387 24l5.15-10.172h-3.066m-7.008-5.599l2.836 5.598h4.172L10.463 0l-7 13.828h4.169",
     },
-    { href: "/rss.xml", label: "RSS", icon: "ri-rss-line" },
-];
-const contactHref = "mailto:hey@meetdaniel.me";
-const profileImage = "/images/profile/daniel-marcinkowski-profile-picture.jpg";
-const profileImageMetadata = getImageMetadata(profileImage);
+    { href: "/rss.xml", label: "RSS", icon: "rss" },
+] as const;
+const profileImageMetadata = getImageMetadata(PROFILE_IMAGE);
 const structuredData = {
     "@context": "https://schema.org",
     "@graph": [
@@ -69,7 +79,7 @@ const structuredData = {
             "@id": new URL("/#person", Astro.site).href,
             name: "Daniel Marcinkowski",
             url: new URL("/", Astro.site).href,
-            image: new URL(profileImage, Astro.site).href,
+            image: new URL(PROFILE_IMAGE, Astro.site).href,
             jobTitle: "Marketer and Business Information Systems student",
             sameAs: socials
                 .filter((item) => item.href.startsWith("https://"))
@@ -129,6 +139,15 @@ const structuredData = {
                     localStorage.getItem(preferenceKey) || systemTheme;
             })();
         </script>
+        <script is:inline>
+            // Sidebar state, set before first paint. The rail is only ever a saved
+            // choice. Below 900px there is no sidebar, so the state is unused.
+            document.documentElement.dataset.sidebar = "expanded";
+            try {
+                if (localStorage.getItem("sidebar-preference") === "compact")
+                    document.documentElement.dataset.sidebar = "compact";
+            } catch {}
+        </script>
         <title>
             {
                 title === "Daniel Marcinkowski"
@@ -147,6 +166,13 @@ const structuredData = {
         <meta property="og:image:alt" content="Daniel Marcinkowski" />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:image" content={socialImageUrl.href} />
+        <link
+            rel="preload"
+            href={newsreaderUrl}
+            as="font"
+            type="font/woff2"
+            crossorigin
+        />
         <link rel="icon" href="/icon-1024.png" type="image/png" />
         <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
         <link rel="manifest" href="/site.webmanifest" />
@@ -169,6 +195,9 @@ const structuredData = {
         />
     </head>
     <body>
+        <a class="skip-link btn btn-primary" href="#main-content"
+            >Skip to content</a
+        >
         <div class="site-shell">
             <header class="mobile-header">
                 <button
@@ -177,17 +206,16 @@ const structuredData = {
                     aria-controls="mobile-menu"
                     aria-expanded="false"
                     aria-label="Open menu"
-                    ><i class="ri-menu-line" aria-hidden="true"></i></button
+                    ><Icon name="list" /></button
                 >
-                <a href="/" class="site-name-link font-bold"
+                <a href="/" class="site-name-link"
                     >Daniel Marcinkowski</a
                 >
                 <button
                     class="icon-button theme-toggle"
                     type="button"
                     aria-label="Toggle colour theme"
-                    ><i class="ri-moon-line" data-theme-icon aria-hidden="true"
-                    ></i></button
+                    ><Icon name="moon" /><Icon name="sun" /></button
                 >
             </header>
             <div
@@ -202,26 +230,25 @@ const structuredData = {
                         id="menu-close"
                         class="icon-button"
                         aria-label="Close menu"
-                        ><i class="ri-close-line" aria-hidden="true"
-                        ></i></button
+                        ><Icon name="x" /></button
                     >
-                    <a
-                        href="/"
-                        class="mobile-menu-title site-name-link font-bold"
+                    <a href="/" class="mobile-menu-title site-name-link"
                         >Daniel Marcinkowski</a
                     >
                     <span class="mobile-menu-spacer" aria-hidden="true"></span>
                 </div>
-                <div class="mt-6"><SearchBox id="mobile-search" /></div>
-                <nav class="mt-10 grid gap-5 text-2xl">
+                <div class="mobile-nav">
+                <SearchBox id="mobile-search" />
+                <nav aria-label="Main">
                     {
                         nav.map((item) => (
                             <a
                                 class="nav-link mobile-menu-link"
                                 href={item.href}
+                                aria-current={ariaCurrent(item.href)}
                             >
-                                <i class={item.icon} aria-hidden="true" />
-                                {item.label}
+                                <span class="nav-icon"><Icon name={item.icon} /></span>
+                                <span class="nav-label">{item.label}</span>
                                 {item.href === "/right-now/" &&
                                     latestRightNowCreatedAt && (
                                         <span
@@ -237,10 +264,9 @@ const structuredData = {
                         ))
                     }
                 </nav>
-                <div
-                    class="mt-10 border-t border-zinc-200 pt-6 dark:border-zinc-800"
-                >
-                    <div class="flex flex-wrap gap-3">
+                </div>
+                <div class="mobile-menu-footer">
+                    <div class="social-links">
                         {
                             socials.map((item) => (
                                 <a
@@ -248,31 +274,31 @@ const structuredData = {
                                     href={item.href}
                                     aria-label={item.label}
                                 >
-                                    {item.path ? (
-                                        <svg viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor" aria-hidden="true">
+                                    {"path" in item ? (
+                                        <svg class="icon icon-outlined" viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true">
                                             <path d={item.path} />
                                         </svg>
                                     ) : (
-                                        <i class={item.icon} aria-hidden="true" />
+                                        <Icon name={item.icon} />
                                     )}
                                 </a>
                             ))
                         }
                     </div>
-                    <a
-                        class="btn btn-secondary mobile-menu-link mt-6"
-                        href={contactHref}
-                        ><i class="ri-mail-line" aria-hidden="true"></i>Contact
-                        Me</a
-                    >
                 </div>
             </div>
             <div class="site-grid">
-                <aside class="sidebar">
-                    <div class="profile-block">
+                <aside class="sidebar" id="sidebar">
+                    <a
+                        href="/"
+                        class="profile-link"
+                        aria-label="Daniel Marcinkowski"
+                    >
                         <img
                             class="profile-image"
-                            src={profileImage}
+                            src={PROFILE_IMAGE}
+                            srcset={getSrcset(PROFILE_IMAGE, "avatar")}
+                            sizes={imageSizes.avatar}
                             alt="Portrait of Daniel Marcinkowski"
                             width={profileImageMetadata?.width}
                             height={profileImageMetadata?.height}
@@ -280,41 +306,68 @@ const structuredData = {
                             decoding="async"
                             fetchpriority="low"
                         />
-                        <a href="/" class="profile-name">Daniel Marcinkowski</a>
+                        <span class="profile-name">Daniel Marcinkowski</span>
+                    </a>
+                    <div class="sidebar-nav">
+                        <SearchBox id="desktop-search" />
+                        <button
+                            class="nav-link sidebar-search-open"
+                            type="button"
+                            data-sidebar-search
+                        >
+                            <span class="nav-icon"><Icon name="magnifying-glass" /></span>
+                            <span class="nav-label">Search</span>
+                        </button>
+                        <nav aria-label="Main">
+                            {
+                                nav.map((item) => (
+                                    <a
+                                        href={item.href}
+                                        class="nav-link"
+                                        aria-current={ariaCurrent(item.href)}
+                                    >
+                                        <span class="nav-icon"><Icon name={item.icon} /></span>
+                                        <span class="nav-label">{item.label}</span>
+                                        {item.href === "/right-now/" &&
+                                            latestRightNowCreatedAt && (
+                                                <span
+                                                    class="nav-new-dot"
+                                                    data-right-now-created-at={
+                                                        latestRightNowCreatedAt
+                                                    }
+                                                    aria-label="New post in the last 24 hours"
+                                                    hidden
+                                                />
+                                            )}
+                                    </a>
+                                ))
+                            }
+                        </nav>
                     </div>
-                    <SearchBox id="desktop-search" />
-                    <nav class="sidebar-nav mt-8 grid gap-2 text-base">
-                        {
-                            nav.map((item) => (
-                                <a
-                                    href={item.href}
-                                    class="nav-link"
-                                    aria-current={
-                                        currentPath === item.href
-                                            ? "page"
-                                            : undefined
-                                    }
-                                >
-                                    <i class={item.icon} aria-hidden="true" />
-                                    {item.label}
-                                    {item.href === "/right-now/" &&
-                                        latestRightNowCreatedAt && (
-                                            <span
-                                                class="nav-new-dot"
-                                                data-right-now-created-at={
-                                                    latestRightNowCreatedAt
-                                                }
-                                                aria-label="New post in the last 24 hours"
-                                                hidden
-                                            />
-                                        )}
-                                </a>
-                            ))
-                        }
-                    </nav>
-                    <div
-                        class="sidebar-socials mt-8 flex flex-wrap gap-1 border-t border-zinc-300 pt-6 dark:border-zinc-800"
-                    >
+                    <div class="sidebar-footer">
+                        <button
+                            class="icon-button theme-toggle"
+                            type="button"
+                            aria-label="Toggle colour theme"
+                        >
+                            <Icon name="moon" /><Icon name="sun" />
+                            <span class="rail-tip" aria-hidden="true"
+                                >Toggle colour theme</span
+                            >
+                        </button>
+                        <button
+                            class="icon-button sidebar-toggle"
+                            type="button"
+                            aria-label="Collapse sidebar"
+                            aria-controls="sidebar"
+                            aria-expanded="true"
+                            data-sidebar-toggle
+                        >
+                            <Icon name="caret-left" />
+                            <span class="rail-tip" aria-hidden="true"
+                                >Expand sidebar</span
+                            >
+                        </button>
                         {
                             socials.map((item) => (
                                 <a
@@ -322,36 +375,20 @@ const structuredData = {
                                     href={item.href}
                                     aria-label={item.label}
                                 >
-                                    {item.path ? (
-                                        <svg viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor" aria-hidden="true">
+                                    {"path" in item ? (
+                                        <svg class="icon icon-outlined" viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true">
                                             <path d={item.path} />
                                         </svg>
                                     ) : (
-                                        <i class={item.icon} aria-hidden="true" />
+                                        <Icon name={item.icon} />
                                     )}
                                 </a>
                             ))
                         }
                     </div>
-                    <div class="sidebar-footer">
-                        <a class="btn btn-secondary" href={contactHref}
-                            ><i class="ri-mail-line" aria-hidden="true"
-                            ></i>Contact Me</a
-                        >
-                    </div>
                 </aside>
-                <main class="max-w-[760px]">
-                    <div class="hidden justify-end md:flex">
-                        <button
-                            class="icon-button theme-toggle"
-                            type="button"
-                            aria-label="Toggle colour theme"
-                            ><i
-                                class="ri-moon-line"
-                                data-theme-icon
-                                aria-hidden="true"></i></button
-                        >
-                    </div><slot />
+                <main id="main-content" tabindex="-1">
+                    <slot />
                     {
                         !hideFooter && (
                             <footer class="site-footer">
@@ -376,7 +413,7 @@ const structuredData = {
                 type="button"
                 data-image-lightbox-close
                 aria-label="Close expanded image"
-                ><i class="ri-close-line" aria-hidden="true"></i></button
+                ><Icon name="x" /></button
             >
             <figure>
                 <img data-image-lightbox-img alt="" decoding="async" />
@@ -402,26 +439,39 @@ const structuredData = {
             const links = Array.from(
                 document.querySelectorAll(".mobile-menu-link"),
             );
+            let menuScroll = 0;
             const openMenu = () => {
+                menuScroll = window.scrollY;
+                document.body.style.setProperty(
+                    "--menu-scroll",
+                    `${-menuScroll}px`,
+                );
                 menu?.classList.remove("hidden");
                 document.body.classList.add("menu-open");
                 openButton?.setAttribute("aria-expanded", "true");
                 closeButton?.focus();
             };
-            const closeMenu = () => {
+            const hideMenu = () => {
+                if (!document.body.classList.contains("menu-open")) return;
                 menu?.classList.add("hidden");
                 document.body.classList.remove("menu-open");
                 openButton?.setAttribute("aria-expanded", "false");
-                openButton?.focus();
+                window.scrollTo(0, menuScroll);
+            };
+            const closeMenu = () => {
+                hideMenu();
+                openButton?.focus({ preventScroll: true });
             };
             openButton?.addEventListener("click", openMenu);
             closeButton?.addEventListener("click", closeMenu);
-            links.forEach((link) =>
-                link.addEventListener("click", () => {
-                    menu?.classList.add("hidden");
-                    document.body.classList.remove("menu-open");
-                }),
-            );
+            links.forEach((link) => link.addEventListener("click", hideMenu));
+            // A search result leaves the page with the menu open. Close it, so
+            // going back does not return to a locked page.
+            window.addEventListener("pagehide", hideMenu);
+            // From 900px the sidebar takes over, for example on a turned tablet
+            window
+                .matchMedia("(min-width: 900px)")
+                .addEventListener("change", hideMenu);
             document.addEventListener("keydown", (event) => {
                 if (
                     event.key === "Escape" &&
@@ -429,6 +479,58 @@ const structuredData = {
                 )
                     closeMenu();
             });
+            // Hover styles work for every pointer, but a finger leaves :hover
+            // behind after a tap. This turns them off while a finger is in use.
+            const notePointer = (event) => {
+                const kind = event.pointerType === "touch" ? "touch" : "mouse";
+                if (document.documentElement.dataset.pointer !== kind)
+                    document.documentElement.dataset.pointer = kind;
+            };
+            document.addEventListener("pointerdown", notePointer, true);
+            document.addEventListener("pointermove", notePointer, {
+                capture: true,
+                passive: true,
+            });
+            // Safari on iOS only applies :active once a touch listener exists
+            document.addEventListener("touchstart", () => {}, { passive: true });
+            const sidebarToggle = document.querySelector("[data-sidebar-toggle]");
+            const setSidebar = (state) => {
+                const expanded = state === "expanded";
+                document.documentElement.dataset.sidebar = state;
+                sidebarToggle?.setAttribute("aria-expanded", String(expanded));
+                sidebarToggle?.setAttribute(
+                    "aria-label",
+                    expanded ? "Collapse sidebar" : "Expand sidebar",
+                );
+            };
+            // Only a person changing it animates the sidebar, never a page load
+            let sidebarTimer;
+            const moveSidebar = (state) => {
+                document.documentElement.dataset.sidebarMoving = "";
+                setSidebar(state);
+                clearTimeout(sidebarTimer);
+                sidebarTimer = setTimeout(() => {
+                    delete document.documentElement.dataset.sidebarMoving;
+                }, 300);
+            };
+            setSidebar(document.documentElement.dataset.sidebar);
+            sidebarToggle?.addEventListener("click", () => {
+                const next =
+                    document.documentElement.dataset.sidebar === "expanded"
+                        ? "compact"
+                        : "expanded";
+                moveSidebar(next);
+                try {
+                    localStorage.setItem("sidebar-preference", next);
+                } catch {}
+            });
+            // Opening search from the rail is temporary, so it is not saved.
+            document
+                .querySelector("[data-sidebar-search]")
+                ?.addEventListener("click", () => {
+                    moveSidebar("expanded");
+                    document.getElementById("desktop-search")?.focus();
+                });
             const systemTheme = window.matchMedia(
                 "(prefers-color-scheme: dark)",
             );
@@ -440,12 +542,6 @@ const structuredData = {
             localStorage.removeItem("theme-preference");
             const applyTheme = (theme) => {
                 document.documentElement.dataset.theme = theme;
-                document
-                    .querySelectorAll("[data-theme-icon]")
-                    .forEach((icon) => {
-                        icon.className =
-                            theme === "dark" ? "ri-sun-line" : "ri-moon-line";
-                    });
             };
             const setTheme = (theme) => {
                 applyTheme(theme);
@@ -492,10 +588,28 @@ const structuredData = {
                     ?.querySelector("figcaption")?.textContent;
                 return figureCaption?.trim() || image.alt || "";
             };
+            // Hero images are decorative on the page, but a button needs a name
+            const getLabel = (image) =>
+                image.alt || image.dataset.lightboxLabel || "";
             const openLightbox = (image) => {
                 if (!lightbox || !lightboxImage || !lightboxCaption) return;
-                lightboxImage.src = image.currentSrc || image.src;
-                lightboxImage.alt = image.alt || "";
+                // The original, not the smaller version from srcset. The enlarged
+                // image is never narrower than the one on the page.
+                lightboxImage.src = image.src;
+                lightboxImage.alt = getLabel(image);
+                const width =
+                    Number(image.getAttribute("width")) || image.naturalWidth;
+                const height =
+                    Number(image.getAttribute("height")) || image.naturalHeight;
+                lightboxImage.style.setProperty(
+                    "--page-width",
+                    `${image.clientWidth}px`,
+                );
+                lightboxImage.style.setProperty("--full-width", `${width}px`);
+                lightboxImage.style.setProperty(
+                    "--ratio",
+                    String(width / height || 1),
+                );
                 const caption = getCaption(image);
                 lightboxCaption.textContent = caption;
                 lightboxCaption.hidden = !caption;
@@ -513,8 +627,8 @@ const structuredData = {
                     image.setAttribute("role", "button");
                     image.setAttribute(
                         "aria-label",
-                        image.alt
-                            ? `Expand image: ${image.alt}`
+                        getLabel(image)
+                            ? `Expand image: ${getLabel(image)}`
                             : "Expand image",
                     );
                     image.addEventListener("click", () => openLightbox(image));

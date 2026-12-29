@@ -1,24 +1,29 @@
 ---
-import { getCollection, render } from "astro:content";
+import { render } from "astro:content";
 import Base from "../../layouts/Base.astro";
+import EntryList from "../../components/EntryList.astro";
+import Icon from "../../components/Icon.astro";
+import MetaLine from "../../components/MetaLine.astro";
 import { hasYouTubeEmbed } from "../../utils/embeds";
 import { getImageMetadata } from "../../utils/image-metadata";
 import { getEntrySlug } from "../../utils/content";
 import { getFeaturedImage } from "../../utils/images";
-import { caseStudyTagHref } from "../../utils/case-studies";
+import { getSrcset, imageSizes } from "../../utils/sized-images";
+import {
+    caseStudyTagLinks,
+    getPublishedCaseStudies,
+} from "../../utils/case-studies";
 
 export async function getStaticPaths() {
-    const studies = await getCollection(
-        "case-studies",
-        ({ data }) => !data.draft,
-    );
-    return studies.map((study) => ({
+    const studies = await getPublishedCaseStudies();
+    return studies.map((study, index) => ({
         params: { slug: getEntrySlug(study) },
-        props: { study },
+        // The last one leads back to the first
+        props: { study, next: studies[(index + 1) % studies.length] },
     }));
 }
 
-const { study } = Astro.props;
+const { study, next } = Astro.props;
 const studySlug = getEntrySlug(study);
 const { Content } = await render(study);
 const featuredImage = getFeaturedImage(study);
@@ -27,17 +32,17 @@ const metadata = [
     {
         label: "Location",
         value: study.data.location,
-        icon: "ri-map-pin-line",
+        icon: "map-pin" as const,
     },
     {
         label: "Team size",
         value: study.data.teamSize,
-        icon: "ri-team-line",
+        icon: "users" as const,
     },
     {
         label: "Period",
         value: study.data.period,
-        icon: "ri-calendar-line",
+        icon: "calendar-blank" as const,
     },
 ].filter((item) => item.value);
 ---
@@ -51,33 +56,25 @@ const metadata = [
     hasYouTubeEmbeds={hasYouTubeEmbed(study.body)}
 >
     <article>
-        <p>
-            <a class="back-link" href="/work/"
-                ><i class="ri-arrow-left-line" aria-hidden="true"></i>Back to
+        <p class="mb-8">
+            <a class="btn btn-secondary" href="/work/"
+                ><Icon name="arrow-left" />Back to
                 Work</a
             >
         </p>
         <header class="case-study-header">
-            <h1 class="mt-2 text-4xl font-bold leading-tight">
+            <MetaLine tags={caseStudyTagLinks(study.data.tags)} />
+            <h1
+                class:list={[
+                    "page-title",
+                    study.data.title.length > 40 && "page-title-long",
+                ]}
+            >
                 {study.data.title}
             </h1>
             {
-                study.data.tags.length > 0 && (
-                    <div class="mt-4 flex flex-wrap gap-2">
-                        {study.data.tags.map((tag) => (
-                            <a
-                                class="tag-link rounded-full bg-brand-code px-3 py-1 text-xs text-black"
-                                href={caseStudyTagHref(tag)}
-                            >
-                                {tag}
-                            </a>
-                        ))}
-                    </div>
-                )
-            }
-            {
                 study.data.description && (
-                    <p class="mt-4 text-xl text-zinc-700 dark:text-zinc-300">
+                    <p class="page-description">
                         {study.data.description}
                     </p>
                 )
@@ -87,6 +84,9 @@ const metadata = [
                     <img
                         class="case-hero-image mt-8"
                         src={featuredImage}
+                        srcset={getSrcset(featuredImage, "hero")}
+                        sizes={imageSizes.hero}
+                        data-lightbox-label={`Cover image for ${study.data.title}`}
                         alt=""
                         width={featuredImageMetadata?.width}
                         height={featuredImageMetadata?.height}
@@ -103,7 +103,7 @@ const metadata = [
                     {metadata.map((item) => (
                         <div>
                             <dt>
-                                <i class={item.icon} aria-hidden="true" />
+                                <Icon name={item.icon} />
                                 <span>{item.label}</span>
                             </dt>
                             <dd>{item.value}</dd>
@@ -126,4 +126,20 @@ const metadata = [
         }
         <div class="prose prose-zinc dark:prose-invert"><Content /></div>
     </article>
+    <section class="ending">
+        <h2 class="list-heading">Next case study</h2>
+        <EntryList
+            entries={[
+                {
+                    href: `/work/${getEntrySlug(next)}/`,
+                    title: next.data.title,
+                    tags: caseStudyTagLinks(next.data.tags),
+                },
+            ]}
+        />
+        <a class="btn btn-secondary mt-8" href="/work/"
+            ><Icon name="arrow-left" />Back to
+            Work</a
+        >
+    </section>
 </Base>

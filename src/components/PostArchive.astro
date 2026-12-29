@@ -1,0 +1,33 @@
+---
+import type { CollectionEntry } from "astro:content";
+import EntryList from "./EntryList.astro";
+import { blogTagLinks, getEntrySlug } from "../utils/content";
+
+interface Props {
+    /** Already sorted, newest first. */
+    posts: CollectionEntry<"blog">[];
+}
+
+const { posts } = Astro.props;
+const years = [...new Set(posts.map((post) => post.data.pubDate.getFullYear()))];
+---
+
+{
+    years.map((year) => (
+        <section class="entry-group">
+            <h2 class="list-heading">{year}</h2>
+            <EntryList
+                hideYear
+                entries={posts
+                    .filter((post) => post.data.pubDate.getFullYear() === year)
+                    .map((post) => ({
+                        href: `/blog/${getEntrySlug(post)}/`,
+                        title: post.data.title,
+                        description: post.data.description,
+                        date: post.data.pubDate,
+                        tags: blogTagLinks(post.data.tags),
+                    }))}
+            />
+        </section>
+    ))
+}

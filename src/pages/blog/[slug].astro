@@ -1,21 +1,29 @@
 ---
 import { getCollection, render } from "astro:content";
 import Base from "../../layouts/Base.astro";
+import EntryList from "../../components/EntryList.astro";
+import Icon from "../../components/Icon.astro";
+import MetaLine from "../../components/MetaLine.astro";
 import { hasYouTubeEmbed } from "../../utils/embeds";
 import { getImageMetadata } from "../../utils/image-metadata";
-import { getEntrySlug } from "../../utils/content";
+import { blogTagHref, blogTagLinks, getEntrySlug } from "../../utils/content";
+import { formatDate } from "../../utils/dates";
 import { getFeaturedImage } from "../../utils/images";
+import { getRelatedPosts } from "../../utils/related-posts";
+import { getSrcset, imageSizes } from "../../utils/sized-images";
 export async function getStaticPaths() {
     const posts = await getCollection("blog", ({ data }) => !data.draft);
     return posts.map((post) => ({
         params: { slug: getEntrySlug(post) },
-        props: { post },
+        props: { post, related: getRelatedPosts(post, posts) },
     }));
 }
-const { post } = Astro.props;
+const { post, related } = Astro.props;
 const postSlug = getEntrySlug(post);
 const { Content } = await render(post);
 const featuredImage = getFeaturedImage(post);
+const publishedOn = formatDate(post.data.pubDate);
+const updatedOn = post.data.updatedDate && formatDate(post.data.updatedDate);
 const heroImageMetadata = getImageMetadata(post.data.heroImage);
 ---
 
@@ -28,66 +36,74 @@ const heroImageMetadata = getImageMetadata(post.data.heroImage);
     hasYouTubeEmbeds={hasYouTubeEmbed(post.body)}
 >
     <article>
-        <header class="mb-10">
-            <p class="text-sm text-zinc-600 dark:text-zinc-400">
-                {
-                    post.data.pubDate.toLocaleDateString("en-GB", {
-                        dateStyle: "long",
-                    })
-                }
-            </p>
-            <h1 class="mt-2 text-4xl font-bold leading-tight">
+        <header class="gold-panel">
+            <MetaLine
+                date={post.data.pubDate}
+                tags={blogTagLinks(post.data.tags)}
+            />
+            <h1
+                class:list={[
+                    "page-title",
+                    post.data.title.length > 40 && "page-title-long",
+                ]}
+            >
                 {post.data.title}
             </h1>
             {
                 post.data.description && (
-                    <p class="mt-4 text-xl text-zinc-700 dark:text-zinc-300">
+                    <p class="gold-panel-description">
                         {post.data.description}
                     </p>
                 )
             }
             {
-                post.data.updatedDate && (
-                    <p class="mt-2 text-sm text-zinc-600 dark:text-zinc-400">
-                        Updated{" "}
-                        {post.data.updatedDate.toLocaleDateString("en-GB", {
-                            dateStyle: "long",
-                        })}
-                    </p>
-                )
-            }
-            <div class="mt-4 flex flex-wrap gap-2">
-                {
-                    post.data.tags.map((tag) => (
-                        <a
-                            class="tag-link rounded-full bg-brand-code px-3 py-1 text-xs text-black"
-                            href={`/blog/tags/${tag.toLowerCase().replaceAll(" ", "-")}/`}
-                        >
-                            {tag}
-                        </a>
-                    ))
-                }
-            </div>
-            {
-                post.data.heroImage && (
-                    <img
-                        class="post-hero-image mt-8"
-                        src={post.data.heroImage}
-                        alt=""
-                        width={heroImageMetadata?.width}
-                        height={heroImageMetadata?.height}
-                        loading="eager"
-                        decoding="async"
-                        fetchpriority="high"
-                    />
+                updatedOn && updatedOn !== publishedOn && (
+                    <p class="gold-panel-updated">Updated {updatedOn}</p>
                 )
             }
         </header>
-        <div class="prose prose-zinc dark:prose-invert"><Content /></div>
+        {
+            post.data.heroImage && (
+                <img
+                    class="post-hero-image mt-6"
+                    src={post.data.heroImage}
+                    srcset={getSrcset(post.data.heroImage, "hero")}
+                    sizes={imageSizes.hero}
+                    data-lightbox-label={`Cover image for ${post.data.title}`}
+                    alt=""
+                    width={heroImageMetadata?.width}
+                    height={heroImageMetadata?.height}
+                    loading="eager"
+                    decoding="async"
+                    fetchpriority="high"
+                />
+            )
+        }
+        <div class="prose prose-zinc mt-12 dark:prose-invert"><Content /></div>
     </article>
+    {
+        related.posts.length > 0 && (
+            <section class="ending">
+                <h2 class="list-heading">
+                    {related.tag ? `More on ${related.tag}` : "More from the blog"}
+                </h2>
+                <EntryList
+                    entries={related.posts.map((item) => ({
+                        href: `/blog/${getEntrySlug(item)}/`,
+                        title: item.data.title,
+                        date: item.data.pubDate,
+                    }))}
+                />
+                <a
+                    class="btn btn-secondary btn-trailing mt-8"
+                    href={related.tag ? blogTagHref(related.tag) : "/blog/"}
+                    >{related.tag ? `All posts on ${related.tag}` : "View all posts"}<Icon name="arrow-right" /></a>
+            </section>
+        )
+    }
     <script is:inline>
         document.querySelectorAll("pre").forEach((pre) => {
-            if (pre.querySelector(".code-copy")) return;
+            if (pre.closest(".code-block")) return;
             const button = document.createElement("button");
             button.className = "code-copy";
             button.type = "button";
@@ -98,7 +114,10 @@ const heroImageMetadata = getImageMetadata(post.data.heroImage);
                 button.textContent = "Copied";
                 window.setTimeout(() => (button.textContent = "Copy"), 1800);
             });
-            pre.appendChild(button);
+            const block = document.createElement("div");
+            block.className = "code-block";
+            pre.replaceWith(block);
+            block.append(pre, button);
         });
         document
             .querySelectorAll('.prose a[href^="#fn"][href*="-"]')

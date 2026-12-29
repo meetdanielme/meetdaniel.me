@@ -13,6 +13,9 @@ export function caseStudyTagHref(tag: string) {
   return `/work/tags/${caseStudyTagSlug(tag)}/`;
 }
 
+export const caseStudyTagLinks = (tags: string[]) =>
+  tags.map((tag) => ({ label: tag, href: caseStudyTagHref(tag) }));
+
 export async function getPublishedCaseStudies() {
   const studies = await getCollection("case-studies", ({ data }) => !data.draft);
   return studies.sort(

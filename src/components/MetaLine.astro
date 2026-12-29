@@ -1,0 +1,34 @@
+---
+import { formatDate } from "../utils/dates";
+
+interface Props {
+    date?: Date;
+    hideYear?: boolean;
+    tags?: { label: string; href: string }[];
+}
+
+const { date, hideYear = false, tags = [] } = Astro.props;
+---
+
+<div class="meta-line">
+    {
+        date && (
+            <time datetime={date.toISOString().slice(0, 10)}>
+                {formatDate(date, hideYear)}
+            </time>
+        )
+    }
+    {
+        tags.length > 0 && (
+            <ul class="tag-list" aria-label="Tags">
+                {tags.map((tag) => (
+                    <li>
+                        <a class="tag-link" href={tag.href}>
+                            {tag.label}
+                        </a>
+                    </li>
+                ))}
+            </ul>
+        )
+    }
+</div>

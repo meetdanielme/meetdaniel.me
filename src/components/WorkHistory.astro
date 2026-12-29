@@ -1,0 +1,89 @@
+---
+import { getEntry, type CollectionEntry } from "astro:content";
+import { getEntrySlug } from "../utils/content";
+import { formatYears } from "../utils/work-history";
+
+type Page = CollectionEntry<"pages">["data"];
+interface Props {
+    experience: Page["experience"];
+    education: Page["education"];
+}
+
+const { experience, education } = Astro.props;
+
+// Content references are not checked by Astro, so a wrong slug has to fail here
+const getCaseStudyHref = async ({
+    company,
+    caseStudy,
+}: Page["experience"][number]) => {
+    if (!caseStudy) return undefined;
+    const study = await getEntry(caseStudy);
+    if (!study || study.data.draft)
+        throw new Error(
+            `The experience at ${company} links to the case study "${caseStudy.id}", which does not exist or is a draft.`,
+        );
+    return `/work/${getEntrySlug(study)}/`;
+};
+
+const sections = [
+    {
+        title: "Experience",
+        items: await Promise.all(
+            experience.map(async (item) => ({
+                years: formatYears(item.start, item.end),
+                title: item.role,
+                organisation: item.company,
+                href: await getCaseStudyHref(item),
+            })),
+        ),
+    },
+    {
+        title: "Education",
+        items: education.map((item) => ({
+            years: formatYears(item.start, item.end),
+            title: item.degree,
+            organisation: item.school,
+            href: undefined,
+        })),
+    },
+].filter(({ items }) => items.length > 0);
+---
+
+{
+    sections.map(({ title, items }) => (
+        <section class="history">
+            <h2 class="section-title">{title}</h2>
+            <ul class="history-list">
+                {items.map((item) => (
+                    <li class="history-item">
+                        <span class="history-title">
+                            {item.title}<span class="history-comma">,</span>
+                        </span>
+                        <span class="history-organisation">
+                            {item.organisation}
+                        </span>
+                        <span class="history-years">
+                            <span aria-hidden="true">{item.years.visible}</span>
+                            <span class="sr-only">{item.years.spoken}</span>
+                        </span>
+                        {item.href && (
+                            <a class="text-link history-link" href={item.href}>
+                                Case study
+                                <span class="sr-only">: {item.organisation}</span>
+                            </a>
+                        )}
+                    </li>
+                ))}
+            </ul>
+            {title === "Experience" && (
+                <p class="history-more">
+                    <a
+                        class="text-link"
+                        href="https://www.linkedin.com/in/meetdanielme/"
+                        >More details on LinkedIn</a
+                    >
+                </p>
+            )}
+        </section>
+    ))
+}

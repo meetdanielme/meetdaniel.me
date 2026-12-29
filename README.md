@@ -13,11 +13,13 @@ Personal website of Daniel Marcinkowski — a static, Markdown-first site for wr
 ## What is included
 
 - Blog posts with tags, RSS, and sitemap support
-- Right Now micro-posts with a private owner-only posting page
+- Right Now micro-posts with a private owner-only posting page, currently turned off in `src/utils/site-features.ts`
 - Work page and dedicated case study pages
 - About, Now, Uses, and Privacy Policy pages
 - Static client-side search
 - Light/dark theme support
+
+The design is described in [DESIGN.md](DESIGN.md).
 
 ## Content authoring notes
 
@@ -68,6 +70,22 @@ To add a new case study, create a Markdown file in `src/content/case-studies`, a
 
 To add a new static page, create a Markdown file in `src/content/pages`. If it should show a “Last updated” line, add `updatedDate` and update `src/pages/[slug].astro` only if the page slug is not already in the allowed list.
 
+To update the Now page, add the new month at the top of `src/content/pages/now.md` and change `updatedDate`. That is all: the newest month becomes the current one, and the one before it moves into the archive.
+
+```md
+## January 2027
+
+📍 Cork, Ireland
+
+- What is going on
+
+### Media
+
+- What I am watching
+```
+
+The place and `### Media` are optional, and blank lines between list items make no difference. The build stops if a `##` heading is not a month and a year, or if a month is there twice, and names the heading.
+
 To add a Right Now post manually, create a Markdown file in `src/content/right-now`. Keep `text` at or below 280 characters, use an ISO timestamp for `createdAt`, optionally add `location` as `City, Country`, and store media URLs in the `media` array. The private `/right-now/new/` posting page normally creates these files by committing them back to the repository.
 
 To update existing content, edit the existing Markdown file rather than changing its filename. Filenames define public URLs, so renaming a file changes the route and can break old links unless a redirect is added.
@@ -76,7 +94,7 @@ When updating published content, use `updatedDate` for meaningful revisions. Kee
 
 ### Buttons
 
-Buttons can be written directly in Markdown with HTML. Use `btn-primary` for the main action and `btn-secondary` for supporting actions.
+Buttons are lines of text with an icon and a gold underline. They can be written directly in Markdown with HTML. Use `btn-primary` for the main action, which comes first, and `btn-secondary` for supporting actions.
 
 ```html
 <p>
@@ -89,7 +107,7 @@ Buttons can be written directly in Markdown with HTML. Use `btn-primary` for the
 </p>
 ```
 
-Icons use [Remix Icon](https://remixicon.com/) classes.
+Icons are written with [Remix Icon](https://remixicon.com/) class names, and the build draws the matching [Phosphor](https://phosphoricons.com/) icon. Before using a new class name, add it to `src/utils/rehype-icons.mjs`.
 
 ### Figures and captions
 
@@ -148,9 +166,9 @@ Keep site assets local instead of hotlinking remote WordPress media. Public file
 - `public/images/case-studies/example/image.png` becomes `/images/case-studies/example/image.png`
 - `public/files/example.pdf` becomes `/files/example.pdf`
 
-If a post or case study has no `heroImage`, preview cards fall back to the first local Markdown image where possible.
+If a post or case study has no `heroImage`, its social preview falls back to the first local Markdown image where possible. So does the image of a case study on the Work page. Blog lists show no images.
 
-For new blog hero images, use **2000 × 1047 px** where possible. This gives a **1.91:1** aspect ratio suited to link and social previews. Keep important subjects and text away from the edges because listing cards may crop the image.
+For new blog hero images, use **2000 × 1047 px** where possible. This gives a **1.91:1** aspect ratio suited to link and social previews. Keep important subjects and text away from the edges because social previews and RSS readers may crop the image.
 
 Recommended image locations:
 
@@ -171,7 +189,7 @@ heroImage: "/images/case-studies/project-slug/cover.png"
 
 Use descriptive filenames, keep extensions lowercase, and avoid spaces in file names. Always include useful alt text unless the image is purely decorative. Prefer local images over remote URLs, especially for WordPress export media, so the site does not depend on the old WordPress uploads directory.
 
-After adding or moving images, run `pnpm run build` and check the affected page, its preview card, and any tag or work listing that should display the image.
+After adding or moving images, run `pnpm run build` and check the affected page and, for a case study, the Work page.
 
 ### Right Now posting environment
 
@@ -206,7 +224,7 @@ Cross-posting is enabled per platform when that platform's required variables ar
 
 - `draft: true` hides content from the public build, but the Markdown still needs valid frontmatter.
 - `pubDate` is required by the content schema for blog posts, pages, and case studies.
-- `heroImage` takes priority over the first Markdown image for preview cards.
+- `heroImage` takes priority over the first Markdown image for social previews and the Work page.
 - Case study order is controlled by frontmatter, not filename order.
 - Public URLs come from filenames, so rename content files carefully.
 - Use root-relative asset paths like `/images/...`, not `public/images/...` inside Markdown.

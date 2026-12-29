@@ -6,7 +6,7 @@ This repository contains `meetdaniel.me`, Daniel Marcinkowski's personal website
 
 Core stack:
 
-- Astro 5 with TypeScript
+- Astro 7 with TypeScript
 - Astro content collections in `src/content`
 - Tailwind CSS 3 plus custom global CSS in `src/styles/global.css`
 - Vercel hosting, analytics, and speed insights
@@ -25,7 +25,9 @@ pnpm run preview
 
 Use `pnpm run build` as the main verification command before considering code or content changes complete. `npm run build` also works because the scripts are package-manager agnostic, but prefer `pnpm` for consistency with the repo. The build validates Astro routes, content collection schemas, Markdown rendering, RSS, sitemap generation, and asset references that are checked during rendering.
 
-There is no configured test, lint, or format script in `package.json` at the moment.
+There is no configured test, lint, or format script in `package.json` at the moment. Unit tests sit next to the code in `src/utils/` and run with `bun test src`.
+
+After changing a remark or rehype plugin, build with `pnpm exec astro build --force`: Astro otherwise reuses the Markdown it rendered before.
 
 For image optimization, the project has used Optimizt via `npx @funboxteam/optimizt ...`. Preserve the higher-resolution/original visual asset when removing duplicates; only delete byte-identical duplicates or clearly unused lower-value copies.
 
@@ -33,12 +35,12 @@ For image optimization, the project has used Optimizt via `npx @funboxteam/optim
 
 - `src/pages/` contains Astro routes and endpoint routes.
 - `src/layouts/Base.astro` owns the shared page shell, navigation, SEO metadata, theme script, analytics, and footer.
-- `src/components/` contains reusable UI pieces such as search and buttons.
-- `src/scripts/` contains small bundled client scripts loaded from layouts, currently including site search.
+- `src/components/` contains reusable UI pieces such as search, icons, and lists.
+- `src/scripts/` contains small bundled client scripts: site search, and those of the disabled Right Now feature.
 - `src/content/blog/` contains blog post Markdown.
 - `src/content/pages/` contains static page Markdown such as About, Now, Uses, Work, and policies.
 - `src/content/case-studies/` contains work case study Markdown.
-- `src/content/config.ts` defines the frontmatter schema shared by all content collections.
+- `src/content.config.ts` defines the frontmatter schema shared by all content collections.
 - `src/utils/` contains Markdown/HTML transforms, image helpers, and embed helpers.
 - `src/styles/global.css` contains the main site styling layered on top of Tailwind.
 - `public/` contains static assets served from the site root.
@@ -48,7 +50,7 @@ For image optimization, the project has used Optimizt via `npx @funboxteam/optim
 
 Live content belongs under `src/content`, not the legacy root-level `posts/` or `pages/` folders.
 
-Required frontmatter for blog posts, pages, and case studies is controlled by `src/content/config.ts`:
+Required frontmatter for blog posts, pages, and case studies is controlled by `src/content.config.ts`:
 
 ```yaml
 ---
@@ -89,6 +91,10 @@ metrics:
 ```
 
 Do not invent metrics or metadata just to fill the layout.
+
+`src/content/pages/now.md` is split at its `## Month Year` headings by `src/utils/now.ts`: the newest month is the current one and the rest become the archive. See "Adding or updating content" in `README.md`.
+
+The experience and education on `/work/` are the `experience` and `education` lists in `src/content/pages/work.md`. Leave out `end` for a current role. `caseStudy` is the filename of a published case study without `.md`, and a wrong one fails the build.
 
 Draft examples:
 
@@ -135,12 +141,14 @@ Guidelines:
 
 - Use descriptive lowercase filenames without spaces.
 - Include useful alt text for meaningful images.
-- `heroImage` takes priority over the first Markdown image for listing cards and social images.
+- `heroImage` takes priority over the first Markdown image for social images and the case-study images on Work. Blog lists show no images.
+- A static page that shows no image can set `socialImage`, as Work does.
 - If no page/post/case-study featured image is available, the default social sharing image comes from `Base.astro`: `/images/pages/2025/DSC_5324A-by-Karen-Harms-1-1024x683.jpeg`.
 - The image metadata helpers read local files under `public/` to set dimensions for common image formats.
 - Template images should include `width`, `height`, `decoding="async"`, and suitable `loading`/`fetchpriority`.
+- Hero images and case-study thumbnails get smaller WebP versions through `getSrcset()` in `src/utils/sized-images.ts`. `src/utils/sized-images-integration.ts` makes the files during the build. Keep the original in `src`.
 - Hero images that are likely above the fold use `loading="eager"` and `fetchpriority="high"`.
-- Listing/card thumbnails should stay `loading="lazy"` and `decoding="async"`.
+- Case-study thumbnails should stay `loading="lazy"` and `decoding="async"`.
 - The sidebar profile image is eager but low priority so it does not compete with content hero images.
 - Markdown image attributes and dimensions are added by local remark/rehype plugins when the image is local under `public/`.
 - After adding or moving assets, run `pnpm run build` and check the affected page/listing path in development or preview when visual output matters.
@@ -182,18 +190,18 @@ Buttons can be written in Markdown with existing classes:
 </a>
 ```
 
-Icons use Remix Icon classes, already imported in `Base.astro`.
+Icons in Markdown are written with Remix Icon class names. `src/utils/rehype-icons.mjs` replaces them with inline Phosphor Light icons at build time, so a new class name needs a mapping there. Astro templates use `src/components/Icon.astro`.
 
-Avoid underlines and unreadable colour combinations in buttons. Button links should keep `text-decoration: none` in normal, hover, focus, and active states.
+Buttons are text actions with the gold highlighter line, never boxes. The line is a background, so button links keep `text-decoration: none` in every state. Put the primary action first.
 
 ## Styling And UI Conventions
 
-Preserve the current restrained personal-site aesthetic:
+Preserve the approved design, which `DESIGN.md` describes:
 
-- Figtree for body text and JetBrains Mono for code.
+- Newsreader for all text and JetBrains Mono for code.
 - Light/dark themes driven by CSS variables and `html[data-theme]`.
 - Brand gold is the primary accent.
-- Buttons, icons, cards, figures, and prose styles are mostly defined in `src/styles/global.css`.
+- Links, actions, icons, lists, figures, and prose styles are mostly defined in `src/styles/global.css`. The disabled Right Now feature has its own `src/styles/right-now.css`.
 - Tailwind utility classes are used directly in Astro templates for layout and spacing.
 
 When changing UI:
@@ -203,7 +211,7 @@ When changing UI:
 - Keep navigation and route labels consistent with `Base.astro`.
 - Avoid broad visual rewrites unless the task explicitly asks for them.
 - The OS-triggered and manually triggered dark themes should use the same near-black palette. Do not introduce a separate grey automatic dark mode.
-- The theme toggle uses `localStorage` key `theme-preference`. Avoid writing automatic system choices as manual preferences.
+- The theme toggle uses the `localStorage` keys `theme-preference-v2` and `theme-preference-system-v2`. Avoid writing automatic system choices as manual preferences.
 - User-facing social labels should say `Twitter`, not `X`; the URL may remain `https://x.com/meetdanielme`.
 - The site name/logo links to the homepage.
 
@@ -221,7 +229,7 @@ When changing UI:
 
 ## Search, RSS, And Sitemap
 
-The search endpoint is `src/pages/search.json.ts`. It currently indexes non-draft blog posts and static pages.
+The search endpoint is `src/pages/search.json.ts`. It indexes non-draft blog posts, static pages, and case studies. The index and the ranking live in `src/utils/search-index.ts`. A page can list hidden words to be found by in `searchTerms`, as Work does for "CV".
 
 RSS is generated by `src/pages/rss.xml.js` from non-draft blog posts.
 
@@ -229,7 +237,7 @@ Sitemap support comes from `@astrojs/sitemap`, with `src/pages/sitemap.xml.js` r
 
 When adding new content collections or public route types, update search/RSS/sitemap behavior deliberately instead of assuming they are automatic everywhere.
 
-Case studies currently have public routes and sitemap coverage through Astro routes, but they are not necessarily included in search or RSS unless explicitly added.
+Case studies have public routes, sitemap coverage, and search results, but are not in RSS.
 
 ## Redirects And URL Stability
 

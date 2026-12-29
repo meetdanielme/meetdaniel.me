@@ -1,3 +1,4 @@
+import { getSrcset, imageSizes } from "./sized-images.ts";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 
@@ -106,6 +107,30 @@ const walk = (node) => {
   node.children?.forEach(walk);
 };
 
+const firstImage = (node) =>
+  node.type === "element" && node.tagName === "img"
+    ? node
+    : (node.children || []).reduce(
+        (found, child) => found || firstImage(child),
+        undefined,
+      );
+
 export default function rehypeImages() {
-  return (tree) => walk(tree);
+  return (tree, file) => {
+    // Without a hero image, the first image in the text is the main one
+    const main = file.data.astro?.frontmatter?.heroImage
+      ? undefined
+      : firstImage(tree);
+    if (main) {
+      const src = String(main.properties.src || "");
+      main.properties.loading = "eager";
+      main.properties.fetchpriority = "high";
+      const srcset = getSrcset(src, "hero");
+      if (srcset) {
+        main.properties.srcset = srcset;
+        main.properties.sizes = imageSizes.prose;
+      }
+    }
+    walk(tree);
+  };
 }

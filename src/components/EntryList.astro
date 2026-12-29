@@ -1,0 +1,31 @@
+---
+import type { ComponentProps } from "astro/types";
+import MetaLine from "./MetaLine.astro";
+
+interface Props {
+    entries: ({
+        href: string;
+        title: string;
+        description?: string;
+    } & Pick<ComponentProps<typeof MetaLine>, "date" | "tags">)[];
+    headingLevel?: "h2" | "h3";
+    hideYear?: boolean;
+}
+
+const { entries, headingLevel = "h3", hideYear = false } = Astro.props;
+const Heading = headingLevel;
+---
+
+{
+    entries.map(({ href, title, description, date, tags }) => (
+        <article class="entry">
+            <MetaLine date={date} tags={tags} hideYear={hideYear} />
+            <Heading class="list-title">
+                <a class="stretched-link" href={href}>
+                    {title}
+                </a>
+            </Heading>
+            {description && <p class="entry-description">{description}</p>}
+        </article>
+    ))
+}

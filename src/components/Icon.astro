@@ -1,0 +1,18 @@
+---
+import { icons } from "../utils/icons.mjs";
+
+interface Props {
+    name: keyof typeof icons;
+    class?: string;
+}
+
+const { name, class: className } = Astro.props;
+---
+
+<svg
+    class:list={["icon", className]}
+    viewBox="0 0 256 256"
+    width="1em"
+    height="1em"
+    fill="currentColor"
+    aria-hidden="true"><path d={icons[name]}></path></svg>

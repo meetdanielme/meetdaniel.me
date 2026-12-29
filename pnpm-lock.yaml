@@ -19,8 +19,8 @@ importers:
       "@astrojs/vercel":
         specifier: ^11.0.2
         version: 11.0.2(astro@7.0.6(@astrojs/markdown-remark@7.2.1)(@emnapi/core@1.11.1)(@emnapi/runtime@1.11.1)(@types/node@24.12.2)(@vercel/blob@2.6.1)(@vercel/functions@3.7.5)(jiti@1.21.7)(rollup@4.60.3)(tsx@4.23.0)(yaml@2.8.4))(rollup@4.60.3)
-      "@fontsource/figtree":
-        specifier: latest
+      "@fontsource-variable/newsreader":
+        specifier: ^5.2.10
         version: 5.2.10
       "@fontsource/jetbrains-mono":
         specifier: latest
@@ -707,10 +707,10 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  "@fontsource/figtree@5.2.10":
+  "@fontsource-variable/newsreader@5.2.10":
     resolution:
       {
-        integrity: sha512-nlO06N1qad88ySqzi/a2xwDBkamfZ4MFilP8la5dDyRY36ED0UYTs2hhtwJf8fM52+Nn7dQO2r27reKaXOyOIg==,
+        integrity: sha512-MdI2iRwrqWpMOU/2aV2BgfZ4dJNlj/XlYaY8Zb7t87mWqHskYW0XiUANkt1cyOCiEfW2VQ0bQ5vZgGPp6B2B4w==,
       }
 
   "@fontsource/jetbrains-mono@5.2.8":
@@ -5237,7 +5237,7 @@ snapshots:
   "@esbuild/win32-x64@0.28.1":
     optional: true
 
-  "@fontsource/figtree@5.2.10": {}
+  "@fontsource-variable/newsreader@5.2.10": {}
 
   "@fontsource/jetbrains-mono@5.2.8": {}
 
