@@ -6,7 +6,7 @@ This repository contains `meetdaniel.me`, Daniel Marcinkowski's personal website
 
 Core stack:
 
-- Astro 5 with TypeScript
+- Astro 7 with TypeScript
 - Astro content collections in `src/content`
 - Tailwind CSS 3 plus custom global CSS in `src/styles/global.css`
 - Vercel hosting, analytics, and speed insights
@@ -35,12 +35,12 @@ For image optimization, the project has used Optimizt via `npx @funboxteam/optim
 
 - `src/pages/` contains Astro routes and endpoint routes.
 - `src/layouts/Base.astro` owns the shared page shell, navigation, SEO metadata, theme script, analytics, and footer.
-- `src/components/` contains reusable UI pieces such as search and buttons.
-- `src/scripts/` contains small bundled client scripts loaded from layouts, currently including site search.
+- `src/components/` contains reusable UI pieces such as search, icons, and lists.
+- `src/scripts/` contains small bundled client scripts: site search, and those of the disabled Right Now feature.
 - `src/content/blog/` contains blog post Markdown.
 - `src/content/pages/` contains static page Markdown such as About, Now, Uses, Work, and policies.
 - `src/content/case-studies/` contains work case study Markdown.
-- `src/content/config.ts` defines the frontmatter schema shared by all content collections.
+- `src/content.config.ts` defines the frontmatter schema shared by all content collections.
 - `src/utils/` contains Markdown/HTML transforms, image helpers, and embed helpers.
 - `src/styles/global.css` contains the main site styling layered on top of Tailwind.
 - `public/` contains static assets served from the site root.
@@ -50,7 +50,7 @@ For image optimization, the project has used Optimizt via `npx @funboxteam/optim
 
 Live content belongs under `src/content`, not the legacy root-level `posts/` or `pages/` folders.
 
-Required frontmatter for blog posts, pages, and case studies is controlled by `src/content/config.ts`:
+Required frontmatter for blog posts, pages, and case studies is controlled by `src/content.config.ts`:
 
 ```yaml
 ---
@@ -141,14 +141,14 @@ Guidelines:
 
 - Use descriptive lowercase filenames without spaces.
 - Include useful alt text for meaningful images.
-- `heroImage` takes priority over the first Markdown image for listing cards and social images.
+- `heroImage` takes priority over the first Markdown image for social images and the case-study images on Work. Blog lists show no images.
 - A static page that shows no image can set `socialImage`, as Work does.
 - If no page/post/case-study featured image is available, the default social sharing image comes from `Base.astro`: `/images/pages/2025/DSC_5324A-by-Karen-Harms-1-1024x683.jpeg`.
 - The image metadata helpers read local files under `public/` to set dimensions for common image formats.
 - Template images should include `width`, `height`, `decoding="async"`, and suitable `loading`/`fetchpriority`.
 - Hero images and case-study thumbnails get smaller WebP versions through `getSrcset()` in `src/utils/sized-images.ts`. `src/utils/sized-images-integration.ts` makes the files during the build. Keep the original in `src`.
 - Hero images that are likely above the fold use `loading="eager"` and `fetchpriority="high"`.
-- Listing/card thumbnails should stay `loading="lazy"` and `decoding="async"`.
+- Case-study thumbnails should stay `loading="lazy"` and `decoding="async"`.
 - The sidebar profile image is eager but low priority so it does not compete with content hero images.
 - Markdown image attributes and dimensions are added by local remark/rehype plugins when the image is local under `public/`.
 - After adding or moving assets, run `pnpm run build` and check the affected page/listing path in development or preview when visual output matters.
@@ -196,12 +196,12 @@ Buttons are text actions with the gold highlighter line, never boxes. The line i
 
 ## Styling And UI Conventions
 
-Preserve the current restrained personal-site aesthetic:
+Preserve the approved design, which `DESIGN.md` describes:
 
-- Newsreader for all text and JetBrains Mono for code. See `DESIGN.md`.
+- Newsreader for all text and JetBrains Mono for code.
 - Light/dark themes driven by CSS variables and `html[data-theme]`.
 - Brand gold is the primary accent.
-- Buttons, icons, cards, figures, and prose styles are mostly defined in `src/styles/global.css`.
+- Links, actions, icons, lists, figures, and prose styles are mostly defined in `src/styles/global.css`. The disabled Right Now feature has its own `src/styles/right-now.css`.
 - Tailwind utility classes are used directly in Astro templates for layout and spacing.
 
 When changing UI:
@@ -211,7 +211,7 @@ When changing UI:
 - Keep navigation and route labels consistent with `Base.astro`.
 - Avoid broad visual rewrites unless the task explicitly asks for them.
 - The OS-triggered and manually triggered dark themes should use the same near-black palette. Do not introduce a separate grey automatic dark mode.
-- The theme toggle uses `localStorage` key `theme-preference`. Avoid writing automatic system choices as manual preferences.
+- The theme toggle uses the `localStorage` keys `theme-preference-v2` and `theme-preference-system-v2`. Avoid writing automatic system choices as manual preferences.
 - User-facing social labels should say `Twitter`, not `X`; the URL may remain `https://x.com/meetdanielme`.
 - The site name/logo links to the homepage.
 

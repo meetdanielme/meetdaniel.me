@@ -1,7 +1,7 @@
 ---
 version: alpha
 name: Daniel Marcinkowski
-description: Visual identity for Daniel Marcinkowski's personal website (meetdaniel.me) and overall personal brand identity based on Figma brand tokens and current production behavior of meetdaniel.me.
+description: Visual identity for Daniel Marcinkowski's personal website (meetdaniel.me) and overall personal brand identity as used on the live site.
 colors:
   base: "#FFFFFF"
   contrast: "#000000"
@@ -10,10 +10,14 @@ colors:
   accent-blue: "#0066E9"
   tertiary: "#F6F6F6"
   subtle-surface: "#EFEFEF"
-  base-dark: "#000000"
-  contrast-dark: "#FFFFFF"
-  muted-hover-dark: "#CCCCCC"
-  code-dark-surface: "#2E2E2E"
+  muted: "#52525B"
+  rule: "#E4E4E7"
+  base-dark: "#070707"
+  contrast-dark: "#E8E4DA"
+  tertiary-dark: "#141414"
+  subtle-surface-dark: "#242424"
+  muted-dark: "#9C968B"
+  rule-dark: "#2D2A24"
 typography:
   page-title:
     fontFamily: Newsreader
@@ -167,7 +171,7 @@ components:
     textColor: "{colors.contrast}"
     typography: "{typography.body-reading}"
   separator:
-    backgroundColor: "{colors.tertiary}"
+    backgroundColor: "{colors.rule}"
     height: 1px
   code-inline:
     backgroundColor: "{colors.subtle-surface}"
@@ -180,7 +184,7 @@ components:
     typography: "{typography.code-sm}"
     rounded: "{rounded.md}"
   code-block-dark:
-    backgroundColor: "{colors.code-dark-surface}"
+    backgroundColor: "{colors.subtle-surface-dark}"
     textColor: "{colors.contrast-dark}"
     typography: "{typography.code-sm}"
     rounded: "{rounded.md}"
@@ -191,7 +195,7 @@ components:
     textColor: "{colors.contrast-dark}"
 ---
 
-> **Status: exploration.** This file describes the Newsreader redesign on the `redesign/newsreader` branch. It is not the approved brand direction, is not live on `meetdaniel.me`, and has not been synced back to Figma. The approved version is the one on `main`.
+This is the approved design of `meetdaniel.me`. The styles live in `src/styles/global.css`. The Figma file has not been updated to match, so this file and the site come first where they differ.
 
 ## Overview
 
@@ -203,16 +207,17 @@ Contrast comes from size, colour, and italics, not from a second typeface, bold 
 
 The color system is intentionally compact and semantic.
 
-- **Base (`#FFFFFF`)**: Primary page background and card surfaces.
+- **Base (`#FFFFFF`)**: Page background.
 - **Contrast (`#000000`)**: Default text and icon color.
 - **Primary (`#EAAA00`)**: The accent. See the gold rules below.
 - **Secondary (`#B86E00`)**: Kept as a brand token. Not used on the site.
 - **Accent Blue (`#0066E9`)**: Kept as a brand token. Not used on the site.
-- **Tertiary (`#F6F6F6`)**: Quiet separators and subtle structural surfaces.
-- **Subtle Surface (`#EFEFEF`)**: Inline code and neutral UI fills.
-- **Dark Mode Core (`#000000` / `#FFFFFF`)**: Inverted base/contrast pair for global dark mode.
-- **Dark Mode Muted Hover (`#CCCCCC`)**: Gentle hover state in dark contexts.
-- **Code Dark Surface (`#2E2E2E`)**: Dark mode code containers.
+- **Tertiary (`#F6F6F6`)**: Quiet surfaces, such as embeds and a hovered search result. `--surface` in CSS.
+- **Subtle Surface (`#EFEFEF`)**: Code. `--subtle` in CSS.
+- **Muted (`#52525B`)**: Descriptions, captions, and other secondary text.
+- **Rule (`#E4E4E7`)**: Hairlines.
+
+Dark mode gives each of these its own value: a near-black page (`#070707`), warm off-white text (`#E8E4DA`), surfaces at `#141414` and `#242424`, muted text at `#9C968B`, and hairlines at `#2D2A24`. Gold stays the same.
 
 ### Gold
 
@@ -226,7 +231,7 @@ Gold text on black is fine in dark mode. In CSS, `--accent-text` resolves to bla
 
 Each page gets at most one gold panel: the latest post on the homepage, the title panel on articles, and the current month on Now. The panel stays gold with black text in dark mode.
 
-Dark mode is automatically triggered by OS preferences (`prefers-color-scheme: dark`) and inverts the page shell while keeping hierarchy and interaction semantics consistent.
+Dark mode follows the OS (`prefers-color-scheme: dark`) until someone uses the theme toggle. Both use the same palette, and hierarchy and interactions stay the same.
 
 ## Typography
 
@@ -255,7 +260,7 @@ Layout is constrained and content-first:
 
 ### Mobile menu
 
-The menu is a fixed, opaque layer at `100dvh`, with safe-area padding, and it scrolls when it is taller than the screen. That is not enough on its own: Safari on iOS does not paint fixed layers behind its floating toolbar, so the page would show there. While the menu is open, `body.menu-open` also hides the page and holds it in place. Closing restores the scroll position. Do not go back to covering the page only.
+The menu is a fixed, opaque layer at `100dvh`, with safe-area padding, and it scrolls when it is taller than the screen. That is not enough on its own: Safari on iOS does not paint fixed layers behind its floating toolbar, so the page would show there. While the menu is open, `body.menu-open` also hides the page and holds it in place. Closing restores the scroll position. Keep both parts.
 
 ### Sidebar
 
@@ -277,7 +282,7 @@ It exists from **900px** and has two states, on `html[data-sidebar]`:
 Rules:
 
 - The toggle saves its choice in `localStorage` under `sidebar-preference`. An inline script in the head applies it before first paint.
-- Below 900px there is no sidebar and the saved choice has no effect. Do not bring back a sidebar that opens over the page.
+- Below 900px there is no sidebar and the saved choice has no effect. The sidebar never opens over the page.
 - Search in the rail expands the sidebar and focuses the field, without saving.
 - With a coarse pointer, the bottom controls are 44px. Expanded, they take two rows: the two controls, then the social links.
 - The width animates for 0.2s when a person toggles it (`html[data-sidebar-moving]`), never on page load, and not with reduced motion.
@@ -317,7 +322,7 @@ An article ends with "More on [tag]": two posts, date and title only, then "All 
 
 Dates and tags share one line above the title, in the gold panels, the lists, and case-study headers (`MetaLine.astro`). Both are Newsreader at 1.2rem on one baseline: the date upright, the tags italic with a thin separator between them. "Last updated" on pages is set like the date. In an article, "Updated" is a separate, quieter line at the foot of the gold panel, in softened black at over 5:1. It only shows when the day differs from the publish date. On phones, tags wrap below the date as a group. The line sits close to list titles, and 20px (phones) to 28px (desktop) above the large title in a gold panel.
 
-Outlined chips were tested for tags and rejected: they crowd the title and look like buttons.
+Tags are never outlined chips, which crowd the title and look like buttons.
 
 ## Blog Hero Images
 
@@ -338,7 +343,7 @@ The blog archive contains a mix of photography, product shots, screenshots, comp
 ### Format and composition
 
 - Create new blog hero images at **2000 × 1047 px** (**1.91:1**) where possible.
-- Keep the main subject inside a generous central safe area. Blog lists no longer show thumbnails, but hero images are still used for social sharing and RSS, which may crop the edges.
+- Keep the main subject inside a generous central safe area. Blog lists show no thumbnails, but social sharing and RSS readers use the hero image and may crop its edges.
 - Avoid placing faces, device edges, logos, or essential interface details close to the frame boundary.
 - The image should remain recognisable at small card size and still have enough detail for the full article view.
 - Prefer a real photograph or purposeful editorial composition over a generic stock image.
@@ -354,7 +359,7 @@ Depth is mostly flat. Hierarchy should come from:
 
 1. Type scale and weight.
 2. Spacing and grouping.
-3. Subtle surface-tone shifts (`tertiary`, `subtle-surface`, `code-dark-surface`).
+3. Subtle surface-tone shifts (`tertiary`, `subtle-surface`).
 
 Avoid heavy shadows or neumorphic effects. Keep emphasis semantic and typographic.
 
@@ -366,7 +371,7 @@ The shape language is practical and soft-cornered where interactive:
 - Inline code chips use a light rounding (`rounded.sm`).
 - Larger code surfaces use `rounded.md`.
 - The gold panel and hero images use `rounded.lg` (16px). Images inside text use `rounded.md`.
-- Social icon carriers may use pill/circle treatments where needed.
+- Icon buttons and social links are round, and fill with gold on hover.
 
 ## Components
 
@@ -385,10 +390,9 @@ Component behavior should follow these patterns across light and dark modes:
 - **Dark mode shell:** page background near-black, text and icons off-white.
 - **Blockquotes:** Newsreader italic with a 3px gold edge and no fill.
 - **Metrics and case details:** a hairline above, small grey labels, no boxes.
-- **Separators:** light tertiary rule; quiet divider, not a focal line.
+- **Separators:** a 1px line in the `rule` colour; a quiet divider, not a focal line.
 - **Code blocks:** lines never wrap. They scroll sideways inside the block while Copy stays in its corner.
-- **Code (light):** subtle-surface background, black mono text.
-- **Code (dark):** dark neutral background, white mono text.
+- **Code:** mono text in the text colour on the subtle surface, in both themes. In dark mode the syntax colours are dropped, because they are made for a light background.
 
 ## Do's and Don'ts
 
@@ -397,7 +401,7 @@ Component behavior should follow these patterns across light and dark modes:
 - Keep contrast high and visual hierarchy simple.
 - Use gold as a fill, a thick underline, or a marker.
 - Keep tap targets at 44px or more on mobile. Text-sized links get there with an invisible `::before` area.
-- Respect the OS-driven dark-mode inversion behavior.
+- Follow the OS theme until someone chooses one.
 - Preserve generous spacing and readable line-height for long-form text.
 - Keep hover/focus states clear but understated.
 
@@ -405,7 +409,7 @@ Component behavior should follow these patterns across light and dark modes:
 
 - Replace brand gold with unrelated accents.
 - Add heavy shadows, glossy effects, or decorative noise.
-- Remove dark-mode contrast safeguards (white text on black shell).
+- Lower the contrast of dark mode (off-white text on a near-black page).
 - Use gold as text or as a thin icon on a light background.
 - Use parentheses or brackets as decoration.
 - Add more than one gold panel to a page.
