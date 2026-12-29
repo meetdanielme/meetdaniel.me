@@ -18,62 +18,39 @@ experience:
   - start: 2026
     role: "Marketing Specialist"
     company: "Zartis"
-    place: "part-time"
-    description: "Content, events and AI-assisted marketing workflows for an AI and software engineering consultancy."
   - start: 2021
     end: 2024
     role: "Senior Marketing Manager"
     company: "Ready Player Me"
-    place: "Berlin"
-    previousRoles:
-      - "Content Marketing Lead"
-      - "Marketing Manager"
-    description: "First marketing hire at a cross-game avatar platform for developers."
     caseStudy: "senior-marketing-manager-at-ready-player-me"
   - start: 2019
     end: 2020
     role: "Digital Marketing Specialist"
     company: "ACELR8"
-    place: "Berlin"
-    previousRoles:
-      - "Content Marketing Manager"
-    description: "First marketing hire at a recruitment company for startups."
     caseStudy: "digital-marketing-specialist-at-acelr8"
   - start: 2018
     end: 2019
     role: "Content & Community Manager"
     company: "Phase"
-    place: "Berlin"
-    description: "Content and community for a design tool startup."
     caseStudy: "content-community-manager-at-phase-software"
   - start: 2016
     end: 2018
     role: "Social Media Specialist"
     company: "Daftcode"
-    place: "Warsaw"
-    previousRoles:
-      - "Junior Social Media Specialist"
-    description: "Social media and paid campaigns across five ventures."
     caseStudy: "social-media-specialist-at-daftcode"
   - start: 2015
     end: 2016
     role: "Junior Moderator and Social Media Trainee"
     company: "Cheil Worldwide"
-    place: "Warsaw"
-    description: "Social media for Samsung Poland."
   - start: 2014
     end: 2015
     role: "Editor"
     company: "Android.com.pl"
-    place: "Warsaw"
-    description: "Wrote 100+ articles on mobile technology while still in high school."
 education:
   - start: 2025
     end: 2029
-    expected: true
     degree: "BSc Business Information Systems"
     school: "University College Cork"
-    description: "First Class Honours in Year 1 (88%)."
 ---
 
 Cześć! I'm Daniel, a marketer with 10 years of experience in tech startups. I'm now studying Business Information Systems at University College Cork and moving towards product roles.

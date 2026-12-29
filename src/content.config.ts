@@ -50,9 +50,6 @@ const experience = z.array(
       end: year.optional(),
       role: z.string(),
       company: z.string(),
-      place: z.string().optional(),
-      previousRoles: z.array(z.string()).optional().default([]),
-      description: z.string(),
       caseStudy: reference("case-studies").optional(),
     })
     .refine(isYearOrder, yearOrder),
@@ -63,10 +60,8 @@ const education = z.array(
     .strictObject({
       start: year,
       end: year.optional(),
-      expected: z.boolean().optional().default(false),
       degree: z.string(),
       school: z.string(),
-      description: z.string(),
     })
     .refine(isYearOrder, yearOrder),
 );

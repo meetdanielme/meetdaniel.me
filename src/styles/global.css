@@ -496,6 +496,7 @@ main:focus {
 .tag-link::before,
 .code-copy::before,
 .history-link::before,
+.history-more .text-link::before,
 .btn::before {
     content: "";
     position: absolute;
@@ -1511,78 +1512,86 @@ pre code {
     gap: 3rem;
     margin-top: 2rem;
 }
-/* The outline on the Work page: years in a narrow column, or above the role on
-   phones. Everything but the role stays quiet. */
+/* The outline on the Work page, one row per company. In a narrow column the role
+   comes first, with the company, the years and the case study on a second line. */
 .history {
-    margin-top: 4.5rem;
+    container-type: inline-size;
+    margin-top: 3.5rem;
+}
+.history-list {
+    display: grid;
+    gap: 1.1rem;
+    margin-top: 1.25rem;
 }
 .history-item {
-    display: grid;
-    gap: 0.25rem;
-    margin-top: 2.25rem;
-}
-.history-years {
-    font-size: 1.2rem;
-    font-weight: 450;
-    line-height: 1.4;
-    white-space: nowrap;
-}
-.history-years small {
-    color: var(--muted);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
     font-size: 1.05rem;
-    font-weight: 400;
+    line-height: 1.4;
 }
 .history-title {
-    font-size: clamp(1.5rem, 2.5vw, 1.75rem);
-    line-height: 1.15;
-    letter-spacing: -0.02em;
+    flex: 0 0 100%;
+    font-size: 1.2rem;
+    line-height: 1.35;
     text-wrap: balance;
 }
-.history-organisation {
-    margin-top: 0.25rem;
-    font-size: 1.2rem;
-    line-height: 1.4;
-}
-.history-organisation span,
-.history-earlier,
-.history-more {
+.history-organisation,
+.history-years,
+.history-comma {
     color: var(--muted);
 }
-.history-earlier {
-    font-size: 1.05rem;
-    line-height: 1.4;
+.history-comma {
+    display: none;
 }
-.history-description {
-    max-width: 36rem;
-    margin-top: 0.6rem;
-    font-size: 1.15rem;
-    line-height: 1.45;
-    text-wrap: pretty;
+.history-years::before {
+    content: "·";
+    content: "·" / "";
+    margin-inline: 0.35em;
 }
 .history-link {
     position: relative;
-    display: inline-block;
-    margin-top: 0.5rem;
-    font-size: 1.15rem;
+    margin-left: auto;
 }
 .history-more {
-    margin-top: 2.25rem;
-    font-size: 1.15rem;
+    margin-top: 1.25rem;
+    font-size: 1.05rem;
 }
-@media (min-width: 640px) {
+.history-more .text-link {
+    position: relative;
+}
+/* Wide enough for the longest row, which the sidebar rules out up to 975px */
+@container (min-width: 620px) {
+    .history-list {
+        gap: 0;
+    }
+    /* 44px, like the touch area of its link, so neighbours never overlap */
     .history-item {
-        grid-template-columns: 8rem minmax(0, 1fr);
-        gap: 0 1.5rem;
+        flex-wrap: nowrap;
+        padding-block: calc((2.75rem - 1lh) / 2);
+        font-size: 1.2rem;
     }
-    /* On the first line of the role */
+    .history-title {
+        flex: none;
+        line-height: inherit;
+    }
+    .history-comma {
+        display: inline;
+        margin-right: 0.3em;
+    }
     .history-years {
-        padding-top: 0.2rem;
+        flex: 0 0 8rem;
+        order: -1;
+        color: var(--contrast);
     }
-    .history-years small {
-        display: block;
+    .history-years::before {
+        content: none;
     }
     .history-more {
-        margin-left: 9.5rem;
+        margin: 0.75rem 0 0 8rem;
+    }
+    .history-link {
+        font-size: 1.05rem;
     }
 }
 
