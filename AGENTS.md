@@ -182,7 +182,7 @@ Buttons can be written in Markdown with existing classes:
 </a>
 ```
 
-Icons use Remix Icon classes, already imported in `Base.astro`.
+Icons in Markdown are written with Remix Icon class names. `src/utils/rehype-icons.mjs` replaces them with inline Phosphor Light icons at build time, so a new class name needs a mapping there. Astro templates use `src/components/Icon.astro`.
 
 Avoid underlines and unreadable colour combinations in buttons. Button links should keep `text-decoration: none` in normal, hover, focus, and active states.
 

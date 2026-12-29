@@ -71,11 +71,17 @@ typography:
     lineHeight: 1.4
     letterSpacing: 0em
   date:
-    fontFamily: Figtree
-    fontSize: 1.05rem
-    fontWeight: 600
-    lineHeight: 1.6
-    letterSpacing: 0.01em
+    fontFamily: Newsreader
+    fontSize: 1.2rem
+    fontWeight: 450
+    lineHeight: 1.4
+    letterSpacing: 0em
+  nav:
+    fontFamily: Newsreader
+    fontSize: 1.45rem
+    fontWeight: 400
+    lineHeight: 1.2
+    letterSpacing: -0.01em
   button:
     fontFamily: Newsreader
     fontSize: 1.2rem
@@ -110,6 +116,7 @@ rounded:
   none: 0px
   sm: 4px
   md: 8px
+  button: 10px
   lg: 16px
   pill: 9999px
 spacing:
@@ -144,27 +151,22 @@ components:
     typography: "{typography.page-title}"
     rounded: "{rounded.lg}"
   button-primary:
-    backgroundColor: "{colors.contrast}"
-    textColor: "{colors.base}"
-    typography: "{typography.button}"
-    rounded: "{rounded.pill}"
-    padding: 0.6rem 1.6rem
-  button-primary-hover:
     backgroundColor: "{colors.primary}"
     textColor: "{colors.contrast}"
+    typography: "{typography.button}"
+    rounded: "{rounded.button}"
+  button-primary-hover:
+    backgroundColor: "{colors.contrast}"
+    textColor: "{colors.base}"
   button-secondary:
     textColor: "{colors.contrast}"
     typography: "{typography.button}"
   tag:
     textColor: "{colors.contrast}"
     typography: "{typography.tag}"
-  tag-selected:
-    backgroundColor: "{colors.primary}"
+  nav-item:
     textColor: "{colors.contrast}"
-    typography: "{typography.tag}"
-  nav-icon-current:
-    backgroundColor: "{colors.primary}"
-    textColor: "{colors.contrast}"
+    typography: "{typography.nav}"
   blockquote:
     backgroundColor: "{colors.base}"
     textColor: "{colors.contrast}"
@@ -222,19 +224,19 @@ The color system is intentionally compact and semantic.
 Gold on white is about 2:1, so in light mode it is never text and never a thin icon. Use it as:
 
 - a fill with black text or a black icon, such as the gold panel or a highlighted link
-- a 3px line under contrast-coloured link text
-- a marker, such as the fill behind the current page's icon or the edge of a blockquote
+- a 3px line under contrast-coloured text: links, the current page, the selected filter
+- a marker, such as the edge of a blockquote
 
 Gold text on black is fine in dark mode. In CSS, `--accent-text` resolves to black in light mode and gold in dark mode.
 
-Each page gets at most one gold panel: the latest post on the homepage, and the title panel on articles. The panel stays gold with black text in dark mode.
+Each page gets at most one gold panel: the latest post on the homepage, and the title panel on articles. The panel stays gold with black text in dark mode. A gold primary button is not a panel, and a page should have one at most in view.
 
 Dark mode is automatically triggered by OS preferences (`prefers-color-scheme: dark`) and inverts the page shell while keeping hierarchy and interaction semantics consistent.
 
 ## Typography
 
-- **Newsreader** (400, or 500 at small sizes): site name, page titles, post and case-study titles, headings inside articles, long-form body, tags, buttons, and metric values.
-- **Figtree**: navigation, dates, captions, descriptions, tables, forms, and other UI.
+- **Newsreader** (400, or 500 at small sizes): site name, page titles, post and case-study titles, headings inside articles, long-form body, navigation, search, dates, tags and their counts, buttons, and metric values.
+- **Figtree**: captions, descriptions, tables, forms, and other UI.
 - **JetBrains Mono**: code.
 
 Rules:
@@ -259,9 +261,12 @@ Layout is constrained and content-first:
 
 The sidebar sits directly on the page background, with no panel. Order: photo and wordmark, search, Home, Blog, Work, About, Uses, Now, Contact Me, then the theme toggle and social links in one quiet row at the bottom.
 
-- Every row has the same weight, size, and colour, a line icon on one column, and its label on another. Icons keep the icon font's normal weight.
-- Search is the first row of the same list. A hairline under its label column is what marks it as a field. It turns gold on focus.
-- The current section has a rounded gold fill behind its icon and `aria-current`. It looks the same in the full sidebar, the rail, and the mobile menu. Nothing else in the sidebar uses gold at rest.
+- Labels are Newsreader at 1.45rem, or 2.1rem in the mobile menu. Icons sit on one column and labels on another. The photo, the name, and the search rule start at the icons' left edge.
+- Search is a field, not a page. It is smaller and muted, ruled across its full width, and separated from Home by a large gap in the sidebar, the rail, and the mobile menu. The rule turns gold on focus. In the mobile menu, results push the pages down instead of covering them.
+- The current section has `aria-current` and the highlighter line: under the label, or under the icon in the rail. Hover draws the same line in `--mark-soft`, a paler gold. There are no fills behind navigation rows.
+- The bottom row is muted. Its chevron collapses and expands the sidebar and points the way the sidebar will move.
+
+It is `position: fixed` at full viewport height, and `.site-grid` reserves its column with padding. Do not make it sticky: the end of the container then pushes it by a fraction of a pixel, and overscroll drags it.
 
 It has two states, on `html[data-sidebar]`:
 
@@ -273,8 +278,14 @@ Rules:
 - The toggle saves its choice in `localStorage` under `sidebar-preference`. An inline script in the head applies it before first paint.
 - A saved choice applies from **900px**, where both versions fit. From 768px to 899px the page starts with the rail, and expanding opens the sidebar over the page until Escape or a click outside. That is not saved.
 - Search in the rail expands the sidebar and focuses the field, also without saving.
-- The width animates for 0.2s, unless reduced motion is on.
+- The width animates for 0.2s when a person toggles it (`html[data-sidebar-moving]`), never on page load, and not with reduced motion.
 - On short viewports the photo, rows, and gaps shrink. At 560px high or less the sidebar scrolls.
+
+### Icons
+
+Phosphor Light (MIT), drawn inline by `Icon.astro` from the paths in `src/utils/icons.mjs`, where the licence is kept. Copy in only the icons in use. Strava has no Phosphor icon, so its logo is outlined to the same weight.
+
+Markdown keeps writing icons as `<i class="ri-mail-line" aria-hidden="true"></i>`. `rehype-icons.mjs` swaps them for the matching Phosphor drawing at build time, so add a mapping there before using a new one. The disabled Right Now feature still uses the Remix Icon font and loads it itself.
 
 ### Lists
 
@@ -282,7 +293,7 @@ Posts and selected work are typographic lists without thumbnails: a metadata lin
 
 ### Metadata line
 
-Dates and tags share one line above the title, in the gold panels, the lists, and case-study headers (`MetaLine.astro`). The date is Figtree semibold in full text colour. An "Updated" date is regular weight. Tags are Newsreader italic with a thin separator between them. On phones, tags wrap below the date as a group. The line sits close to list titles, and 20px (phones) to 28px (desktop) above the large title in a gold panel.
+Dates and tags share one line above the title, in the gold panels, the lists, and case-study headers (`MetaLine.astro`). Both are Newsreader at 1.2rem on one baseline: the date upright, the tags italic with a thin separator between them. "Last updated" on pages is set like the date. On phones, tags wrap below the date as a group. The line sits close to list titles, and 20px (phones) to 28px (desktop) above the large title in a gold panel.
 
 Outlined chips were tested for tags and rejected: they crowd the title and look like buttons.
 
@@ -325,22 +336,23 @@ Avoid heavy shadows or neumorphic effects. Keep emphasis semantic and typographi
 
 The shape language is practical and soft-cornered where interactive:
 
-- Primary buttons and code copy use a full pill. Secondary buttons have no box.
-- The current page's icon fill uses 10px.
+- Primary buttons use 10px, related to the gold panel. Secondary buttons and code copy have no box. Nothing is a pill.
 - Inline code chips use a light rounding (`rounded.sm`).
 - Larger code surfaces use `rounded.md`.
-- The gold panel and hero images use `rounded.lg` (16px).
+- The gold panel, hero images, and a photo that opens a page use `rounded.lg` (16px). Images inside text use `rounded.md`.
 - Social icon carriers may use pill/circle treatments where needed.
 
 ## Components
 
 Component behavior should follow these patterns across light and dark modes:
 
-- **Highlighter:** one idea for every link. Contrast-coloured text over a 3px gold line that grows into a full gold highlight with black text on hover. The line is a background image, not `text-decoration`, so descenders do not break it and it follows wrapped lines. The fill is one layer: side space comes from padding cancelled by a negative margin, never from a `box-shadow`, which rounds differently and notches the corners. Colours come from `--mark` and `--mark-text`.
+- **Highlighter:** one idea for every link. Contrast-coloured text over a 3px gold line that grows into a full gold highlight with black text on hover, press, and keyboard focus. The line is a background image, not `text-decoration`, so descenders do not break it and it follows wrapped lines. The fill is one layer: side space comes from padding cancelled by a negative margin, never from a `box-shadow`, which rounds differently and notches the corners. Colours come from `--mark` and `--mark-text`.
+- **Hover and touch:** never put hover styles behind `@media (hover: hover)`, which is false on an iPad with a trackpad. `Base.astro` sets `html[data-pointer="touch"]` while a finger is in use, and hover rules start with `:where(:root:not([data-pointer="touch"]))`, so nothing stays highlighted after a tap.
 - **On the gold panel:** the highlighter is black, with gold text on hover.
 - **Title links:** no line at rest. A 4px line draws from the left on hover.
-- **Tags:** no line at rest, the full highlight on hover. Filters and the tag index use the same style, larger. The selected filter keeps the highlight and is semibold.
-- **Primary button:** contrast fill with base-coloured Newsreader text, so black in light mode and off-white in dark mode. Gold with black text on hover and focus.
+- **Tags:** no line at rest, the full highlight on hover. The tag index uses the same style, larger.
+- **Filters:** one line of italic tags, muted. The selected one is full text colour over the highlighter line, with `aria-current="page"`, no box, and no bold, so switching never moves the row.
+- **Primary button:** a gold block with black Newsreader text. On hover, press, and focus it inverts to a contrast fill with base-coloured text: black in light mode, off-white in dark mode.
 - **Secondary button, back links, "View all" links:** a Newsreader text link with the highlighter, plus an icon or arrow where useful.
 - **Text selection:** gold with black text, or black with gold text on the gold panel.
 - **Focus:** a 2px contrast-coloured outline, black on the gold panel.
@@ -370,4 +382,5 @@ Component behavior should follow these patterns across light and dark modes:
 - Use gold as text or as a thin icon on a light background.
 - Use parentheses or brackets as decoration.
 - Add more than one gold panel to a page.
-- Put tags or secondary links in boxes.
+- Put tags, filters, or secondary links in boxes.
+- Use pill-shaped buttons.
