@@ -294,6 +294,17 @@ Phosphor Light (MIT), drawn inline by `Icon.astro` from the paths in `src/utils/
 
 Markdown keeps writing icons as `<i class="ri-mail-line" aria-hidden="true"></i>`. `rehype-icons.mjs` swaps them for the matching Phosphor drawing at build time, so add a mapping there before using a new one. The disabled Right Now feature still uses the Remix Icon font. `RightNowStyles.astro` links it and the rest of `right-now.css`, only where the feature renders.
 
+### App icons
+
+Two icons on gold, both Newsreader outlines, so they need no font:
+
+- **"d"**, for browser tabs: `favicon.svg`, with `favicon-96.png` as the fallback.
+- **"dan"**, for home screens and installed apps: `apple-touch-icon.png` (512px) and `icon-1024.png`, both also in `site.webmanifest` and drawn from `icon.svg`.
+
+The letters sit against the right edge on purpose. Do not centre them, round the corners, or mark the icons as maskable, because Android would cut into that edge.
+
+All of them are in `public/`. The SVGs are the source: after changing `icon.svg` or `favicon.svg`, render the PNGs again at the same sizes, square and without transparency.
+
 ### Lists
 
 Posts and selected work are typographic lists without thumbnails: a metadata line, then a Newsreader title and a grey description. The whole entry is clickable through a stretched title link, and tags are separate links above it. The blog index and tag pages group posts by year. Case studies on the Work page keep their images, because the images show the work.
