@@ -53,13 +53,20 @@ education:
     school: "University College Cork"
 ---
 
-Cześć! I'm Daniel, a marketer with 10 years of experience in tech startups. I'm now studying Business Information Systems at University College Cork and moving towards product roles.
+## Cześć!
+
+I'm Daniel — a marketer with 10 years of work experience and Business Information Systems student at University College Cork.
+
+Over the past decade, I helped early-stage tech companies in Berlin grow from the ground up, building marketing functions from zero and working cross-functionally across product, design, and leadership. My most recent full-time role was Senior Marketing Manager at Ready Player Me, a cross-game avatar platform later acquired by Netflix.
+
+I'm currently working part-time as a Marketing Specialist at [Zartis](https://www.zartis.com).
 
 <p><a class="btn btn-primary" href="mailto:hey@meetdaniel.me"><i class="ri-mail-line" aria-hidden="true"></i>Contact Me</a><a class="btn btn-secondary" href="/files/daniel_marcinkowski_cv_2026.pdf"><i class="ri-download-line" aria-hidden="true"></i>Download CV</a><a class="btn btn-secondary" href="https://www.linkedin.com/in/meetdanielme/"><i class="ri-linkedin-box-line" aria-hidden="true"></i>LinkedIn</a></p>
 
 ## Highlights
 
-- **First marketing hire** at Ready Player Me and ACELR8
-- **Contributed to growth from 25 to 20,000+ registered developers** at Ready Player Me (later acquired by Netflix)
+- **10 years scaling early-stage tech companies** as the first marketing hire at multiple startups in Berlin
+- **Grew a developer tools user base from 25 to 20,000+** at Ready Player Me (later acquired by Netflix)
 - **Built a 15,000-member developer community** on Discord and organised global events with 1,000+ attendees
-- **Four Google Professional Certificates** in Project Management, UX Design, Data Analytics and Business Intelligence, plus Google AI Essentials
+- **Certified across five Google Professional Certificates** in Project Management, UX Design, Data Analytics, Business Intelligence, and AI
+- **Now studying Business Information Systems at UCC**, bridging a decade of marketing execution with formal technical and analytical training
