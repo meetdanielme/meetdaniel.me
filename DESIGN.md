@@ -63,6 +63,25 @@ typography:
     fontWeight: 400
     lineHeight: 1.55
     letterSpacing: 0em
+  tag:
+    fontFamily: Newsreader
+    fontSize: 1.2rem
+    fontStyle: italic
+    fontWeight: 400
+    lineHeight: 1.4
+    letterSpacing: 0em
+  date:
+    fontFamily: Figtree
+    fontSize: 1.05rem
+    fontWeight: 600
+    lineHeight: 1.6
+    letterSpacing: 0.01em
+  button:
+    fontFamily: Newsreader
+    fontSize: 1.2rem
+    fontWeight: 500
+    lineHeight: 1.35
+    letterSpacing: 0em
   body-md:
     fontFamily: Figtree
     fontSize: 1rem
@@ -102,8 +121,10 @@ spacing:
   section-gap: 1.5rem
   content-max: 660px
   main-max: 820px
-  sidebar: 224px
-  wide-max: 1220px
+  main-max-compact: 900px
+  sidebar: 272px
+  sidebar-compact: 76px
+  wide-max: 1240px
 components:
   body-text:
     textColor: "{colors.contrast}"
@@ -123,21 +144,27 @@ components:
     typography: "{typography.page-title}"
     rounded: "{rounded.lg}"
   button-primary:
+    backgroundColor: "{colors.contrast}"
+    textColor: "{colors.base}"
+    typography: "{typography.button}"
+    rounded: "{rounded.pill}"
+    padding: 0.6rem 1.6rem
+  button-primary-hover:
     backgroundColor: "{colors.primary}"
     textColor: "{colors.contrast}"
-    typography: "{typography.body-bold}"
-    rounded: "{rounded.md}"
-    padding: 0.67em
-  button-primary-hover:
-    backgroundColor: "{colors.contrast}"
-    textColor: "{colors.contrast-dark}"
-  button-primary-active:
-    backgroundColor: "{colors.secondary}"
+  button-secondary:
     textColor: "{colors.contrast}"
-  button-outline:
-    backgroundColor: "{colors.base}"
+    typography: "{typography.button}"
+  tag:
     textColor: "{colors.contrast}"
-    rounded: "{rounded.md}"
+    typography: "{typography.tag}"
+  tag-selected:
+    backgroundColor: "{colors.primary}"
+    textColor: "{colors.contrast}"
+    typography: "{typography.tag}"
+  nav-icon-current:
+    backgroundColor: "{colors.primary}"
+    textColor: "{colors.contrast}"
   blockquote:
     backgroundColor: "{colors.base}"
     textColor: "{colors.contrast}"
@@ -171,9 +198,9 @@ components:
 
 ## Overview
 
-Simple, with some pop. The palette stays white, black, greys, and gold. The character comes from typography: large Newsreader headlines set against small, plain Figtree, and one gold panel per page.
+Simple, with some pop. The palette stays white, black, greys, and gold. The character comes from typography: large Newsreader headlines set against small, plain Figtree, one gold panel per page, and links that behave like a gold highlighter.
 
-Contrast comes from size and typeface, not from bold weights, boxes, or icons.
+Contrast comes from size and typeface, not from bold weights or boxes.
 
 ## Colors
 
@@ -194,9 +221,9 @@ The color system is intentionally compact and semantic.
 
 Gold on white is about 2:1, so in light mode it is never text and never a thin icon. Use it as:
 
-- a fill with black text, such as the gold panel or a primary button
-- a 3px underline, offset 5px, under contrast-coloured link text
-- a marker, such as the current page in the navigation or the edge of a blockquote
+- a fill with black text or a black icon, such as the gold panel or a highlighted link
+- a 3px line under contrast-coloured link text
+- a marker, such as the fill behind the current page's icon or the edge of a blockquote
 
 Gold text on black is fine in dark mode. In CSS, `--accent-text` resolves to black in light mode and gold in dark mode.
 
@@ -206,8 +233,8 @@ Dark mode is automatically triggered by OS preferences (`prefers-color-scheme: d
 
 ## Typography
 
-- **Newsreader** (400, or 500 at small sizes): site name, page titles, post and case-study titles, headings inside articles, long-form body, and metric values.
-- **Figtree**: navigation, dates, tags, buttons, captions, descriptions, tables, forms, and other UI.
+- **Newsreader** (400, or 500 at small sizes): site name, page titles, post and case-study titles, headings inside articles, long-form body, tags, buttons, and metric values.
+- **Figtree**: navigation, dates, captions, descriptions, tables, forms, and other UI.
 - **JetBrains Mono**: code.
 
 Rules:
@@ -215,7 +242,8 @@ Rules:
 - Newsreader is self-hosted with its optical-size axis. Keep `font-optical-sizing: auto` so large titles use the sharp display cut and body text uses the sturdier text cut.
 - Load latin and latin-ext, so Polish characters such as those in "Cześć" never fall back to another font.
 - Newsreader sets its own letter-spacing everywhere. The small positive tracking on `body` is for Figtree only.
-- Titles use `text-wrap: balance`. Titles over 40 characters use the `page-title-long` step, or over 50 in the homepage panel.
+- The italic file is loaded for tags and for emphasis in articles.
+- Titles use `text-wrap: balance`, and descriptions and paragraphs use `text-wrap: pretty`. Titles over 40 characters use the `page-title-long` step, or over 50 in the homepage panel.
 - "Newsreader Fallback" and "Figtree Fallback" are metric-matched system fonts that keep the page still while fonts load. Re-measure them if a font version changes.
 
 ## Layout
@@ -223,21 +251,40 @@ Rules:
 Layout is constrained and content-first:
 
 - Main reading width: **660** (content-max token).
-- Main column, including panels and hero images: up to **820** (main-max token).
-- Wide layout width: **1220** (wide-max token).
-- The sidebar appears from **900px**. Below that, the header and full-screen menu take over, so tablets in portrait get a full reading column.
+- Main column, including panels and hero images: up to **820** (main-max token), or **900** beside the compact sidebar. Article text stays at 660 in both.
+- Wide layout width: **1240** (wide-max token). The main column is centred in the space the sidebar leaves.
+- Below **768px**, the header and full-screen menu replace the sidebar.
 
 ### Sidebar
 
-The sidebar sits directly on the page background, with no panel and no divider. Everything is left-aligned, in this order: photo, wordmark, navigation, search, then contact, social links, and the theme toggle at the bottom.
+The sidebar sits directly on the page background, with no panel. Order: photo and wordmark, search, Home, Blog, Work, About, Uses, Now, Contact Me, then the theme toggle and social links in one quiet row at the bottom.
 
-- Navigation is plain text without icons. Home, Blog, Work, and About are larger and semibold. Uses and Now are smaller and grey.
-- The current section has a gold underline and `aria-current`. Nothing else in the sidebar uses gold at rest.
-- On short viewports the photo and gaps shrink, and the sidebar scrolls if it still does not fit.
+- Every row has the same weight, size, and colour, a line icon on one column, and its label on another. Icons keep the icon font's normal weight.
+- Search is the first row of the same list. A hairline under its label column is what marks it as a field. It turns gold on focus.
+- The current section has a rounded gold fill behind its icon and `aria-current`. It looks the same in the full sidebar, the rail, and the mobile menu. Nothing else in the sidebar uses gold at rest.
+
+It has two states, on `html[data-sidebar]`:
+
+- **Expanded** (272px), the default from **1100px**.
+- **Compact** (76px), a rail and the default from 768px to 1099px. Icons stay on the same column as in the expanded version. Labels become tooltips on hover and keyboard focus. Social links are hidden.
+
+Rules:
+
+- The toggle saves its choice in `localStorage` under `sidebar-preference`. An inline script in the head applies it before first paint.
+- A saved choice applies from **900px**, where both versions fit. From 768px to 899px the page starts with the rail, and expanding opens the sidebar over the page until Escape or a click outside. That is not saved.
+- Search in the rail expands the sidebar and focuses the field, also without saving.
+- The width animates for 0.2s, unless reduced motion is on.
+- On short viewports the photo, rows, and gaps shrink. At 560px high or less the sidebar scrolls.
 
 ### Lists
 
-Posts and selected work are typographic lists without thumbnails: a Figtree date or label on the left, then a Newsreader title and a grey description. The whole entry is clickable. The blog index and tag pages group posts by year. Case studies on the Work page keep their images, because the images show the work.
+Posts and selected work are typographic lists without thumbnails: a metadata line, then a Newsreader title and a grey description. The whole entry is clickable through a stretched title link, and tags are separate links above it. The blog index and tag pages group posts by year. Case studies on the Work page keep their images, because the images show the work.
+
+### Metadata line
+
+Dates and tags share one line above the title, in the gold panels, the lists, and case-study headers (`MetaLine.astro`). The date is Figtree semibold in full text colour. An "Updated" date is regular weight. Tags are Newsreader italic with a thin separator between them. On phones, tags wrap below the date as a group.
+
+Outlined chips were tested for tags and rejected: they crowd the title and look like buttons.
 
 ## Blog Hero Images
 
@@ -278,7 +325,8 @@ Avoid heavy shadows or neumorphic effects. Keep emphasis semantic and typographi
 
 The shape language is practical and soft-cornered where interactive:
 
-- Primary and outline buttons use `rounded.md` (8px), matching Figma components.
+- Primary buttons and code copy use a full pill. Secondary buttons have no box.
+- The current page's icon fill uses 10px.
 - Inline code chips use a light rounding (`rounded.sm`).
 - Larger code surfaces use `rounded.md`.
 - The gold panel and hero images use `rounded.lg` (16px).
@@ -288,10 +336,13 @@ The shape language is practical and soft-cornered where interactive:
 
 Component behavior should follow these patterns across light and dark modes:
 
-- **Links in copy:** contrast-coloured text with a 3px gold underline. On hover, a gold fill with black text. The same in both themes.
-- **Title links:** no underline at rest, gold underline on hover. Black underline on the gold panel.
-- **Tags:** plain grey Figtree text. Filters and the tag index use outlined pills, and the selected filter is filled with the contrast colour.
-- **Buttons:** primary gold fill with black text, inverting on hover and focus. Secondary is outlined and turns gold on hover.
+- **Highlighter:** one idea for every link. Contrast-coloured text over a 3px gold line that grows into a full gold highlight with black text on hover. The line is a background image, not `text-decoration`, so descenders do not break it and it follows wrapped lines. Colours come from `--mark` and `--mark-text`.
+- **On the gold panel:** the highlighter is black, with gold text on hover.
+- **Title links:** no line at rest. A 4px line draws from the left on hover.
+- **Tags:** no line at rest, the full highlight on hover. Filters and the tag index use the same style, larger. The selected filter keeps the highlight and is semibold.
+- **Primary button:** contrast fill with base-coloured Newsreader text, so black in light mode and off-white in dark mode. Gold with black text on hover and focus.
+- **Secondary button, back links, "View all" links:** a Newsreader text link with the highlighter, plus an icon or arrow where useful.
+- **Text selection:** gold with black text, or black with gold text on the gold panel.
 - **Focus:** a 2px contrast-coloured outline, black on the gold panel.
 - **Dark mode shell:** page background near-black, text and icons off-white.
 - **Blockquotes:** Newsreader italic with a 3px gold edge and no fill.
@@ -306,7 +357,7 @@ Component behavior should follow these patterns across light and dark modes:
 
 - Keep contrast high and visual hierarchy simple.
 - Use gold as a fill, a thick underline, or a marker.
-- Keep tap targets at 44px or more on mobile.
+- Keep tap targets at 44px or more on mobile. Text-sized links get there with an invisible `::before` area.
 - Respect the OS-driven dark-mode inversion behavior.
 - Preserve generous spacing and readable line-height for long-form text.
 - Keep hover/focus states clear but understated.
@@ -319,3 +370,4 @@ Component behavior should follow these patterns across light and dark modes:
 - Use gold as text or as a thin icon on a light background.
 - Use parentheses or brackets as decoration.
 - Add more than one gold panel to a page.
+- Put tags or secondary links in boxes.
