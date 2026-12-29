@@ -92,6 +92,8 @@ metrics:
 
 Do not invent metrics or metadata just to fill the layout.
 
+`src/content/pages/now.md` is split at its `## Month Year` headings by `src/utils/now.ts`: the newest month is the current one and the rest become the archive. See "Adding or updating content" in `README.md`.
+
 The experience and education on `/work/` are the `experience` and `education` lists in `src/content/pages/work.md`. Leave out `end` for a current role. `caseStudy` is the filename of a published case study without `.md`, and a wrong one fails the build.
 
 Draft examples:

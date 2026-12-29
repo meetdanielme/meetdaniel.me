@@ -68,6 +68,22 @@ To add a new case study, create a Markdown file in `src/content/case-studies`, a
 
 To add a new static page, create a Markdown file in `src/content/pages`. If it should show a “Last updated” line, add `updatedDate` and update `src/pages/[slug].astro` only if the page slug is not already in the allowed list.
 
+To update the Now page, add the new month at the top of `src/content/pages/now.md` and change `updatedDate`. That is all: the newest month becomes the current one, and the one before it moves into the archive.
+
+```md
+## January 2027
+
+📍 Cork, Ireland
+
+- What is going on
+
+### Media
+
+- What I am watching
+```
+
+The place and `### Media` are optional, and blank lines between list items make no difference. The build stops if a `##` heading is not a month and a year, or if a month is there twice, and names the heading.
+
 To add a Right Now post manually, create a Markdown file in `src/content/right-now`. Keep `text` at or below 280 characters, use an ISO timestamp for `createdAt`, optionally add `location` as `City, Country`, and store media URLs in the `media` array. The private `/right-now/new/` posting page normally creates these files by committing them back to the repository.
 
 To update existing content, edit the existing Markdown file rather than changing its filename. Filenames define public URLs, so renaming a file changes the route and can break old links unless a redirect is added.

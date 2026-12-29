@@ -224,7 +224,7 @@ Gold on white is about 2:1, so in light mode it is never text and never a thin i
 
 Gold text on black is fine in dark mode. In CSS, `--accent-text` resolves to black in light mode and gold in dark mode.
 
-Each page gets at most one gold panel: the latest post on the homepage, and the title panel on articles. The panel stays gold with black text in dark mode.
+Each page gets at most one gold panel: the latest post on the homepage, the title panel on articles, and the current month on Now. The panel stays gold with black text in dark mode.
 
 Dark mode is automatically triggered by OS preferences (`prefers-color-scheme: dark`) and inverts the page shell while keeping hierarchy and interaction semantics consistent.
 
@@ -300,6 +300,14 @@ Experience and education on the Work page are one quiet list, a row per company:
 From a column of 620px a row is one line: years in an 8rem column, then role and company, with the link at the right edge. Below that, on phones and in the narrow column beside the sidebar up to 975px, it is two lines: the role, then company, years, and link. The switch is a container query, because the sidebar makes the screen width misleading. Rows are 44px on one line, the same as the touch area of the link. Years use an en dash on screen and "to" for screen readers, and each link names its company for them.
 
 The facts live in the frontmatter of `src/content/pages/work.md` and are checked by the content schema. `WorkHistory.astro` stops the build if a case study does not exist or is a draft.
+
+### Now
+
+The current month is the gold panel of the page: month and year as the title, the place above it with a map pin, and the notes below in normal text. The archive starts with a list heading, "Previously", with the year links at its right end.
+
+From a column of 620px the year stands in the 8rem column that Work uses, 2.75rem and upright, and sticks while its months scroll by. Below that it is a heading above its months and sticks to the top edge, which is free because the phone header scrolls away. If that header ever becomes sticky, move the year below it. Months are 1.75rem titles without the year, which screen readers still hear, with the place small and muted beside them. Space separates months and a thin line separates years. Subheadings such as "Media" are smaller, muted, and tighter than the notes.
+
+`MonthlyUpdates.astro` draws the page from plain Markdown, which `src/utils/now.ts` sorts and checks. `README.md` explains how to add a month. No collapsing, timeline, cards, or JavaScript.
 
 ### Endings
 
