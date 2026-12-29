@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import Base from '../../../layouts/Base.astro';
+import { blogTagHref } from '../../../utils/content';
 const posts = await getCollection('blog', ({ data }) => !data.draft);
 const tags = [...new Set(posts.flatMap((post) => post.data.tags))].sort((a, b) => a.localeCompare(b));
 const countFor = (tag: string) => posts.filter((post) => post.data.tags.includes(tag)).length;
@@ -10,7 +11,7 @@ const countFor = (tag: string) => posts.filter((post) => post.data.tags.includes
     <h1 class="page-title">Blog tags</h1>
     <p class="page-description">Browse writing by topic.</p>
   </header>
-  <div class="flex flex-wrap gap-3">
-    {tags.map((tag) => <a class="tag-link tag-pill" href={`/blog/tags/${tag.toLowerCase().replaceAll(' ', '-')}/`}>{tag} <span class="tag-count">{countFor(tag)}</span></a>)}
+  <div class="tag-index">
+    {tags.map((tag) => <a class="tag-link tag-filter" href={blogTagHref(tag)}>{tag} <span class="tag-count">{countFor(tag)}</span></a>)}
   </div>
 </Base>

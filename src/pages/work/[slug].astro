@@ -1,11 +1,12 @@
 ---
 import { getCollection, render } from "astro:content";
 import Base from "../../layouts/Base.astro";
+import MetaLine from "../../components/MetaLine.astro";
 import { hasYouTubeEmbed } from "../../utils/embeds";
 import { getImageMetadata } from "../../utils/image-metadata";
 import { getEntrySlug } from "../../utils/content";
 import { getFeaturedImage } from "../../utils/images";
-import { caseStudyTagHref } from "../../utils/case-studies";
+import { caseStudyTagLinks } from "../../utils/case-studies";
 
 export async function getStaticPaths() {
     const studies = await getCollection(
@@ -58,6 +59,7 @@ const metadata = [
             >
         </p>
         <header class="case-study-header">
+            <MetaLine tags={caseStudyTagLinks(study.data.tags)} />
             <h1
                 class:list={[
                     "page-title",
@@ -74,23 +76,9 @@ const metadata = [
                 )
             }
             {
-                study.data.tags.length > 0 && (
-                    <div class="tag-list mt-3">
-                        {study.data.tags.map((tag) => (
-                            <a
-                                class="tag-link"
-                                href={caseStudyTagHref(tag)}
-                            >
-                                {tag}
-                            </a>
-                        ))}
-                    </div>
-                )
-            }
-            {
                 featuredImage && (
                     <img
-                        class="case-hero-image mt-6"
+                        class="case-hero-image mt-8"
                         src={featuredImage}
                         alt=""
                         width={featuredImageMetadata?.width}

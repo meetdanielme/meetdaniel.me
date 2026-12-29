@@ -1,0 +1,40 @@
+---
+interface Props {
+    date?: Date;
+    updatedDate?: Date;
+    hideYear?: boolean;
+    tags?: { label: string; href: string }[];
+}
+
+const { date, updatedDate, hideYear = false, tags = [] } = Astro.props;
+const formatDate = (value: Date, withoutYear = false) =>
+    value.toLocaleDateString("en-GB", {
+        day: "numeric",
+        month: "long",
+        year: withoutYear ? undefined : "numeric",
+    });
+---
+
+<div class="meta-line">
+    {
+        date && (
+            <time datetime={date.toISOString().slice(0, 10)}>
+                {formatDate(date, hideYear)}
+            </time>
+        )
+    }
+    {updatedDate && <span>Updated {formatDate(updatedDate)}</span>}
+    {
+        tags.length > 0 && (
+            <ul class="tag-list" aria-label="Tags">
+                {tags.map((tag) => (
+                    <li>
+                        <a class="tag-link" href={tag.href}>
+                            {tag.label}
+                        </a>
+                    </li>
+                ))}
+            </ul>
+        )
+    }
+</div>

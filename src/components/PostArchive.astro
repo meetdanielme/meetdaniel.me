@@ -1,7 +1,7 @@
 ---
 import type { CollectionEntry } from "astro:content";
 import EntryList from "./EntryList.astro";
-import { getEntrySlug } from "../utils/content";
+import { blogTagLinks, getEntrySlug } from "../utils/content";
 
 interface Props {
     /** Already sorted, newest first. */
@@ -25,6 +25,7 @@ const years = [...new Set(posts.map((post) => post.data.pubDate.getFullYear()))]
                         title: post.data.title,
                         description: post.data.description,
                         date: post.data.pubDate,
+                        tags: blogTagLinks(post.data.tags),
                     }))}
             />
         </section>

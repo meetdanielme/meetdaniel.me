@@ -1,13 +1,13 @@
 ---
 import { getCollection } from "astro:content";
+import { blogTagHref, blogTagSlug } from "../../../utils/content";
 import Base from "../../../layouts/Base.astro";
 import PostArchive from "../../../components/PostArchive.astro";
 export async function getStaticPaths() {
-    const toSlug = (tag: string) => tag.toLowerCase().replaceAll(" ", "-");
     const posts = await getCollection("blog", ({ data }) => !data.draft);
     const tags = [...new Set(posts.flatMap((post) => post.data.tags))];
     return tags.map((tag) => ({
-        params: { tag: toSlug(tag) },
+        params: { tag: blogTagSlug(tag) },
         props: {
             tag,
             posts: posts
@@ -19,17 +19,16 @@ export async function getStaticPaths() {
         },
     }));
 }
-const tagSlug = (tag: string) => tag.toLowerCase().replaceAll(" ", "-");
 const { tag, posts } = Astro.props;
 ---
 
 <Base
     title={`${tag} posts`}
     description={`Blog posts tagged ${tag} by Daniel Marcinkowski.`}
-    canonical={`/blog/tags/${tagSlug(tag)}/`}
+    canonical={blogTagHref(tag)}
 >
     <header class="page-header">
-        <p><a class="tag-link" href="/blog/tags/">← All tags</a></p>
+        <p><a class="back-link" href="/blog/tags/">← All tags</a></p>
         <h1 class="page-title">{tag}</h1>
     </header>
     <PostArchive posts={posts} />

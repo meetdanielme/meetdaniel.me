@@ -132,6 +132,9 @@ html {
     --font-sans: Figtree, "Figtree Fallback", system-ui, sans-serif;
     --font-serif:
         "Newsreader Variable", "Newsreader Fallback", Georgia, serif;
+    /* The highlighter: its ink, and the text colour on top of it */
+    --mark: var(--primary);
+    --mark-text: #000;
     font-family: var(--font-sans);
     font-optical-sizing: auto;
     background: var(--base);
@@ -183,20 +186,107 @@ button:focus-visible {
     border-radius: 6px;
 }
 
-/* Gold is never text on a light background: links are contrast-coloured with a
-   thick gold underline, and fill with gold on hover. */
-.text-link,
-.prose a:not(.btn, .button) {
-    color: var(--contrast);
-    text-decoration: underline;
-    text-decoration-color: var(--primary);
-    text-decoration-thickness: 3px;
-    text-underline-offset: 5px;
+::selection {
+    background: var(--mark);
+    color: var(--mark-text);
 }
-.text-link:hover,
-.prose a:not(.btn, .button):hover {
-    background: var(--primary);
-    color: #000;
+
+/* The highlighter. Gold is never text on a light background: links keep the text
+   colour over a gold line that grows into a full highlight on hover. The line is
+   a background, so it runs unbroken behind descenders and across wrapped lines. */
+.text-link,
+.prose a:not(.btn, .button),
+.btn-secondary,
+.button-secondary,
+.back-link,
+.tag-link,
+.stretched-link,
+.section-heading-link {
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+    background-image: linear-gradient(var(--mark), var(--mark));
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    background-size: 100% 3px;
+    padding-bottom: 0.06em;
+    color: inherit;
+    text-decoration: none;
+}
+.text-link:focus-visible,
+.prose a:not(.btn, .button):focus-visible,
+.tag-link[aria-current="page"] {
+    background-size: 100% 100%;
+    box-shadow:
+        0.08em 0 0 var(--mark),
+        -0.08em 0 0 var(--mark);
+    color: var(--mark-text);
+}
+/* Tags have no line at rest, and title links draw theirs from the left */
+.tag-link {
+    background-size: 100% 0;
+}
+.stretched-link,
+.section-heading-link {
+    background-size: 0 4px;
+}
+/* Tight display lines: keep the line clear of the row below */
+.page-title .stretched-link {
+    background-position: 0 90%;
+}
+@media (hover: hover) {
+    .text-link:hover,
+    .prose a:not(.btn, .button):hover,
+    .btn-secondary:hover,
+    .button-secondary:hover,
+    .back-link:hover,
+    .tag-link:hover {
+        background-size: 100% 100%;
+        box-shadow:
+            0.08em 0 0 var(--mark),
+            -0.08em 0 0 var(--mark);
+        color: var(--mark-text);
+    }
+    .stretched-link:hover,
+    .section-heading-link:hover {
+        background-size: 100% 4px;
+    }
+}
+.stretched-link:focus-visible {
+    background-size: 100% 4px;
+}
+.text-link code,
+.prose a code {
+    padding-inline: 0;
+    background: transparent;
+    color: inherit;
+}
+.prose a:has(img) {
+    background: none;
+    box-shadow: none;
+}
+@media print, (forced-colors: active) {
+    .text-link,
+    .prose a:not(.btn, .button),
+    .btn-secondary,
+    .button-secondary,
+    .back-link,
+    .tag-link {
+        text-decoration: underline;
+    }
+}
+@media (prefers-reduced-motion: no-preference) {
+    .text-link,
+    .prose a:not(.btn, .button),
+    .btn-secondary,
+    .button-secondary,
+    .back-link,
+    .tag-link,
+    .stretched-link,
+    .section-heading-link {
+        transition:
+            background-size 0.18s ease-out,
+            color 0.12s ease-out;
+    }
 }
 
 /* Newsreader type scale */
@@ -246,6 +336,14 @@ button:focus-visible {
     line-height: 1.5;
 }
 
+.page-description,
+.gold-panel-description,
+.entry-description,
+.intro p,
+.prose p {
+    text-wrap: pretty;
+}
+
 .page-header {
     margin-bottom: clamp(2.5rem, 5vw, 3.5rem);
 }
@@ -270,16 +368,12 @@ button:focus-visible {
     background: var(--primary);
     color: #000;
     padding: clamp(1.5rem, 4vw, 2.75rem);
+    /* Black ink here: gold on gold would disappear */
+    --mark: #000;
+    --mark-text: var(--primary);
 }
 .gold-panel .page-title {
-    margin-top: clamp(1.25rem, 3vw, 2rem);
-}
-.gold-panel-meta {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.25rem 1.25rem;
-    font-size: 0.95rem;
-    font-weight: 600;
+    margin-top: clamp(1rem, 2.5vw, 1.5rem);
 }
 .gold-panel-description {
     max-width: 36rem;
@@ -298,14 +392,63 @@ button:focus-visible {
     inset: 0;
     border-radius: inherit;
 }
-.stretched-link:hover {
-    text-decoration: underline;
-    text-decoration-color: var(--primary);
-    text-decoration-thickness: 3px;
-    text-underline-offset: 5px;
+/* One line of dates and tags, always above the title */
+.meta-line {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.15rem 1.1rem;
+    font-size: 1.05rem;
+    font-weight: 600;
+    line-height: 1.6;
 }
-.gold-panel .stretched-link:hover {
-    text-decoration-color: #000;
+.meta-line > span {
+    font-weight: 400;
+}
+.meta-line + .list-title {
+    margin-top: 0.3rem;
+}
+.meta-line + .page-title {
+    margin-top: 1rem;
+}
+.tag-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.15rem 0;
+}
+.tag-list li:not(:last-child)::after {
+    content: "";
+    display: inline-block;
+    width: 1px;
+    height: 0.85em;
+    margin-inline: 0.7rem;
+    vertical-align: -0.05em;
+    background: currentColor;
+    opacity: 0.35;
+}
+.tag-link {
+    /* Stays clickable above a stretched title link */
+    position: relative;
+    z-index: 1;
+    font-family: var(--font-serif);
+    font-size: 1.2rem;
+    font-style: italic;
+    font-weight: 400;
+    line-height: 1.4;
+    letter-spacing: 0;
+}
+/* Text-sized links with a 44px tall, 44px wide touch area */
+.tag-link::before,
+.btn-secondary::before,
+.button-secondary::before,
+.back-link::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: max(100%, 2.75rem);
+    height: 2.75rem;
+    transform: translate(-50%, -50%);
 }
 
 /* Typographic lists: posts and selected work */
@@ -321,33 +464,16 @@ button:focus-visible {
 }
 .entry {
     position: relative;
-    display: grid;
-    gap: 0.35rem;
-    margin-top: 1.25rem;
-    padding-block: 0.5rem;
+    margin-top: 2.25rem;
 }
 .entry:first-of-type {
-    margin-top: 1.75rem;
-}
-.entry-meta {
-    color: var(--muted);
-    font-size: 0.95rem;
+    margin-top: 1.5rem;
 }
 .entry-description {
     max-width: 36rem;
     margin-top: 0.6rem;
     color: var(--muted);
     line-height: 1.5;
-}
-@media (min-width: 640px) {
-    .entry {
-        grid-template-columns: 9.5rem minmax(0, 1fr);
-        gap: 0;
-    }
-    .entry-meta {
-        /* Sits the date on the first title baseline */
-        padding-top: 0.6rem;
-    }
 }
 
 img {
@@ -732,60 +858,63 @@ html[data-sidebar="compact"] .sidebar :is(.search-box, .profile-name, .social-li
     color: var(--muted);
 }
 
+/* Two buttons: a solid pill, and a highlighted text link */
 .btn,
-.button {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.5rem;
-    min-height: 2.75rem;
-    border-radius: 8px;
-    padding: 0.65rem 1rem;
-    font-weight: 700;
-    line-height: 1.2;
-    transition:
-        background-color 0.15s ease,
-        color 0.15s ease,
-        border-color 0.15s ease;
-    text-decoration: none;
-}
-.btn:hover,
-.btn:focus-visible,
-.btn:active,
-.button:hover,
-.button:focus-visible,
-.button:active {
+.button,
+.back-link {
+    position: relative;
+    font-family: var(--font-serif);
+    font-size: 1.2rem;
+    font-weight: 500;
+    line-height: 1.35;
+    letter-spacing: 0;
     text-decoration: none;
 }
 .btn-primary,
 .button-primary {
-    background: var(--primary);
-    color: #000;
-    border: 1px solid var(--primary);
-}
-.btn-primary:hover,
-.button-primary:hover {
-    background: #000;
-    color: #fff;
-    border-color: #000;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    min-height: 3rem;
+    border-radius: 999px;
+    padding: 0.6rem 1.6rem;
+    background: var(--contrast);
+    color: var(--base);
+    transition:
+        background-color 0.15s ease,
+        color 0.15s ease;
 }
 .btn-primary:focus-visible,
-.button-primary:focus-visible {
-    background: #000;
-    color: #fff;
-    border-color: #000;
+.button-primary:focus-visible,
+.btn-primary:active,
+.button-primary:active {
+    background: var(--primary);
+    color: #000;
+    border-radius: 999px;
+}
+@media (hover: hover) {
+    .btn-primary:hover,
+    .button-primary:hover {
+        background: var(--primary);
+        color: #000;
+    }
 }
 .btn-secondary,
-.button-secondary {
-    background: var(--base);
-    color: var(--contrast);
-    border: 1px solid var(--rule);
+.button-secondary,
+.back-link {
+    display: inline-block;
+    align-self: center;
 }
-.btn-secondary:hover,
-.button-secondary:hover {
-    color: #000;
-    border-color: var(--primary);
-    background: var(--primary);
+p:has(> .back-link) {
+    margin-bottom: 1.75rem;
+}
+.btn-primary + .btn-secondary {
+    margin-inline-start: 0.75rem;
+}
+:is(.btn-secondary, .button-secondary, .back-link) > i {
+    margin-right: 0.4rem;
+    vertical-align: -0.08em;
 }
 
 code {
@@ -811,17 +940,25 @@ pre code {
 }
 .code-copy {
     position: absolute;
-    top: 0.5rem;
-    right: 0.5rem;
-    border: 1px solid var(--rule);
-    border-radius: 6px;
-    padding: 0.25rem 0.5rem;
-    background: var(--base);
-    color: var(--contrast);
-    font: 600 0.8rem var(--font-sans);
+    top: 0.6rem;
+    right: 0.6rem;
+    border-radius: 999px;
+    padding: 0.3rem 0.85rem 0.25rem;
+    background: var(--contrast);
+    color: var(--base);
+    font: 500 1rem / 1.3 var(--font-serif);
     cursor: pointer;
+    transition:
+        background-color 0.15s ease,
+        color 0.15s ease;
 }
-@media (max-width: 899px) {
+.code-copy:hover,
+.code-copy:focus-visible {
+    background: var(--primary);
+    color: #000;
+    border-radius: 999px;
+}
+@media (max-width: 899px), (pointer: coarse) {
     .code-copy {
         min-width: 2.75rem;
         min-height: 2.75rem;
@@ -829,11 +966,6 @@ pre code {
     pre:has(.code-copy) {
         padding-top: 3.75rem;
     }
-}
-.code-copy:hover {
-    background: var(--primary);
-    color: #000;
-    border-color: var(--primary);
 }
 
 .search-box {
@@ -913,19 +1045,15 @@ pre code {
     color: var(--muted);
     font-size: 0.875rem;
 }
-.section-heading-link:hover {
-    text-decoration: underline;
-    text-decoration-color: var(--primary);
-    text-decoration-thickness: 3px;
-    text-underline-offset: 5px;
-}
 .section-heading-link {
-    display: inline-flex;
-    align-items: center;
-    min-width: 2.75rem;
-    min-height: 2.75rem;
-    margin-block: -0.7rem;
+    position: relative;
+    display: inline-block;
     color: var(--contrast);
+}
+.section-heading-link::before {
+    content: "";
+    position: absolute;
+    inset: -0.7rem -0.5rem;
 }
 .post-card {
     position: relative;
@@ -994,7 +1122,7 @@ pre code {
     font-weight: inherit;
 }
 /* UI inside long-form copy stays in Figtree */
-.prose :where(figcaption, table, .btn, .button, .content-embed-card, .footnotes, [data-footnotes]) {
+.prose :where(figcaption, table, .content-embed-card, .footnotes, [data-footnotes]) {
     font-family: var(--font-sans);
     letter-spacing: 0.01em;
 }
@@ -1018,12 +1146,6 @@ pre code {
 .prose :not(pre) > code::after {
     content: none;
 }
-.prose a.btn,
-.prose a.button {
-    font-size: 1rem;
-    font-weight: 700;
-    text-decoration: none;
-}
 .prose img[data-lightbox-image],
 .case-hero-image[data-lightbox-image],
 .page-hero-image[data-lightbox-image],
@@ -1037,32 +1159,6 @@ pre code {
 .post-hero-image[data-lightbox-image]:hover,
 .right-now-media img[data-lightbox-image]:hover {
     filter: brightness(0.96);
-}
-.prose a.btn-primary,
-.prose a.button-primary {
-    color: #000;
-}
-.prose a.btn-primary:hover,
-.prose a.btn-primary:focus-visible,
-.prose a.button-primary:hover,
-.prose a.button-primary:focus-visible {
-    background: #000;
-    border-color: #000;
-    color: #fff;
-    text-decoration: none;
-}
-.prose a.btn-secondary,
-.prose a.button-secondary {
-    color: var(--contrast);
-}
-.prose a.btn-secondary:hover,
-.prose a.btn-secondary:focus-visible,
-.prose a.button-secondary:hover,
-.prose a.button-secondary:focus-visible {
-    background: var(--primary);
-    border-color: var(--primary);
-    color: #000;
-    text-decoration: none;
 }
 .prose blockquote {
     border-left: 3px solid var(--primary);
@@ -1192,50 +1288,38 @@ pre code {
     margin-top: 0.25rem;
     margin-bottom: 0.25rem;
 }
-.tag-list {
+/* Filters and the tag index use the same tags, at reading size */
+.case-filter,
+.tag-index {
     display: flex;
     flex-wrap: wrap;
-    gap: 0 1.25rem;
-    font-size: 0.95rem;
+    align-items: baseline;
+    gap: 0.75rem 1.5rem;
 }
-.tag-link {
-    /* Stays clickable above a stretched title link */
-    position: relative;
-    z-index: 1;
-    display: inline-flex;
-    align-items: center;
-    min-width: 2.75rem;
-    min-height: 2.75rem;
-    color: var(--muted);
+.case-filter {
+    margin-top: 1.25rem;
+}
+.case-filter .tag-link {
+    font-size: 1.35rem;
+}
+.tag-filter[aria-current="page"] {
+    margin-inline: 0.3em;
+    box-shadow:
+        0.3em 0 0 var(--mark),
+        -0.3em 0 0 var(--mark);
     font-weight: 600;
 }
-.tag-link:hover {
-    color: var(--accent-text);
+.tag-index .tag-link {
+    font-size: 1.6rem;
 }
-.tag-pill {
-    gap: 0.4rem;
-    border: 1px solid var(--rule);
-    border-radius: 999px;
-    justify-content: center;
-    padding: 0 0.95rem;
-    color: var(--contrast);
-    font-size: 0.95rem;
-}
-.tag-pill:hover {
-    border-color: var(--primary);
-    background: var(--primary);
-    color: #000;
-}
-.tag-pill[aria-current="page"] {
-    border-color: var(--contrast);
-    background: var(--contrast);
-    color: var(--base);
+.tag-index {
+    gap: 1.1rem 2rem;
 }
 .tag-count {
     color: var(--muted);
-    font-weight: 400;
+    font: 600 0.9rem var(--font-sans);
 }
-.tag-pill:hover .tag-count {
+.tag-link:hover .tag-count {
     color: inherit;
 }
 .page-updated {
@@ -1261,12 +1345,6 @@ pre code {
     display: grid;
     gap: 3rem;
     margin-top: 2rem;
-}
-.case-filter {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-    margin-top: 1.25rem;
 }
 .right-now-header {
     display: grid;
@@ -2087,19 +2165,7 @@ pre code {
     color: #b91c1c;
 }
 .case-study-header {
-    margin: 0.75rem 0 2.5rem;
-}
-.back-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4rem;
-    min-height: 2.75rem;
-    color: var(--muted);
-    font-weight: 600;
-}
-.back-link:hover,
-.back-link:focus-visible {
-    color: var(--accent-text);
+    margin: 0 0 2.5rem;
 }
 .case-detail-grid,
 .metrics-grid {
@@ -2179,22 +2245,7 @@ pre code {
     z-index: 1;
 }
 
-html[data-theme="dark"] .btn-primary:hover,
-html[data-theme="dark"] .btn-primary:focus-visible {
-    background: var(--contrast);
-    color: #000;
-    border-color: var(--contrast);
-}
 /* Shiki inlines light-theme token colours */
 html[data-theme="dark"] .astro-code span {
     color: inherit !important;
-}
-@media (prefers-reduced-motion: no-preference) {
-    .nav-link,
-    .stretched-link,
-    .text-link {
-        transition:
-            text-decoration-color 0.15s ease,
-            background-color 0.15s ease;
-    }
 }

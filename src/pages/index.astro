@@ -1,9 +1,10 @@
 ---
 import { getCollection } from "astro:content";
 import Base from "../layouts/Base.astro";
-import { getEntrySlug } from "../utils/content";
-import { getPublishedCaseStudies } from "../utils/case-studies";
+import { blogTagLinks, getEntrySlug } from "../utils/content";
+import { caseStudyTagLinks, getPublishedCaseStudies } from "../utils/case-studies";
 import EntryList from "../components/EntryList.astro";
+import MetaLine from "../components/MetaLine.astro";
 import RightNowPreview from "../components/RightNowPreview.astro";
 import {
     buildRightNowPermalinkMap,
@@ -38,15 +39,10 @@ const selectedWork = (await getPublishedCaseStudies()).slice(0, 3);
         </p>
     </section>
     <article class="gold-panel mt-10">
-        <p class="gold-panel-meta">
-            <time datetime={latestPost.data.pubDate.toISOString().slice(0, 10)}>
-                {
-                    latestPost.data.pubDate.toLocaleDateString("en-GB", {
-                        dateStyle: "long",
-                    })
-                }
-            </time>
-        </p>
+        <MetaLine
+            date={latestPost.data.pubDate}
+            tags={blogTagLinks(latestPost.data.tags)}
+        />
         <h2
             class:list={[
                 "page-title",
@@ -83,9 +79,10 @@ const selectedWork = (await getPublishedCaseStudies()).slice(0, 3);
                 title: post.data.title,
                 description: post.data.description,
                 date: post.data.pubDate,
+                tags: blogTagLinks(post.data.tags),
             }))}
         />
-        <a class="btn btn-secondary mt-10" href="/blog/">View all posts →</a>
+        <a class="btn btn-secondary mt-8" href="/blog/">View all posts →</a>
     </section>
     <section class="home-section">
         <h2 class="list-heading">
@@ -96,7 +93,7 @@ const selectedWork = (await getPublishedCaseStudies()).slice(0, 3);
                 href: `/work/${getEntrySlug(study)}/`,
                 title: study.data.title,
                 description: study.data.description,
-                label: study.data.tags.join(", "),
+                tags: caseStudyTagLinks(study.data.tags),
             }))}
         />
     </section>

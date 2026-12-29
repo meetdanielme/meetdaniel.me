@@ -1,9 +1,11 @@
 ---
+import MetaLine from "./MetaLine.astro";
 import { getEntrySlug } from "../utils/content";
 import { getImageMetadata } from "../utils/image-metadata";
 import { getFeaturedImage } from "../utils/images";
 import {
     caseStudyTagHref,
+    caseStudyTagLinks,
     getCaseStudyTags,
     type CaseStudy,
 } from "../utils/case-studies";
@@ -24,7 +26,7 @@ const tags = getCaseStudyTags(allStudies);
     tags.length > 1 && (
         <nav class="case-filter" aria-label="Filter case studies by tag">
             <a
-                class="tag-link tag-pill"
+                class="tag-link tag-filter"
                 href="/work/#case-studies"
                 aria-current={activeTag ? undefined : "page"}
             >
@@ -32,7 +34,7 @@ const tags = getCaseStudyTags(allStudies);
             </a>
             {tags.map((tag) => (
                 <a
-                    class="tag-link tag-pill"
+                    class="tag-link tag-filter"
                     href={caseStudyTagHref(tag)}
                     aria-current={tag === activeTag ? "page" : undefined}
                 >
@@ -64,6 +66,7 @@ const tags = getCaseStudyTags(allStudies);
                         />
                     )}
                     <div>
+                        <MetaLine tags={caseStudyTagLinks(study.data.tags)} />
                         <Heading class="list-title">
                             <a class="stretched-link" href={href}>
                                 {study.data.title}
@@ -71,18 +74,6 @@ const tags = getCaseStudyTags(allStudies);
                         </Heading>
                         {study.data.description && (
                             <p class="entry-description">{study.data.description}</p>
-                        )}
-                        {study.data.tags.length > 0 && (
-                            <div class="tag-list mt-1">
-                                {study.data.tags.map((tag) => (
-                                    <a
-                                        class="tag-link"
-                                        href={caseStudyTagHref(tag)}
-                                    >
-                                        {tag}
-                                    </a>
-                                ))}
-                            </div>
                         )}
                     </div>
                 </article>

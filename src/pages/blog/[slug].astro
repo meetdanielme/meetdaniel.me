@@ -1,9 +1,10 @@
 ---
 import { getCollection, render } from "astro:content";
 import Base from "../../layouts/Base.astro";
+import MetaLine from "../../components/MetaLine.astro";
 import { hasYouTubeEmbed } from "../../utils/embeds";
 import { getImageMetadata } from "../../utils/image-metadata";
-import { getEntrySlug } from "../../utils/content";
+import { blogTagLinks, getEntrySlug } from "../../utils/content";
 import { getFeaturedImage } from "../../utils/images";
 export async function getStaticPaths() {
     const posts = await getCollection("blog", ({ data }) => !data.draft);
@@ -29,25 +30,11 @@ const heroImageMetadata = getImageMetadata(post.data.heroImage);
 >
     <article>
         <header class="gold-panel">
-            <p class="gold-panel-meta">
-                <time datetime={post.data.pubDate.toISOString().slice(0, 10)}>
-                    {
-                        post.data.pubDate.toLocaleDateString("en-GB", {
-                            dateStyle: "long",
-                        })
-                    }
-                </time>
-                {
-                    post.data.updatedDate && (
-                        <span>
-                            Updated{" "}
-                            {post.data.updatedDate.toLocaleDateString("en-GB", {
-                                dateStyle: "long",
-                            })}
-                        </span>
-                    )
-                }
-            </p>
+            <MetaLine
+                date={post.data.pubDate}
+                updatedDate={post.data.updatedDate}
+                tags={blogTagLinks(post.data.tags)}
+            />
             <h1
                 class:list={[
                     "page-title",
@@ -79,20 +66,6 @@ const heroImageMetadata = getImageMetadata(post.data.heroImage);
             )
         }
         <div class="prose prose-zinc mt-12 dark:prose-invert"><Content /></div>
-        {
-            post.data.tags.length > 0 && (
-                <div class="tag-list mt-10">
-                    {post.data.tags.map((tag) => (
-                        <a
-                            class="tag-link"
-                            href={`/blog/tags/${tag.toLowerCase().replaceAll(" ", "-")}/`}
-                        >
-                            {tag}
-                        </a>
-                    ))}
-                </div>
-            )
-        }
     </article>
     <script is:inline>
         document.querySelectorAll("pre").forEach((pre) => {
