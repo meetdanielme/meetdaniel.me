@@ -1589,6 +1589,177 @@ pre code {
     }
 }
 
+/* The Now page: this month under a gold panel, then the past months by year */
+/* Its first line fits a 390px phone to the pixel, so the last word on it would
+   jump when the italic font arrives. Balanced, the break is never that close. */
+.now-intro p {
+    text-wrap: balance;
+}
+.now-current {
+    display: flex;
+    /* The place reads after the month and sits above it, like a date */
+    flex-direction: column-reverse;
+    gap: clamp(1rem, 2.5vw, 1.5rem);
+    margin-top: 2.5rem;
+    scroll-margin-top: 1.25rem;
+}
+.now-place {
+    font-size: 1.2rem;
+    line-height: 1.4;
+}
+.now-place .icon {
+    margin-right: 0.2em;
+    font-size: 1.1em;
+    vertical-align: -0.13em;
+}
+.now-notes > ul,
+.now-notes > ol {
+    margin-block: 0;
+}
+.now-notes > * + :is(ul, ol),
+.now-notes > :is(ul, ol) + * {
+    margin-top: 1rem;
+}
+/* With or without blank lines between them in Markdown, items look the same */
+.now-notes li {
+    margin-block: 0;
+    text-wrap: pretty;
+}
+.now-notes li + li {
+    margin-top: 0.6rem;
+}
+.now-notes li > p {
+    margin-block: 0;
+}
+.now-notes li > p + p {
+    margin-top: 0.6rem;
+}
+/* "Media" and other subheadings, below the month's own notes */
+.now-extras {
+    margin-top: 1.75rem;
+    color: var(--muted);
+    font-size: 1.1rem;
+    line-height: 1.45;
+}
+.now-extras :is(h3, h5) {
+    margin: 0 0 0.35rem;
+    color: var(--contrast);
+    font-size: 1.2rem;
+    font-weight: 500;
+    line-height: 1.3;
+    letter-spacing: 0;
+}
+.now-extras * + :is(h3, h5) {
+    margin-top: 1.5rem;
+}
+.now-extras p {
+    margin-block: 0;
+}
+.now-extras > :is(ul, ol) {
+    margin-top: 0.25rem;
+}
+.now-extras > :is(ul, ol) + * {
+    margin-top: 0.75rem;
+}
+.now-extras li + li {
+    margin-top: 0.1rem;
+}
+.now-archive {
+    container-type: inline-size;
+    margin-top: 5rem;
+}
+.now-archive-heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.25rem 2rem;
+}
+.now-year {
+    scroll-margin-top: 0;
+    padding-top: 1.25rem;
+}
+.now-year + .now-year {
+    margin-top: 3rem;
+    border-top: 1px solid var(--rule);
+}
+/* The phone header scrolls away, so the year has the top edge to itself */
+.now-year-title {
+    position: sticky;
+    z-index: 2;
+    top: 0;
+    background: var(--base);
+    padding-block: 0.5rem;
+    font-size: 2.3rem;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+}
+/* Text fades out under the year instead of being cut off */
+.now-year-title::after {
+    content: "";
+    position: absolute;
+    inset: 100% 0 auto;
+    height: 0.75rem;
+    background: linear-gradient(var(--base), transparent);
+    pointer-events: none;
+}
+.now-months {
+    display: grid;
+    gap: 3rem;
+    margin-top: 0.75rem;
+}
+.now-month-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.1rem 0.9rem;
+    margin-bottom: 0.75rem;
+}
+.now-month-title {
+    font-size: 1.75rem;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+}
+.now-month-header .now-place {
+    color: var(--muted);
+    font-size: 1.1rem;
+}
+/* Keeps what a link or the keyboard brings into view clear of the year */
+.now-month-header,
+.now-months a {
+    scroll-margin-top: 4.5rem;
+}
+/* As on Work: years in an 8rem column, which leaves the text its 660px */
+@container (min-width: 620px) {
+    .now-year {
+        display: grid;
+        grid-template-columns: 8rem minmax(0, 1fr);
+        column-gap: 2rem;
+        padding-top: 2.5rem;
+    }
+    .now-year + .now-year {
+        margin-top: 3.5rem;
+    }
+    .now-year-title {
+        top: 2.5rem;
+        align-self: baseline;
+        padding: 0;
+        font-size: 2.75rem;
+        line-height: 1;
+    }
+    .now-year-title::after {
+        content: none;
+    }
+    .now-months {
+        align-self: baseline;
+        gap: 3.5rem;
+        margin-top: 0;
+    }
+    .now-month-header {
+        scroll-margin-top: 2.5rem;
+    }
+}
+
 .case-study-header {
     margin: 0 0 2.5rem;
 }

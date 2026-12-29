@@ -1,0 +1,86 @@
+---
+import Icon from "./Icon.astro";
+import { lowerHeadings, parseNow } from "../utils/now";
+
+interface Props {
+    /** The rendered Markdown of the Now page. */
+    html: string;
+}
+
+const { intro, current, years } = parseNow(Astro.props.html);
+const prose = "prose prose-zinc dark:prose-invert";
+---
+
+{intro && <div class={`${prose} now-intro`} set:html={intro} />}
+<header class="gold-panel now-current" id={current.id}>
+    <h2 class="page-title page-title-long">{current.month} {current.year}</h2>
+    {
+        current.place && (
+            <p class="now-place">
+                <Icon name="map-pin" />
+                <span set:html={current.place} />
+            </p>
+        )
+    }
+</header>
+<div class={`${prose} now-notes mt-12`} set:html={current.notes} />
+{
+    current.extras && (
+        <div class={`${prose} now-notes now-extras`} set:html={current.extras} />
+    )
+}
+{
+    years.length > 0 && (
+        <section class="now-archive">
+            <div class="list-heading now-archive-heading">
+                <h2>Previously</h2>
+                {years.length > 1 && (
+                    <nav aria-label="Years">
+                        <ul class="tag-list">
+                            {years.map(({ year }) => (
+                                <li>
+                                    <a class="tag-link" href={`#${year}`}>
+                                        {year}
+                                    </a>
+                                </li>
+                            ))}
+                        </ul>
+                    </nav>
+                )}
+            </div>
+            {years.map(({ year, months }) => (
+                <section class="now-year" id={`${year}`}>
+                    <h3 class="now-year-title">{year}</h3>
+                    <div class="now-months">
+                        {months.map((item) => (
+                            <section>
+                                <header class="now-month-header" id={item.id}>
+                                    <h4 class="now-month-title">
+                                        {item.month}{" "}
+                                        <span class="sr-only">{item.year}</span>
+                                    </h4>
+                                    {item.place && (
+                                        <p class="now-place">
+                                            <Icon name="map-pin" />
+                                            <span set:html={item.place} />
+                                        </p>
+                                    )}
+                                </header>
+                                <div
+                                    class={`${prose} now-notes`}
+                                    set:html={lowerHeadings(item.notes)}
+                                />
+                                {item.extras && (
+                                    <div
+                                        class={`${prose} now-notes now-extras`}
+                                        set:html={lowerHeadings(item.extras)}
+                                    />
+                                )}
+                            </section>
+                        ))}
+                    </div>
+                </section>
+            ))}
+        </section>
+    )
+}

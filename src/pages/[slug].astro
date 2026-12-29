@@ -8,6 +8,7 @@ import { getFeaturedImage } from "../utils/images";
 import { getSrcset, imageSizes } from "../utils/sized-images";
 import { getPublishedCaseStudies } from "../utils/case-studies";
 import CaseStudyList from "../components/CaseStudyList.astro";
+import MonthlyUpdates from "../components/MonthlyUpdates.astro";
 import WorkHistory from "../components/WorkHistory.astro";
 export async function getStaticPaths() {
     const pages = await getCollection("pages", ({ data }) => !data.draft);
@@ -73,7 +74,15 @@ const caseStudies =
                 />
             )
         }
-        <div class="prose prose-zinc dark:prose-invert"><Content /></div>
+        {
+            pageSlug === "now" ? (
+                <MonthlyUpdates html={page.rendered?.html ?? ""} />
+            ) : (
+                <div class="prose prose-zinc dark:prose-invert">
+                    <Content />
+                </div>
+            )
+        }
         <WorkHistory experience={experience} education={education} />
     </article>
     {
