@@ -202,31 +202,45 @@ button:focus-visible {
 .tag-link,
 .stretched-link,
 .section-heading-link {
-    -webkit-box-decoration-break: clone;
-    box-decoration-break: clone;
     background-image: linear-gradient(var(--mark), var(--mark));
-    background-position: 0 100%;
     background-repeat: no-repeat;
-    background-size: 100% 3px;
-    padding-bottom: 0.06em;
     color: inherit;
     text-decoration: none;
+}
+/* One background paints the line and the whole highlight. The side padding is
+   cancelled by the margin, so text never moves, and the line at rest is inset by
+   the same amount. Do not add the sides with a box-shadow: it rounds to a
+   different pixel height than the background and leaves notched corners. */
+.text-link,
+.prose a:not(.btn, .button),
+.btn-secondary,
+.button-secondary,
+.back-link,
+.tag-link {
+    --bleed: 0.08em;
+    margin-inline: calc(var(--bleed) * -1);
+    padding: 0.05em var(--bleed) 0.12em;
+    background-position: 50% calc(100% - 0.06em);
+    background-size: calc(100% - 2 * var(--bleed)) 3px;
 }
 .text-link:focus-visible,
 .prose a:not(.btn, .button):focus-visible,
 .tag-link[aria-current="page"] {
+    background-position: 50% 100%;
     background-size: 100% 100%;
-    box-shadow:
-        0.08em 0 0 var(--mark),
-        -0.08em 0 0 var(--mark);
     color: var(--mark-text);
 }
 /* Tags have no line at rest, and title links draw theirs from the left */
 .tag-link {
+    background-position: 50% 100%;
     background-size: 100% 0;
 }
 .stretched-link,
 .section-heading-link {
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+    padding-bottom: 0.06em;
+    background-position: 0 100%;
     background-size: 0 4px;
 }
 /* Tight display lines: keep the line clear of the row below */
@@ -240,10 +254,8 @@ button:focus-visible {
     .button-secondary:hover,
     .back-link:hover,
     .tag-link:hover {
+        background-position: 50% 100%;
         background-size: 100% 100%;
-        box-shadow:
-            0.08em 0 0 var(--mark),
-            -0.08em 0 0 var(--mark);
         color: var(--mark-text);
     }
     .stretched-link:hover,
@@ -262,7 +274,6 @@ button:focus-visible {
 }
 .prose a:has(img) {
     background: none;
-    box-shadow: none;
 }
 @media print, (forced-colors: active) {
     .text-link,
@@ -284,6 +295,7 @@ button:focus-visible {
     .stretched-link,
     .section-heading-link {
         transition:
+            background-position 0.18s ease-out,
             background-size 0.18s ease-out,
             color 0.12s ease-out;
     }
@@ -373,7 +385,10 @@ button:focus-visible {
     --mark-text: var(--primary);
 }
 .gold-panel .page-title {
-    margin-top: clamp(1rem, 2.5vw, 1.5rem);
+    margin-top: 0;
+}
+.gold-panel .meta-line {
+    margin-bottom: clamp(1.25rem, 2.5vw, 1.75rem);
 }
 .gold-panel-description {
     max-width: 36rem;
@@ -408,7 +423,7 @@ button:focus-visible {
 .meta-line + .list-title {
     margin-top: 0.3rem;
 }
-.meta-line + .page-title {
+.case-study-header .meta-line + .page-title {
     margin-top: 1rem;
 }
 .tag-list {
@@ -1303,10 +1318,8 @@ pre code {
     font-size: 1.35rem;
 }
 .tag-filter[aria-current="page"] {
-    margin-inline: 0.3em;
-    box-shadow:
-        0.3em 0 0 var(--mark),
-        -0.3em 0 0 var(--mark);
+    --bleed: 0.3em;
+    margin-inline: 0;
     font-weight: 600;
 }
 .tag-index .tag-link {

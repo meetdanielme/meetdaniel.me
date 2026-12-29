@@ -282,7 +282,7 @@ Posts and selected work are typographic lists without thumbnails: a metadata lin
 
 ### Metadata line
 
-Dates and tags share one line above the title, in the gold panels, the lists, and case-study headers (`MetaLine.astro`). The date is Figtree semibold in full text colour. An "Updated" date is regular weight. Tags are Newsreader italic with a thin separator between them. On phones, tags wrap below the date as a group.
+Dates and tags share one line above the title, in the gold panels, the lists, and case-study headers (`MetaLine.astro`). The date is Figtree semibold in full text colour. An "Updated" date is regular weight. Tags are Newsreader italic with a thin separator between them. On phones, tags wrap below the date as a group. The line sits close to list titles, and 20px (phones) to 28px (desktop) above the large title in a gold panel.
 
 Outlined chips were tested for tags and rejected: they crowd the title and look like buttons.
 
@@ -336,7 +336,7 @@ The shape language is practical and soft-cornered where interactive:
 
 Component behavior should follow these patterns across light and dark modes:
 
-- **Highlighter:** one idea for every link. Contrast-coloured text over a 3px gold line that grows into a full gold highlight with black text on hover. The line is a background image, not `text-decoration`, so descenders do not break it and it follows wrapped lines. Colours come from `--mark` and `--mark-text`.
+- **Highlighter:** one idea for every link. Contrast-coloured text over a 3px gold line that grows into a full gold highlight with black text on hover. The line is a background image, not `text-decoration`, so descenders do not break it and it follows wrapped lines. The fill is one layer: side space comes from padding cancelled by a negative margin, never from a `box-shadow`, which rounds differently and notches the corners. Colours come from `--mark` and `--mark-text`.
 - **On the gold panel:** the highlighter is black, with gold text on hover.
 - **Title links:** no line at rest. A 4px line draws from the left on hover.
 - **Tags:** no line at rest, the full highlight on hover. Filters and the tag index use the same style, larger. The selected filter keeps the highlight and is semibold.
