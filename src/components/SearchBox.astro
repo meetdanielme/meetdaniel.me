@@ -6,7 +6,8 @@ const { id = 'site-search' } = Astro.props;
   <label class="sr-only" for={id}>Search</label>
   <div class="search-input-wrap">
     <span class="nav-icon"><Icon name="magnifying-glass" /></span>
-    <input id={id} data-search-input type="search" autocomplete="off" placeholder="Search posts and pages" />
+    <input id={id} data-search-input type="search" autocomplete="off" placeholder="Search posts and work" />
   </div>
   <div class="search-results" data-search-results hidden></div>
+  <p class="sr-only" role="status" data-search-status></p>
 </div>

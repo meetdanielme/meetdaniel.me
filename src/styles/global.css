@@ -1115,12 +1115,13 @@ pre:has(.code-copy) {
     background: var(--base);
     padding: 0.5rem;
 }
-/* In the menu there is nothing to float over, so results push the pages down */
+/* In the menu there is nothing to float over, so results push the pages down.
+   They stay short and scroll, so the first pages remain in sight. */
 .mobile-nav .search-results {
     position: static;
-    max-height: none;
+    max-height: min(20rem, 45vh);
     margin-top: 0.5rem;
-    border: 0;
+    border-width: 0 0 1px;
     border-radius: 0;
     padding: 0;
 }
@@ -1133,8 +1134,11 @@ pre:has(.code-copy) {
 /* Beside the sidebar, so the pages stay visible, unless the sidebar scrolls */
 @media (min-width: 900px) and (min-height: 561px) {
     .sidebar .search-results {
+        top: 0;
         right: auto;
+        left: calc(100% + 0.75rem);
         width: 22rem;
+        max-height: min(32rem, 70vh);
     }
 }
 .search-result {
@@ -1144,10 +1148,15 @@ pre:has(.code-copy) {
     border-radius: 8px;
     color: var(--contrast);
 }
-.search-result:hover,
+:where(:root:not([data-pointer="touch"])) .search-result:hover,
+.search-result:active,
 .search-result:focus-visible {
     background: var(--surface);
     color: var(--contrast);
+}
+/* The panel would cut off an outline around it */
+.search-result:focus-visible {
+    outline-offset: -2px;
 }
 .search-result strong {
     font-size: 1.25rem;

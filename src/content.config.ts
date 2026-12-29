@@ -38,7 +38,11 @@ const blog = defineCollection({
 
 const pages = defineCollection({
   loader: glob({ pattern: "**/*.md", base: "./src/content/pages" }),
-  schema: z.object(shared),
+  schema: z.object({
+    ...shared,
+    // Words a page should be found by in search, but does not show
+    searchTerms: z.array(z.string()).optional().default([]),
+  }),
 });
 
 const caseStudies = defineCollection({
