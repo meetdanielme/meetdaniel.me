@@ -1,6 +1,7 @@
 ---
 import { RIGHT_NOW_ENABLED } from "../../utils/site-features";
 import Base from "../../layouts/Base.astro";
+import RightNowStyles from "../../components/RightNowStyles.astro";
 import RightNowPost from "../../components/RightNowPost.astro";
 import {
     buildRightNowPermalinkMap,
@@ -22,6 +23,7 @@ const permalinkMap = buildRightNowPermalinkMap(posts);
     description="Short updates from Daniel Marcinkowski: what I am doing, thinking, or noticing right now."
     canonical="/right-now/"
 >
+    <RightNowStyles />
     <header class="right-now-header">
         <h1 class="page-title">Right Now</h1>
         <p>{RIGHT_NOW_DESCRIPTION}</p>

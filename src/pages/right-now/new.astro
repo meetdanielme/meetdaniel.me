@@ -1,6 +1,6 @@
 ---
-import "remixicon/fonts/remixicon.css";
 import Base from "../../layouts/Base.astro";
+import RightNowStyles from "../../components/RightNowStyles.astro";
 import { RIGHT_NOW_MAX_LENGTH } from "../../utils/right-now";
 import { hasValidRightNowSession } from "../../utils/right-now-auth";
 
@@ -28,6 +28,7 @@ const isCrossPostingConfigured =
     canonical="/right-now/new/"
     noindex={true}
 >
+    <RightNowStyles />
     <section class="right-now-admin" aria-labelledby="right-now-admin-title">
         <h1 id="right-now-admin-title" class="page-title">
             Post to Right Now

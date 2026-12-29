@@ -1,7 +1,7 @@
 ---
-import "remixicon/fonts/remixicon.css";
 import type { RightNowEntry } from "../utils/right-now";
 import { RIGHT_NOW_DESCRIPTION } from "../utils/right-now";
+import RightNowStyles from "./RightNowStyles.astro";
 import RightNowPost from "./RightNowPost.astro";
 
 type Props = {
@@ -12,6 +12,7 @@ type Props = {
 const { post, permalink } = Astro.props;
 ---
 
+<RightNowStyles />
 <section class="right-now-preview" aria-labelledby="right-now-preview-title">
     <div class="right-now-preview-heading">
         <h2 id="right-now-preview-title" class="list-title">

@@ -1,0 +1,7 @@
+---
+// A link rather than an import: Astro adds the styles of every component a page
+// imports, even one it does not render, and the homepage would load them all.
+import stylesUrl from "../styles/right-now.css?url";
+---
+
+<link rel="stylesheet" href={stylesUrl} />

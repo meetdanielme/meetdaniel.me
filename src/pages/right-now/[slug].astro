@@ -1,8 +1,8 @@
 ---
-import "remixicon/fonts/remixicon.css";
 import type { CollectionEntry } from "astro:content";
 import RightNowPost from "../../components/RightNowPost.astro";
 import Base from "../../layouts/Base.astro";
+import RightNowStyles from "../../components/RightNowStyles.astro";
 import {
     buildRightNowPermalinkMap,
     formatRightNowDateTime,
@@ -60,6 +60,7 @@ const socialImage =
     canonical={getRightNowPostPath(permalink)}
     socialImage={socialImage}
 >
+    <RightNowStyles />
     <header class="right-now-header">
         <a class="btn btn-secondary" href="/right-now/">
             <i class="ri-arrow-left-line" aria-hidden="true"></i>
