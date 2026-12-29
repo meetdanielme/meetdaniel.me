@@ -140,21 +140,13 @@ const structuredData = {
             })();
         </script>
         <script is:inline>
-            // Sidebar state, set before first paint. A saved choice applies from
-            // 900px, where both versions fit. Below that the rail is always the
-            // starting point and the full sidebar opens over the page.
-            window.sidebarFits = window.matchMedia("(min-width: 900px)");
-            window.sidebarWide = window.matchMedia("(min-width: 1100px)");
-            window.resolveSidebar = () => {
-                if (!window.sidebarFits.matches) return "compact";
-                let saved;
-                try {
-                    saved = localStorage.getItem("sidebar-preference");
-                } catch {}
-                if (saved === "expanded" || saved === "compact") return saved;
-                return window.sidebarWide.matches ? "expanded" : "compact";
-            };
-            document.documentElement.dataset.sidebar = window.resolveSidebar();
+            // Sidebar state, set before first paint. The rail is only ever a saved
+            // choice. Below 900px there is no sidebar, so the state is unused.
+            document.documentElement.dataset.sidebar = "expanded";
+            try {
+                if (localStorage.getItem("sidebar-preference") === "compact")
+                    document.documentElement.dataset.sidebar = "compact";
+            } catch {}
         </script>
         <title>
             {
@@ -473,6 +465,10 @@ const structuredData = {
             // A search result leaves the page with the menu open. Close it, so
             // going back does not return to a locked page.
             window.addEventListener("pagehide", hideMenu);
+            // From 900px the sidebar takes over, for example on a turned tablet
+            window
+                .matchMedia("(min-width: 900px)")
+                .addEventListener("change", hideMenu);
             document.addEventListener("keydown", (event) => {
                 if (
                     event.key === "Escape" &&
@@ -494,7 +490,6 @@ const structuredData = {
             });
             // Safari on iOS only applies :active once a touch listener exists
             document.addEventListener("touchstart", () => {}, { passive: true });
-            const sidebar = document.getElementById("sidebar");
             const sidebarToggle = document.querySelector("[data-sidebar-toggle]");
             const setSidebar = (state) => {
                 const expanded = state === "expanded";
@@ -505,9 +500,6 @@ const structuredData = {
                     expanded ? "Collapse sidebar" : "Expand sidebar",
                 );
             };
-            const isSidebarOverPage = () =>
-                !window.sidebarFits.matches &&
-                document.documentElement.dataset.sidebar === "expanded";
             // Only a person changing it animates the sidebar, never a page load
             let sidebarTimer;
             const moveSidebar = (state) => {
@@ -525,7 +517,6 @@ const structuredData = {
                         ? "compact"
                         : "expanded";
                 moveSidebar(next);
-                if (!window.sidebarFits.matches) return;
                 try {
                     localStorage.setItem("sidebar-preference", next);
                 } catch {}
@@ -537,21 +528,6 @@ const structuredData = {
                     moveSidebar("expanded");
                     document.getElementById("desktop-search")?.focus();
                 });
-            [window.sidebarFits, window.sidebarWide].forEach((query) =>
-                query.addEventListener("change", () =>
-                    setSidebar(window.resolveSidebar()),
-                ),
-            );
-            document.addEventListener("pointerdown", (event) => {
-                if (isSidebarOverPage() && !sidebar?.contains(event.target))
-                    moveSidebar("compact");
-            });
-            document.addEventListener("keydown", (event) => {
-                if (event.key !== "Escape" || !isSidebarOverPage()) return;
-                const hadFocus = sidebar?.contains(document.activeElement);
-                setSidebar("compact");
-                if (hadFocus) sidebarToggle?.focus();
-            });
             const systemTheme = window.matchMedia(
                 "(prefers-color-scheme: dark)",
             );
