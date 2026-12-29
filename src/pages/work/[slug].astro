@@ -7,6 +7,7 @@ import { hasYouTubeEmbed } from "../../utils/embeds";
 import { getImageMetadata } from "../../utils/image-metadata";
 import { getEntrySlug } from "../../utils/content";
 import { getFeaturedImage } from "../../utils/images";
+import { getSrcset, imageSizes } from "../../utils/sized-images";
 import { caseStudyTagLinks } from "../../utils/case-studies";
 
 export async function getStaticPaths() {
@@ -81,6 +82,9 @@ const metadata = [
                     <img
                         class="case-hero-image mt-8"
                         src={featuredImage}
+                        srcset={getSrcset(featuredImage, "hero")}
+                        sizes={imageSizes.hero}
+                        data-lightbox-label={`Cover image for ${study.data.title}`}
                         alt=""
                         width={featuredImageMetadata?.width}
                         height={featuredImageMetadata?.height}

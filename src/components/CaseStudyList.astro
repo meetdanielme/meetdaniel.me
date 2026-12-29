@@ -3,6 +3,7 @@ import MetaLine from "./MetaLine.astro";
 import { getEntrySlug } from "../utils/content";
 import { getImageMetadata } from "../utils/image-metadata";
 import { getFeaturedImage } from "../utils/images";
+import { getSrcset, imageSizes } from "../utils/sized-images";
 import {
     caseStudyTagHref,
     caseStudyTagLinks,
@@ -58,6 +59,8 @@ const tags = getCaseStudyTags(allStudies);
                         <img
                             class="post-thumb"
                             src={featuredImage}
+                            srcset={getSrcset(featuredImage, "thumb")}
+                            sizes={imageSizes.thumb}
                             alt=""
                             width={featuredImageMetadata?.width}
                             height={featuredImageMetadata?.height}

@@ -7,6 +7,7 @@ import remarkImageAttributes from "./src/utils/remark-image-attributes.mjs";
 import { RIGHT_NOW_ENABLED } from "./src/utils/site-features.ts";
 import rehypeIcons from "./src/utils/rehype-icons.mjs";
 import rehypeImages from "./src/utils/rehype-images.mjs";
+import sizedImages from "./src/utils/sized-images-integration.ts";
 
 export default defineConfig({
   site: "https://meetdaniel.me",
@@ -24,6 +25,7 @@ export default defineConfig({
     },
   },
   integrations: [
+    sizedImages(),
     sitemap({
       filter: (page) => {
         const pathname = new URL(page).pathname;

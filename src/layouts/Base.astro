@@ -7,6 +7,8 @@ import Icon from "../components/Icon.astro";
 import SearchBox from "../components/SearchBox.astro";
 import YouTubeEmbedAssets from "../components/YouTubeEmbedAssets.astro";
 import { getImageMetadata } from "../utils/image-metadata";
+import { PROFILE_IMAGE } from "../utils/images";
+import { getSrcset, imageSizes } from "../utils/sized-images";
 import { RIGHT_NOW_ENABLED } from "../utils/site-features";
 import { getPublishedRightNowPosts } from "../utils/right-now-collection";
 const {
@@ -68,8 +70,7 @@ const socials = [
     },
     { href: "/rss.xml", label: "RSS", icon: "rss" },
 ] as const;
-const profileImage = "/images/profile/daniel-marcinkowski-profile-picture.jpg";
-const profileImageMetadata = getImageMetadata(profileImage);
+const profileImageMetadata = getImageMetadata(PROFILE_IMAGE);
 const structuredData = {
     "@context": "https://schema.org",
     "@graph": [
@@ -78,7 +79,7 @@ const structuredData = {
             "@id": new URL("/#person", Astro.site).href,
             name: "Daniel Marcinkowski",
             url: new URL("/", Astro.site).href,
-            image: new URL(profileImage, Astro.site).href,
+            image: new URL(PROFILE_IMAGE, Astro.site).href,
             jobTitle: "Marketer and Business Information Systems student",
             sameAs: socials
                 .filter((item) => item.href.startsWith("https://"))
@@ -300,7 +301,9 @@ const structuredData = {
                     >
                         <img
                             class="profile-image"
-                            src={profileImage}
+                            src={PROFILE_IMAGE}
+                            srcset={getSrcset(PROFILE_IMAGE, "avatar")}
+                            sizes={imageSizes.avatar}
                             alt="Portrait of Daniel Marcinkowski"
                             width={profileImageMetadata?.width}
                             height={profileImageMetadata?.height}

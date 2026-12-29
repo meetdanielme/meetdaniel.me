@@ -1,3 +1,6 @@
+export const PROFILE_IMAGE =
+    "/images/profile/daniel-marcinkowski-profile-picture.jpg";
+
 const localPathPattern = /^\.{0,2}\//;
 
 const normaliseLocalImage = (src: string) => {

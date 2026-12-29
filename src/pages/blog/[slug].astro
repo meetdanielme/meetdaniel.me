@@ -7,6 +7,7 @@ import { getImageMetadata } from "../../utils/image-metadata";
 import { blogTagLinks, getEntrySlug } from "../../utils/content";
 import { formatDate } from "../../utils/dates";
 import { getFeaturedImage } from "../../utils/images";
+import { getSrcset, imageSizes } from "../../utils/sized-images";
 export async function getStaticPaths() {
     const posts = await getCollection("blog", ({ data }) => !data.draft);
     return posts.map((post) => ({
@@ -63,6 +64,9 @@ const heroImageMetadata = getImageMetadata(post.data.heroImage);
                 <img
                     class="post-hero-image mt-6"
                     src={post.data.heroImage}
+                    srcset={getSrcset(post.data.heroImage, "hero")}
+                    sizes={imageSizes.hero}
+                    data-lightbox-label={`Cover image for ${post.data.title}`}
                     alt=""
                     width={heroImageMetadata?.width}
                     height={heroImageMetadata?.height}

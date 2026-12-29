@@ -5,6 +5,7 @@ import { hasYouTubeEmbed } from "../utils/embeds";
 import { getImageMetadata } from "../utils/image-metadata";
 import { getEntrySlug } from "../utils/content";
 import { getFeaturedImage } from "../utils/images";
+import { getSrcset, imageSizes } from "../utils/sized-images";
 import { getPublishedCaseStudies } from "../utils/case-studies";
 import CaseStudyList from "../components/CaseStudyList.astro";
 export async function getStaticPaths() {
@@ -58,6 +59,9 @@ const caseStudies =
                 <img
                     class="page-hero-image mb-12"
                     src={page.data.heroImage}
+                    srcset={getSrcset(page.data.heroImage, "hero")}
+                    sizes={imageSizes.hero}
+                    data-lightbox-label={`Cover image for ${page.data.title}`}
                     alt=""
                     width={pageHeroImageMetadata?.width}
                     height={pageHeroImageMetadata?.height}
