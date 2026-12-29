@@ -1,8 +1,7 @@
 ---
 import { getCollection } from "astro:content";
 import Base from "../../../layouts/Base.astro";
-import { getEntrySlug } from "../../../utils/content";
-import { getFeaturedImage } from "../../../utils/images";
+import PostArchive from "../../../components/PostArchive.astro";
 export async function getStaticPaths() {
     const toSlug = (tag: string) => tag.toLowerCase().replaceAll(" ", "-");
     const posts = await getCollection("blog", ({ data }) => !data.draft);
@@ -29,47 +28,9 @@ const { tag, posts } = Astro.props;
     description={`Blog posts tagged ${tag} by Daniel Marcinkowski.`}
     canonical={`/blog/tags/${tagSlug(tag)}/`}
 >
-    <p><a class="tag-link" href="/blog/tags/">← All tags</a></p>
-    <h1 class="mt-4 text-4xl font-bold">{tag}</h1>
-    <div class="mt-10 grid gap-8">
-        {
-            posts.map((post) => {
-                const featuredImage = getFeaturedImage(post);
-                return (
-                    <article
-                        class={`post-card ${featuredImage ? "with-image" : ""}`}
-                    >
-                        {featuredImage && (
-                            <a href={`/blog/${getEntrySlug(post)}/`}>
-                                <img
-                                    class="post-thumb"
-                                    src={featuredImage}
-                                    alt=""
-                                    loading="lazy"
-                                />
-                            </a>
-                        )}
-                        <div>
-                            <p class="text-sm text-zinc-600 dark:text-zinc-400">
-                                {post.data.pubDate.toLocaleDateString("en-GB", {
-                                    dateStyle: "long",
-                                })}
-                            </p>
-                            <h2 class="mt-1 text-2xl font-bold">
-                                <a
-                                    class="post-title-link"
-                                    href={`/blog/${getEntrySlug(post)}/`}
-                                >
-                                    {post.data.title}
-                                </a>
-                            </h2>
-                            {post.data.description && (
-                                <p class="mt-2">{post.data.description}</p>
-                            )}
-                        </div>
-                    </article>
-                );
-            })
-        }
-    </div>
+    <header class="page-header">
+        <p><a class="tag-link" href="/blog/tags/">← All tags</a></p>
+        <h1 class="page-title">{tag}</h1>
+    </header>
+    <PostArchive posts={posts} />
 </Base>

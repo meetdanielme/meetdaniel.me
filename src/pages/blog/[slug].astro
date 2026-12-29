@@ -28,62 +28,71 @@ const heroImageMetadata = getImageMetadata(post.data.heroImage);
     hasYouTubeEmbeds={hasYouTubeEmbed(post.body)}
 >
     <article>
-        <header class="mb-10">
-            <p class="text-sm text-zinc-600 dark:text-zinc-400">
+        <header class="gold-panel">
+            <p class="gold-panel-meta">
+                <time datetime={post.data.pubDate.toISOString().slice(0, 10)}>
+                    {
+                        post.data.pubDate.toLocaleDateString("en-GB", {
+                            dateStyle: "long",
+                        })
+                    }
+                </time>
                 {
-                    post.data.pubDate.toLocaleDateString("en-GB", {
-                        dateStyle: "long",
-                    })
+                    post.data.updatedDate && (
+                        <span>
+                            Updated{" "}
+                            {post.data.updatedDate.toLocaleDateString("en-GB", {
+                                dateStyle: "long",
+                            })}
+                        </span>
+                    )
                 }
             </p>
-            <h1 class="mt-2 text-4xl font-bold leading-tight">
+            <h1
+                class:list={[
+                    "page-title",
+                    post.data.title.length > 40 && "page-title-long",
+                ]}
+            >
                 {post.data.title}
             </h1>
             {
                 post.data.description && (
-                    <p class="mt-4 text-xl text-zinc-700 dark:text-zinc-300">
+                    <p class="gold-panel-description">
                         {post.data.description}
                     </p>
                 )
             }
-            {
-                post.data.updatedDate && (
-                    <p class="mt-2 text-sm text-zinc-600 dark:text-zinc-400">
-                        Updated{" "}
-                        {post.data.updatedDate.toLocaleDateString("en-GB", {
-                            dateStyle: "long",
-                        })}
-                    </p>
-                )
-            }
-            <div class="mt-4 flex flex-wrap gap-2">
-                {
-                    post.data.tags.map((tag) => (
+        </header>
+        {
+            post.data.heroImage && (
+                <img
+                    class="post-hero-image mt-6"
+                    src={post.data.heroImage}
+                    alt=""
+                    width={heroImageMetadata?.width}
+                    height={heroImageMetadata?.height}
+                    loading="eager"
+                    decoding="async"
+                    fetchpriority="high"
+                />
+            )
+        }
+        <div class="prose prose-zinc mt-12 dark:prose-invert"><Content /></div>
+        {
+            post.data.tags.length > 0 && (
+                <div class="tag-list mt-10">
+                    {post.data.tags.map((tag) => (
                         <a
-                            class="tag-link rounded-full bg-brand-code px-3 py-1 text-xs text-black"
+                            class="tag-link"
                             href={`/blog/tags/${tag.toLowerCase().replaceAll(" ", "-")}/`}
                         >
                             {tag}
                         </a>
-                    ))
-                }
-            </div>
-            {
-                post.data.heroImage && (
-                    <img
-                        class="post-hero-image mt-8"
-                        src={post.data.heroImage}
-                        alt=""
-                        width={heroImageMetadata?.width}
-                        height={heroImageMetadata?.height}
-                        loading="eager"
-                        decoding="async"
-                        fetchpriority="high"
-                    />
-                )
-            }
-        </header>
-        <div class="prose prose-zinc dark:prose-invert"><Content /></div>
+                    ))}
+                </div>
+            )
+        }
     </article>
     <script is:inline>
         document.querySelectorAll("pre").forEach((pre) => {

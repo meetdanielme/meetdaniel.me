@@ -1,0 +1,49 @@
+---
+interface Props {
+    entries: {
+        href: string;
+        title: string;
+        description?: string;
+        date?: Date;
+        /** Shown in the left column when there is no date. */
+        label?: string;
+    }[];
+    headingLevel?: "h2" | "h3";
+    hideYear?: boolean;
+}
+
+const { entries, headingLevel = "h3", hideYear = false } = Astro.props;
+const Heading = headingLevel;
+const formatDate = (date: Date) =>
+    date.toLocaleDateString("en-GB", {
+        day: "numeric",
+        month: "long",
+        year: hideYear ? undefined : "numeric",
+    });
+---
+
+{
+    entries.map(({ href, title, description, date, label }) => (
+        <article class="entry">
+            <p class="entry-meta">
+                {date ? (
+                    <time datetime={date.toISOString().slice(0, 10)}>
+                        {formatDate(date)}
+                    </time>
+                ) : (
+                    label
+                )}
+            </p>
+            <div>
+                <Heading class="list-title">
+                    <a class="stretched-link" href={href}>
+                        {title}
+                    </a>
+                </Heading>
+                {description && (
+                    <p class="entry-description">{description}</p>
+                )}
+            </div>
+        </article>
+    ))
+}

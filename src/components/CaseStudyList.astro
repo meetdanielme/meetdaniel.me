@@ -24,7 +24,7 @@ const tags = getCaseStudyTags(allStudies);
     tags.length > 1 && (
         <nav class="case-filter" aria-label="Filter case studies by tag">
             <a
-                class="tag-link case-filter-link"
+                class="tag-link tag-pill"
                 href="/work/#case-studies"
                 aria-current={activeTag ? undefined : "page"}
             >
@@ -32,7 +32,7 @@ const tags = getCaseStudyTags(allStudies);
             </a>
             {tags.map((tag) => (
                 <a
-                    class="tag-link case-filter-link"
+                    class="tag-link tag-pill"
                     href={caseStudyTagHref(tag)}
                     aria-current={tag === activeTag ? "page" : undefined}
                 >
@@ -53,32 +53,30 @@ const tags = getCaseStudyTags(allStudies);
                     class={`post-card ${featuredImage ? "with-image" : ""}`}
                 >
                     {featuredImage && (
-                        <a href={href}>
-                            <img
-                                class="post-thumb"
-                                src={featuredImage}
-                                alt=""
-                                width={featuredImageMetadata?.width}
-                                height={featuredImageMetadata?.height}
-                                loading="lazy"
-                                decoding="async"
-                            />
-                        </a>
+                        <img
+                            class="post-thumb"
+                            src={featuredImage}
+                            alt=""
+                            width={featuredImageMetadata?.width}
+                            height={featuredImageMetadata?.height}
+                            loading="lazy"
+                            decoding="async"
+                        />
                     )}
                     <div>
-                        <Heading class="text-xl font-bold">
-                            <a class="post-title-link" href={href}>
+                        <Heading class="list-title">
+                            <a class="stretched-link" href={href}>
                                 {study.data.title}
                             </a>
                         </Heading>
                         {study.data.description && (
-                            <p class="mt-2">{study.data.description}</p>
+                            <p class="entry-description">{study.data.description}</p>
                         )}
                         {study.data.tags.length > 0 && (
-                            <div class="mt-3 flex flex-wrap gap-2">
+                            <div class="tag-list mt-1">
                                 {study.data.tags.map((tag) => (
                                     <a
-                                        class="tag-link rounded-full bg-brand-code px-3 py-1 text-xs text-black"
+                                        class="tag-link"
                                         href={caseStudyTagHref(tag)}
                                     >
                                         {tag}

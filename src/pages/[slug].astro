@@ -43,20 +43,20 @@ const caseStudies =
     hasYouTubeEmbeds={hasYouTubeEmbed(page.body)}
 >
     <article>
-        <h1
-            class={`text-4xl font-bold ${showUpdatedDate || page.data.heroImage ? "mb-3" : "mb-8"}`}
-        >
-            {page.data.title}
-        </h1>
-        {
-            showUpdatedDate && (
-                <p class="page-updated">Last updated: {formattedUpdatedDate}</p>
-            )
-        }
+        <header class="page-header">
+            <h1 class="page-title">{page.data.title}</h1>
+            {
+                showUpdatedDate && (
+                    <p class="page-updated">
+                        Last updated: {formattedUpdatedDate}
+                    </p>
+                )
+            }
+        </header>
         {
             page.data.heroImage && (
                 <img
-                    class="page-hero-image"
+                    class="page-hero-image mb-12"
                     src={page.data.heroImage}
                     alt=""
                     width={pageHeroImageMetadata?.width}
@@ -72,7 +72,7 @@ const caseStudies =
     {
         pageSlug === "work" && caseStudies.length > 0 && (
             <section class="case-section" id="case-studies">
-                <h2 class="text-2xl font-bold">Case studies</h2>
+                <h2 class="section-title">Case studies</h2>
                 <CaseStudyList studies={caseStudies} allStudies={caseStudies} />
             </section>
         )
