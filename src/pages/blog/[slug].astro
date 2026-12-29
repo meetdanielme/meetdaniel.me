@@ -1,21 +1,24 @@
 ---
 import { getCollection, render } from "astro:content";
 import Base from "../../layouts/Base.astro";
+import EntryList from "../../components/EntryList.astro";
+import Icon from "../../components/Icon.astro";
 import MetaLine from "../../components/MetaLine.astro";
 import { hasYouTubeEmbed } from "../../utils/embeds";
 import { getImageMetadata } from "../../utils/image-metadata";
-import { blogTagLinks, getEntrySlug } from "../../utils/content";
+import { blogTagHref, blogTagLinks, getEntrySlug } from "../../utils/content";
 import { formatDate } from "../../utils/dates";
 import { getFeaturedImage } from "../../utils/images";
+import { getRelatedPosts } from "../../utils/related-posts";
 import { getSrcset, imageSizes } from "../../utils/sized-images";
 export async function getStaticPaths() {
     const posts = await getCollection("blog", ({ data }) => !data.draft);
     return posts.map((post) => ({
         params: { slug: getEntrySlug(post) },
-        props: { post },
+        props: { post, related: getRelatedPosts(post, posts) },
     }));
 }
-const { post } = Astro.props;
+const { post, related } = Astro.props;
 const postSlug = getEntrySlug(post);
 const { Content } = await render(post);
 const featuredImage = getFeaturedImage(post);
@@ -78,6 +81,26 @@ const heroImageMetadata = getImageMetadata(post.data.heroImage);
         }
         <div class="prose prose-zinc mt-12 dark:prose-invert"><Content /></div>
     </article>
+    {
+        related.posts.length > 0 && (
+            <section class="ending">
+                <h2 class="list-heading">
+                    {related.tag ? `More on ${related.tag}` : "More from the blog"}
+                </h2>
+                <EntryList
+                    entries={related.posts.map((item) => ({
+                        href: `/blog/${getEntrySlug(item)}/`,
+                        title: item.data.title,
+                        date: item.data.pubDate,
+                    }))}
+                />
+                <a
+                    class="btn btn-secondary btn-trailing mt-8"
+                    href={related.tag ? blogTagHref(related.tag) : "/blog/"}
+                    >{related.tag ? `All posts on ${related.tag}` : "View all posts"}<Icon name="arrow-right" /></a>
+            </section>
+        )
+    }
     <script is:inline>
         document.querySelectorAll("pre").forEach((pre) => {
             if (pre.querySelector(".code-copy")) return;

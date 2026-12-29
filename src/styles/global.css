@@ -1640,6 +1640,11 @@ pre:has(.code-copy) {
     z-index: 1;
 }
 
+/* What to read next, below an article or a case study */
+.ending {
+    margin-top: 5rem;
+}
+
 /* Shiki inlines light-theme token colours */
 html[data-theme="dark"] .astro-code span {
     color: inherit !important;
