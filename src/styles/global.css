@@ -1,7 +1,31 @@
 @import "@fontsource/jetbrains-mono/400.css";
 @import "@fontsource/jetbrains-mono/700.css";
 /* Newsreader: optical-size axis, latin + latin-ext only. The package's own CSS
-   also declares Vietnamese, which the site does not use. */
+   also declares Vietnamese, which the site does not use.
+   The whole latin-ext file is 87 KB for the ś and ć in "Cześć", so the Polish
+   letters are a file of their own, cut from the same font with
+   pyftsubset (14 KB, see src/assets/fonts), and left out of the latin-ext range
+   below. ó is already in latin. */
+@font-face {
+    font-family: "Newsreader Variable";
+    font-style: normal;
+    font-display: swap;
+    font-weight: 200 800;
+    src: url("../assets/fonts/newsreader-polish-normal.woff2")
+        format("woff2-variations");
+    unicode-range: U+0104-0107, U+0118-0119, U+0141-0144, U+015A-015B,
+        U+0179-017C;
+}
+@font-face {
+    font-family: "Newsreader Variable";
+    font-style: italic;
+    font-display: swap;
+    font-weight: 200 800;
+    src: url("../assets/fonts/newsreader-polish-italic.woff2")
+        format("woff2-variations");
+    unicode-range: U+0104-0107, U+0118-0119, U+0141-0144, U+015A-015B,
+        U+0179-017C;
+}
 @font-face {
     font-family: "Newsreader Variable";
     font-style: normal;
@@ -9,7 +33,8 @@
     font-weight: 200 800;
     src: url("@fontsource-variable/newsreader/files/newsreader-latin-ext-opsz-normal.woff2")
         format("woff2-variations");
-    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7,
+    unicode-range: U+0100-0103, U+0108-0117, U+011A-0140, U+0145-0159,
+        U+015C-0178, U+017D-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7,
         U+02DD-02FF, U+1E00-1E9F, U+1EF2-1EFF, U+20A0-20AB, U+20AD-20C0;
 }
 @font-face {
@@ -30,7 +55,8 @@
     font-weight: 200 800;
     src: url("@fontsource-variable/newsreader/files/newsreader-latin-ext-opsz-italic.woff2")
         format("woff2-variations");
-    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7,
+    unicode-range: U+0100-0103, U+0108-0117, U+011A-0140, U+0145-0159,
+        U+015C-0178, U+017D-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7,
         U+02DD-02FF, U+1E00-1E9F, U+1EF2-1EFF, U+20A0-20AB, U+20AD-20C0;
 }
 @font-face {
