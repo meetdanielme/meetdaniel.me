@@ -1,5 +1,6 @@
 ---
 import Base from "../../../layouts/Base.astro";
+import Icon from "../../../components/Icon.astro";
 import CaseStudyList from "../../../components/CaseStudyList.astro";
 import {
     caseStudyTagSlug,
@@ -29,7 +30,7 @@ const { tag, studies, allStudies } = Astro.props;
 >
     <p>
         <a class="back-link" href="/work/"
-            ><i class="ri-arrow-left-line" aria-hidden="true"></i>Back to Work</a
+            ><Icon name="arrow-left" />Back to Work</a
         >
     </p>
     <h1 class="page-title">{tag} case studies</h1>

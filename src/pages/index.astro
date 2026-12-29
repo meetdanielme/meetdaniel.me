@@ -4,6 +4,7 @@ import Base from "../layouts/Base.astro";
 import { blogTagLinks, getEntrySlug } from "../utils/content";
 import { caseStudyTagLinks, getPublishedCaseStudies } from "../utils/case-studies";
 import EntryList from "../components/EntryList.astro";
+import Icon from "../components/Icon.astro";
 import MetaLine from "../components/MetaLine.astro";
 import RightNowPreview from "../components/RightNowPreview.astro";
 import {
@@ -82,7 +83,7 @@ const selectedWork = (await getPublishedCaseStudies()).slice(0, 3);
                 tags: blogTagLinks(post.data.tags),
             }))}
         />
-        <a class="btn btn-secondary mt-8" href="/blog/">View all posts →</a>
+        <a class="btn btn-secondary btn-trailing mt-8" href="/blog/">View all posts<Icon name="arrow-right" /></a>
     </section>
     <section class="home-section">
         <h2 class="list-heading">

@@ -1,6 +1,7 @@
 ---
 import { getCollection, render } from "astro:content";
 import Base from "../../layouts/Base.astro";
+import Icon from "../../components/Icon.astro";
 import MetaLine from "../../components/MetaLine.astro";
 import { hasYouTubeEmbed } from "../../utils/embeds";
 import { getImageMetadata } from "../../utils/image-metadata";
@@ -28,17 +29,17 @@ const metadata = [
     {
         label: "Location",
         value: study.data.location,
-        icon: "ri-map-pin-line",
+        icon: "map-pin" as const,
     },
     {
         label: "Team size",
         value: study.data.teamSize,
-        icon: "ri-team-line",
+        icon: "users" as const,
     },
     {
         label: "Period",
         value: study.data.period,
-        icon: "ri-calendar-line",
+        icon: "calendar-blank" as const,
     },
 ].filter((item) => item.value);
 ---
@@ -54,7 +55,7 @@ const metadata = [
     <article>
         <p>
             <a class="back-link" href="/work/"
-                ><i class="ri-arrow-left-line" aria-hidden="true"></i>Back to
+                ><Icon name="arrow-left" />Back to
                 Work</a
             >
         </p>
@@ -96,7 +97,7 @@ const metadata = [
                     {metadata.map((item) => (
                         <div>
                             <dt>
-                                <i class={item.icon} aria-hidden="true" />
+                                <Icon name={item.icon} />
                                 <span>{item.label}</span>
                             </dt>
                             <dd>{item.value}</dd>

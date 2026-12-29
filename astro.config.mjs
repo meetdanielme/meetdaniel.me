@@ -5,6 +5,7 @@ import vercel from "@astrojs/vercel";
 import remarkEmbeds from "./src/utils/remark-embeds.mjs";
 import remarkImageAttributes from "./src/utils/remark-image-attributes.mjs";
 import { RIGHT_NOW_ENABLED } from "./src/utils/site-features.ts";
+import rehypeIcons from "./src/utils/rehype-icons.mjs";
 import rehypeImages from "./src/utils/rehype-images.mjs";
 
 export default defineConfig({
@@ -15,7 +16,7 @@ export default defineConfig({
     syntaxHighlight: "shiki",
     processor: unified({
       remarkPlugins: [remarkEmbeds, remarkImageAttributes],
-      rehypePlugins: [rehypeImages],
+      rehypePlugins: [rehypeImages, rehypeIcons],
     }),
     shikiConfig: {
       theme: "github-light",

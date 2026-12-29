@@ -2,6 +2,7 @@
 import { getCollection } from "astro:content";
 import { blogTagHref, blogTagSlug } from "../../../utils/content";
 import Base from "../../../layouts/Base.astro";
+import Icon from "../../../components/Icon.astro";
 import PostArchive from "../../../components/PostArchive.astro";
 export async function getStaticPaths() {
     const posts = await getCollection("blog", ({ data }) => !data.draft);
@@ -28,7 +29,7 @@ const { tag, posts } = Astro.props;
     canonical={blogTagHref(tag)}
 >
     <header class="page-header">
-        <p><a class="back-link" href="/blog/tags/">← All tags</a></p>
+        <p><a class="back-link" href="/blog/tags/"><Icon name="arrow-left" />All tags</a></p>
         <h1 class="page-title">{tag}</h1>
     </header>
     <PostArchive posts={posts} />
