@@ -143,7 +143,7 @@ Watch Later is my default YouTube page thanks to UnTrap
 
 <figure>
 
-![My Recurring Session in Opal](/images/posts/2025/opal-scheduled-session.png)
+![My Recurring Session in Opal](/images/posts/2025/Opal-Scheduled-Session.png)
 
 <figcaption>
 

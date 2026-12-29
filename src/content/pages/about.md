@@ -31,9 +31,9 @@ You can also follow me on [Bluesky](https://bsky.app/profile/meetdaniel.me), [Th
 
 - [My archive](https://medium.com/daniel-marcinkowski) – a Medium publication with my older articles (mostly in Polish)
 
-- [My YouTube channel](http://youtube.com/@MarcinkowskiDaniel) – talking about smart home, tech, and productivity apps
+- [My YouTube channel](https://www.youtube.com/@meetdanielme) – talking about smart home, tech, and productivity apps
 
-- [Skonfigurowani](https://podcasts.apple.com/podcast/skonfigurowani/id1223799450) – one of my previous tech podcast projects (in Polish)
+- [Skonfigurowani](https://open.spotify.com/show/4Jd0q12tExg0djl56pTzzQ) – one of my previous tech podcast projects (in Polish)
 
 ## Appeared on...
 
