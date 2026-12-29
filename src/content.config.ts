@@ -1,4 +1,4 @@
-import { defineCollection } from "astro:content";
+import { defineCollection, reference } from "astro:content";
 import { glob } from "astro/loaders";
 import { z } from "astro/zod";
 
@@ -36,12 +36,53 @@ const blog = defineCollection({
   schema: z.object(shared),
 });
 
+const year = z.number().int().min(1990).max(2100);
+const isYearOrder = ({ start, end }: { start: number; end?: number }) =>
+  end === undefined || end >= start;
+const yearOrder = { message: "end must not be before start", path: ["end"] };
+
+// The experience outline on the Work page. Leave out `end` for a current role.
+// `caseStudy` is the filename of a published case study, without ".md".
+const experience = z.array(
+  z
+    .strictObject({
+      start: year,
+      end: year.optional(),
+      role: z.string(),
+      company: z.string(),
+      place: z.string().optional(),
+      previousRoles: z.array(z.string()).optional().default([]),
+      description: z.string(),
+      caseStudy: reference("case-studies").optional(),
+    })
+    .refine(isYearOrder, yearOrder),
+);
+
+const education = z.array(
+  z
+    .strictObject({
+      start: year,
+      end: year.optional(),
+      expected: z.boolean().optional().default(false),
+      degree: z.string(),
+      school: z.string(),
+      description: z.string(),
+    })
+    .refine(isYearOrder, yearOrder),
+);
+
 const pages = defineCollection({
   loader: glob({ pattern: "**/*.md", base: "./src/content/pages" }),
   schema: z.object({
     ...shared,
     // Words a page should be found by in search, but does not show
     searchTerms: z.array(z.string()).optional().default([]),
+    // A photo further down the page, unlike heroImage, which opens it
+    photo: z
+      .strictObject({ src: z.string().startsWith("/"), alt: z.string() })
+      .optional(),
+    experience: experience.optional().default([]),
+    education: education.optional().default([]),
   }),
 });
 

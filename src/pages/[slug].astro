@@ -8,6 +8,7 @@ import { getFeaturedImage } from "../utils/images";
 import { getSrcset, imageSizes } from "../utils/sized-images";
 import { getPublishedCaseStudies } from "../utils/case-studies";
 import CaseStudyList from "../components/CaseStudyList.astro";
+import WorkHistory from "../components/WorkHistory.astro";
 export async function getStaticPaths() {
     const pages = await getCollection("pages", ({ data }) => !data.draft);
     return pages.map((page) => ({
@@ -18,7 +19,9 @@ export async function getStaticPaths() {
 const { page } = Astro.props;
 const pageSlug = getEntrySlug(page);
 const { Content } = await render(page);
-const pageFeaturedImage = getFeaturedImage(page);
+const { photo, experience, education } = page.data;
+const pageFeaturedImage = getFeaturedImage(page) ?? photo?.src;
+const photoMetadata = getImageMetadata(photo?.src);
 const pageHeroImageMetadata = getImageMetadata(page.data.heroImage);
 const pagesWithUpdatedDate = new Set(["about", "work", "uses", "now"]);
 const showUpdatedDate =
@@ -72,6 +75,22 @@ const caseStudies =
             )
         }
         <div class="prose prose-zinc dark:prose-invert"><Content /></div>
+        <WorkHistory experience={experience} education={education} />
+        {
+            photo && (
+                <img
+                    class="page-photo"
+                    src={photo.src}
+                    srcset={getSrcset(photo.src, "hero")}
+                    sizes={imageSizes.hero}
+                    alt={photo.alt}
+                    width={photoMetadata?.width}
+                    height={photoMetadata?.height}
+                    loading="lazy"
+                    decoding="async"
+                />
+            )
+        }
     </article>
     {
         pageSlug === "work" && caseStudies.length > 0 && (

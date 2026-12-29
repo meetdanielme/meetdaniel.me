@@ -9,6 +9,7 @@ const names = {
   "ri-play-circle-line": "play-circle",
   "ri-github-line": "github-logo",
   "ri-slideshow-line": "presentation",
+  "ri-linkedin-box-line": "linkedin-logo",
 };
 const pattern = /<i class="(ri-[a-z0-9-]+)" aria-hidden="true">\s*<\/i>/g;
 
