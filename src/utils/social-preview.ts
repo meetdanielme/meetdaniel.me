@@ -1,6 +1,5 @@
 import { createHash } from "node:crypto";
 import { formatDate } from "./dates";
-import { getFeaturedImage } from "./images";
 
 /** What a generated card says. `path` is its address without the extension. */
 export type SocialCard = {
@@ -17,7 +16,6 @@ export type SocialPreview = { src: string; alt: string; card?: SocialCard };
 type Entry = {
   collection: "blog" | "case-studies" | "pages";
   id: string;
-  body?: string;
   data: {
     title: string;
     pubDate: Date;
@@ -53,10 +51,13 @@ export const sitePreview = cardPreview({
 export const imagePreview = (src: string | undefined): SocialPreview =>
   src ? { src, alt: "Daniel Marcinkowski" } : sitePreview;
 
-/** The image of an entry, or a card with its title when it has none. */
+/**
+ * The image an entry sets in its front matter, or a card with its title. An image
+ * in the text does not count, unlike in `getFeaturedImage()`.
+ */
 export const getSocialPreview = (entry: Entry): SocialPreview => {
-  const { title, pubDate, tags, socialImage } = entry.data;
-  const image = socialImage ?? getFeaturedImage(entry);
+  const { title, pubDate, tags, socialImage, heroImage } = entry.data;
+  const image = socialImage || heroImage;
   if (image) return imagePreview(image);
 
   const slug = entry.id.replace(/\.(md|mdx)$/i, "");

@@ -166,7 +166,7 @@ Keep site assets local instead of hotlinking remote WordPress media. Public file
 - `public/images/case-studies/example/image.png` becomes `/images/case-studies/example/image.png`
 - `public/files/example.pdf` becomes `/files/example.pdf`
 
-If a post or case study has no `heroImage`, its social preview falls back to the first local Markdown image where possible. So does the image of a case study on the Work page. Blog lists show no images. Without any image, the build makes a preview card with the title.
+If a post, case study, or page has no `heroImage`, or it is blank, the build makes a social preview card with the title. Images in the text do not count. On the Work page, a case study without a `heroImage` shows its first local Markdown image instead. Blog lists show no images.
 
 For new blog hero images, use **2000 × 1047 px** where possible. This gives a **1.91:1** aspect ratio suited to link and social previews. Keep important subjects and text away from the edges because social previews and RSS readers may crop the image.
 
@@ -224,7 +224,7 @@ Cross-posting is enabled per platform when that platform's required variables ar
 
 - `draft: true` hides content from the public build, but the Markdown still needs valid frontmatter.
 - `pubDate` is required by the content schema for blog posts, pages, and case studies.
-- `heroImage` takes priority over the first Markdown image for social previews and the Work page.
+- Social previews use only `heroImage`, never an image in the text. On the Work page, `heroImage` takes priority over the first Markdown image of a case study.
 - Case study order is controlled by frontmatter, not filename order.
 - Public URLs come from filenames, so rename content files carefully.
 - Use root-relative asset paths like `/images/...`, not `public/images/...` inside Markdown.

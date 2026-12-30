@@ -141,9 +141,9 @@ Guidelines:
 
 - Use descriptive lowercase filenames without spaces.
 - Include useful alt text for meaningful images.
-- `heroImage` takes priority over the first Markdown image for social images and the case-study images on Work. Blog lists show no images.
+- `heroImage` takes priority over the first Markdown image for the case-study images on Work. Blog lists show no images.
 - A static page that shows no image can set `socialImage`.
-- `getSocialPreview()` in `src/utils/social-preview.ts` chooses the social image. A post, case study, or page without an image of its own gets a generated card with its title, and everything else gets the universal card, the default in `Base.astro`. `src/utils/social-card.ts` draws the cards and `src/pages/og/` writes them as PNGs at build time. When you change how they look, raise `DESIGN_VERSION`, so their addresses change and sites that cache previews fetch them again.
+- `getSocialPreview()` in `src/utils/social-preview.ts` chooses the social image. A post, case study, or page uses the image in its front matter (`socialImage`, then `heroImage`). Without one, or with a blank one, it gets a generated card with its title, even when its text has images, and everything else gets the universal card, the default in `Base.astro`. `src/utils/social-card.ts` draws the cards and `src/pages/og/` writes them as PNGs at build time. When you change how they look, raise `DESIGN_VERSION`, so their addresses change and sites that cache previews fetch them again.
 - The image metadata helpers read local files under `public/` to set dimensions for common image formats.
 - Template images should include `width`, `height`, `decoding="async"`, and suitable `loading`/`fetchpriority`.
 - Hero images and case-study thumbnails get smaller WebP versions through `getSrcset()` in `src/utils/sized-images.ts`. `src/utils/sized-images-integration.ts` makes the files during the build. Keep the original in `src`.
