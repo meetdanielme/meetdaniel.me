@@ -2,7 +2,7 @@
 title: "Work"
 description: "Learn more about my work experience to-date and my versatile skillset across marketing, content, design, project management, and more."
 pubDate: 2025-02-06
-updatedDate: 2026-12-29
+updatedDate: 2026-12-30
 tags:
 draft: false
 searchTerms:
@@ -58,7 +58,7 @@ Over the past decade, I helped early-stage tech companies in Berlin grow from th
 
 I'm currently working part-time as a Marketing Specialist at [Zartis](https://www.zartis.com).
 
-<p><a class="btn btn-primary" href="mailto:hey@meetdaniel.me"><i class="ri-mail-line" aria-hidden="true"></i>Contact Me</a><a class="btn btn-secondary" href="/files/daniel_marcinkowski_cv_2026.pdf"><i class="ri-download-line" aria-hidden="true"></i>Download CV</a><a class="btn btn-secondary" href="https://www.linkedin.com/in/meetdanielme/"><i class="ri-linkedin-box-line" aria-hidden="true"></i>LinkedIn</a></p>
+<p><a class="btn btn-primary" href="mailto:hey@meetdaniel.me"><i class="ri-mail-line" aria-hidden="true"></i>Contact Me</a><a class="btn btn-secondary" href="/files/cv.pdf"><i class="ri-download-line" aria-hidden="true"></i>Download CV</a><a class="btn btn-secondary" href="https://www.linkedin.com/in/meetdanielme/"><i class="ri-linkedin-box-line" aria-hidden="true"></i>LinkedIn</a></p>
 
 ## Highlights
 

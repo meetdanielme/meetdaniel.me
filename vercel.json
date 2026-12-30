@@ -1,6 +1,11 @@
 {
   "redirects": [
     {
+      "source": "/files/daniel_marcinkowski_cv_2026.pdf",
+      "destination": "/files/cv.pdf",
+      "permanent": true
+    },
+    {
       "source": "/feed/",
       "destination": "/rss.xml",
       "permanent": true
