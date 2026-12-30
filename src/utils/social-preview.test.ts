@@ -7,11 +7,9 @@ type Entry = Parameters<typeof getSocialPreview>[0];
 const entry = (
   collection: Entry["collection"],
   data: Partial<Entry["data"]> = {},
-  body = "",
 ): Entry => ({
   collection,
   id: "example",
-  body,
   data: {
     title: "A title",
     pubDate: new Date("2026-08-13"),
@@ -20,18 +18,30 @@ const entry = (
   },
 });
 
-test("an image of the entry comes before a card", () => {
-  const body = "![A photo](/images/body.jpg)";
-  const src = (data: Partial<Entry["data"]>, text = body) =>
-    getSocialPreview(entry("pages", data, text));
+test("an image in the front matter comes before a card", () => {
+  const preview = (data: Partial<Entry["data"]>) =>
+    getSocialPreview(entry("pages", data));
+  const heroImage = "/images/hero.jpg";
 
   assert.equal(
-    src({ socialImage: "/images/social.jpg", heroImage: "/images/hero.jpg" }).src,
+    preview({ socialImage: "/images/social.jpg", heroImage }).src,
     "/images/social.jpg",
   );
-  assert.equal(src({ heroImage: "/images/hero.jpg" }).src, "/images/hero.jpg");
-  assert.equal(src({}).src, "/images/body.jpg");
-  assert.equal(src({}).card, undefined);
+  assert.equal(preview({ heroImage }).src, heroImage);
+  assert.equal(preview({ heroImage }).card, undefined);
+});
+
+test("an image in the text or an empty heroImage does not replace the card", () => {
+  for (const collection of ["blog", "case-studies", "pages"] as const) {
+    const { src } = getSocialPreview(entry(collection));
+    const withPhoto = {
+      ...entry(collection),
+      body: "![A photo](/images/body.jpg)",
+    };
+    assert.match(src, /^\/og\//);
+    assert.equal(getSocialPreview(withPhoto).src, src);
+    assert.equal(getSocialPreview(entry(collection, { heroImage: "" })).src, src);
+  }
 });
 
 test("an entry without an image gets a card with its title", () => {
@@ -57,7 +67,7 @@ test("an entry without an image gets a card with its title", () => {
 
 test("the address changes only when the card does", () => {
   const { src } = getSocialPreview(entry("blog"));
-  assert.equal(getSocialPreview(entry("blog", {}, "New text")).src, src);
+  assert.equal(getSocialPreview(entry("blog")).src, src);
   for (const change of [
     { title: "Another title" },
     { pubDate: new Date("2026-08-14") },

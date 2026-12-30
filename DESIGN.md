@@ -366,9 +366,9 @@ Hero images, case-study thumbnails, and the sidebar portrait are served as WebP 
 
 ## Social Previews
 
-A post, case study, or page without an image is shared as a card: 1200 × 630, black Newsreader on gold, like the title panel of an article. The date is upright and up to three tags are italic, with thin dividers between them. Posts show both, case studies only tags, and pages neither. The title is as large as its length allows, at most four lines. "Daniel Marcinkowski" stands at the bottom left and a thin arrow at the bottom right.
+A post, case study, or page without an image in its front matter is shared as a card, even when its text has images: 1200 × 630, black Newsreader on gold, like the title panel of an article. The date is upright and up to three tags are italic, with thin dividers between them. Posts show both, case studies only tags, and pages neither. The title is as large as its length allows, at most four lines. "Daniel Marcinkowski" stands at the bottom left and a thin arrow at the bottom right.
 
-The homepage, the lists, and everything else share the universal card: "Meet, Daniel (me)" and "meetdaniel.me", without an arrow. An image always comes before a card.
+The homepage, the lists, and everything else share the universal card: "Meet, Daniel (me)" and "meetdaniel.me", without an arrow. An image in the front matter always comes before a card.
 
 The cards use static cuts of Newsreader in `src/assets/fonts` (display at optical size 72, text and italic at 24), because the renderer cannot read the variable font. Make them again with `fonttools` if the font version changes.
 

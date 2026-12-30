@@ -15,7 +15,11 @@ const shared = {
     .default([])
     .transform((tags) => tags ?? []),
   draft: z.boolean().optional().default(false),
-  heroImage: z.string().optional(),
+  // May be left blank, which counts as no image
+  heroImage: z
+    .string()
+    .nullish()
+    .transform((image) => image ?? undefined),
   order: z.number().optional().default(999),
   location: z.string().optional(),
   period: z.string().optional(),
