@@ -11,7 +11,6 @@ searchTerms:
   - "Résumé"
   - "Portfolio"
   - "LinkedIn"
-socialImage: "/images/pages/2025/dsc02513-edited.jpeg"
 experience:
   - start: 2026
     role: "Marketing Specialist"
