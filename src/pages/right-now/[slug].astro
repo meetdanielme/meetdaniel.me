@@ -11,6 +11,7 @@ import {
     getRightNowSlug,
 } from "../../utils/right-now";
 import { getPublishedRightNowPosts } from "../../utils/right-now-collection";
+import { imagePreview } from "../../utils/social-preview";
 
 export async function getStaticPaths() {
     const posts = await getPublishedRightNowPosts();
@@ -58,7 +59,7 @@ const socialImage =
     title={title}
     description={description}
     canonical={getRightNowPostPath(permalink)}
-    socialImage={socialImage}
+    socialPreview={imagePreview(socialImage)}
 >
     <RightNowStyles />
     <header class="right-now-header">

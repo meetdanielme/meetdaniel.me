@@ -9,6 +9,7 @@ import { getImageMetadata } from "../../utils/image-metadata";
 import { getEntrySlug } from "../../utils/content";
 import { getFeaturedImage } from "../../utils/images";
 import { getSrcset, imageSizes } from "../../utils/sized-images";
+import { getSocialPreview } from "../../utils/social-preview";
 import {
     caseStudyTagLinks,
     getPublishedCaseStudies,
@@ -52,7 +53,7 @@ const metadata = [
     description={study.data.description ||
         `Case study by Daniel Marcinkowski: ${study.data.title}`}
     canonical={`/work/${studySlug}/`}
-    socialImage={featuredImage}
+    socialPreview={getSocialPreview(study)}
     hasYouTubeEmbeds={hasYouTubeEmbed(study.body)}
 >
     <article>

@@ -8,9 +8,9 @@ import { hasYouTubeEmbed } from "../../utils/embeds";
 import { getImageMetadata } from "../../utils/image-metadata";
 import { blogTagHref, blogTagLinks, getEntrySlug } from "../../utils/content";
 import { formatDate } from "../../utils/dates";
-import { getFeaturedImage } from "../../utils/images";
 import { getRelatedPosts } from "../../utils/related-posts";
 import { getSrcset, imageSizes } from "../../utils/sized-images";
+import { getSocialPreview } from "../../utils/social-preview";
 export async function getStaticPaths() {
     const posts = await getCollection("blog", ({ data }) => !data.draft);
     return posts.map((post) => ({
@@ -21,7 +21,6 @@ export async function getStaticPaths() {
 const { post, related } = Astro.props;
 const postSlug = getEntrySlug(post);
 const { Content } = await render(post);
-const featuredImage = getFeaturedImage(post);
 const publishedOn = formatDate(post.data.pubDate);
 const updatedOn = post.data.updatedDate && formatDate(post.data.updatedDate);
 const heroImageMetadata = getImageMetadata(post.data.heroImage);
@@ -32,7 +31,7 @@ const heroImageMetadata = getImageMetadata(post.data.heroImage);
     description={post.data.description ||
         `Blog post by Daniel Marcinkowski: ${post.data.title}`}
     canonical={`/blog/${postSlug}/`}
-    socialImage={featuredImage}
+    socialPreview={getSocialPreview(post)}
     hasYouTubeEmbeds={hasYouTubeEmbed(post.body)}
 >
     <article>
