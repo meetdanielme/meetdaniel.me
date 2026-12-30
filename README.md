@@ -101,7 +101,7 @@ Buttons are lines of text with an icon and a gold underline. They can be written
   <a class="btn btn-primary" href="mailto:hey@meetdaniel.me">
     <i class="ri-mail-line" aria-hidden="true"></i>Contact Me
   </a>
-  <a class="btn btn-secondary" href="/files/daniel_marcinkowski_cv_2026.pdf">
+  <a class="btn btn-secondary" href="/files/cv.pdf">
     <i class="ri-download-line" aria-hidden="true"></i>Download CV
   </a>
 </p>
