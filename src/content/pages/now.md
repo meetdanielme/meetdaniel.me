@@ -2,12 +2,22 @@
 title: "Now"
 description: "A monthly updated list of things going on in my life at the moment."
 pubDate: 2025-02-23
-updatedDate: 2026-12-01
+updatedDate: 2027-01-01
 tags:
 draft: false
 ---
 
 Things going on in my life right now. _Inspired by [nownownow.com](https://nownownow.com)._
+
+## January 2027
+
+📍 Germany
+
+- Happy New Year! 🎉 I'm spending my winter study break in Germany, visiting my girlfriend and friends. Feels good to be back in Berlin.
+- A big goal for me this year is to run a half marathon in 1:30:00, perhaps with an equally ambitious marathon goal later in the year. [I'm using Bevel for my training](/blog/how-i-use-bevel-to-train-with-my-apple-watch/).
+- Maybe you have noticed, but I have been quite active on here, [Twitter](https://x.com/meetdanielme), and [LinkedIn](https://www.linkedin.com/in/meetdanielme/) lately. I have been using ChatGPT Dots a lot to bring more life into my online presence, as well as [automating my workflows](/blog/rethinking-my-notion-setup/). Either way, expect to hear from me more often.
+- I breathed new life into my website design and personal branding with the [help of Claude](https://x.com/meetdanielme/status/2137913339581812737?s=20). I'm quite happy with how it turned out!
+- I also updated my [/uses](/uses/) page with my current gear. The biggest update is my new [Aer City Pack Pro 2 backpack](https://x.com/meetdanielme/status/2134647873887515115?s=20), which I'm obsessed with.
 
 ## December 2026
 
